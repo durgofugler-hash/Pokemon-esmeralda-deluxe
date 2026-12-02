@@ -14195,13 +14195,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("HM08"), ITEM_NAME("MO08")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Dives underwater\n"
             "the 1st turn, then\n"
-            "attacks next turn."), COMPOUND_STRING(
-            "Se sumerge bajo el\n"
-            "agua en el 1{SUPER_ER} turno y\n"
-            "ataca en el siguiente.")),
+            "attacks next turn."),
         .importance = 1,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14679,13 +14676,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("{PKMN} Box Link"), ITEM_NAME("Caja de Pokémon")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Allows access to\n"
             "the Pokémon\n"
-            "Storage System."), COMPOUND_STRING(
-            "Este dispositivo otorga\n"
-            "acceso al Sistema de\n"
-            "{PKMN}.")),
+            "Storage System."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,

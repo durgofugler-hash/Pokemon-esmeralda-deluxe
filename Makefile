@@ -68,11 +68,14 @@ include config.mk
 MODLANG ?= ES
 ifeq ($(MODLANG),EN)
   MOD_LANG_CPPFLAGS := -DMOD_LANGUAGE=0
-else
-# La batería se compila en inglés salvo que se pida en español, que sirve para
-# comprobar que el texto cabe en las pantallas:
-#   make check MODLANG=ES TESTS="Move names"
+endif
+# La batería se compila en inglés (comprueba los mensajes palabra por palabra).
+# Solo escribiendo MODLANG=ES a mano se compila en español, que sirve para ver
+# si el texto cabe en las pantallas:  make check MODLANG=ES TESTS="Move names"
+ifeq ($(origin MODLANG),command line)
+ifeq ($(MODLANG),ES)
   MOD_LANG_CPPFLAGS := -DMOD_TEST_IN_SPANISH=1
+endif
 endif
 
 # Default make rule

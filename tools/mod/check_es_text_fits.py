@@ -67,14 +67,20 @@ def line_width(line, font):
 
 
 def text_width(text, font):
-    """Ancho de la línea más ancha; None si lleva algo que no se puede medir."""
-    best = 0
+    """Ancho de la línea más ancha. Las líneas con códigos de control ({COLOR
+    RED}, {SUPER_ER}...) no se pueden medir y se saltan, pero las demás del
+    mismo texto sí se comprueban: si no, se escapan textos que no caben."""
+    best = None
     for line in re.split(r"\\n|\\l|\\p", text):
         w = line_width(line, font)
         if w is None:
-            return None
-        best = max(best, w)
+            continue
+        best = w if best is None else max(best, w)
     return best
+
+
+def has_control_codes(text):
+    return "{" in text
 
 
 STRING_RE = re.compile(r'"((?:[^"\\]|\\.)*)"')
@@ -191,8 +197,14 @@ def main():
     shared = os.path.join(ROOT, "src/data/pokemon/species_info/shared_dex_text.h")
     if os.path.exists(shared):
         bad = []
-        for m in re.finditer(r"const u8 (\w+)\[\]\s*=\s*_\(\s*((?:\"(?:[^\"\\\\]|\\\\.)*\"\s*)+)\)", read(shared)):
-            es = join_literals(m.group(2))
+        shared_text = read(shared)
+        for m in re.finditer(r"const u8 (\w+)\[\]\s*=\s*([A-Za-z_][A-Za-z_0-9]*)\s*\(", shared_text):
+            stop = macro_call_end(shared_text, m.start(2))
+            if stop < 0:
+                continue
+            expr = shared_text[m.start(2):stop]
+            es_part = spanish_of(expr)
+            es = join_literals(es_part if es_part is not None else expr)
             w = text_width(es, "NORMAL")
             if w is not None and w > 224:
                 bad.append((w, m.group(1), es.replace("\\n", " / ")[:60]))

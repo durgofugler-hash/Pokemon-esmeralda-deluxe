@@ -360,10 +360,9 @@ const u8 gAlcremieMintCreamPokedexText[] = MOD_PICK(_(
     "The moment it evolved, it took on a\n"
     "refreshing flavor. This is because\n"
     "of the way its cells spontaneously\n"
-    "shifted during evolution."), _(
-    "En el momento en que evolucionó,\n"
-    "adquirió un sabor refrescante. Esto se debe\n"
-    "a la forma en que sus células cambiaron\n"
+    "shifted during evolution."), _("En el momento en que evolucionó, adquirió\n"
+    "un sabor refrescante. Esto se debe a la\n"
+    "forma en que sus células cambiaron\n"
     "espontáneamente durante la evolución."));
 
 const u8 gAlcremieLemonCreamPokedexText[] = MOD_PICK(_(
