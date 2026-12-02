@@ -355,7 +355,7 @@ const u8 gText_EggFromHotSprings[] = _("Huevo Pokémon\n"
         "que conseguiste\n"
         "en tu aventura.");
 const u8 gText_EggFromTraveler[] = _("Extraño huevo de Pokémon,\nregalo de un viajante.");
-const u8 gText_ApostropheSBase[] = _("Base de {STR_VAR_1}");
+const u8 gText_ApostropheSBase[] = MOD_PICK(_("'s BASE"), _("Base de "));
 const u8 gText_OkayToDeleteFromRegistry[] = _("¿Te parece bien borrar\n{STR_VAR_1} del registro?");
 const u8 gText_RegisteredDataDeleted[] = _("Datos registrados eliminados.{PAUSE_UNTIL_PRESS}");
 const u8 gText_NoRegistry[] = _("No hay ningún registro.{PAUSE_UNTIL_PRESS}");

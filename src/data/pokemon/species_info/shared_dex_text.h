@@ -59,9 +59,9 @@ const u8 gArceusPokedexText[] = _(
 // Gen 5 families
 const u8 gGenesectPokedexText[] = _(
     "Hace más de 300 millones de años, era\n"
-    "temido como el más fuerte de los cazadores.\n"
-    "El Equipo Plasma lo modificó y le adjuntó\n"
-    "un cañón en la espalda.");
+    "temido como el más fuerte de los\n"
+    "cazadores. El Equipo Plasma lo modificó\n"
+    "y le adjuntó un cañón en la espalda.");
 
 // Gen 6 families
 const u8 gGreninjaPokedexText[] = _(

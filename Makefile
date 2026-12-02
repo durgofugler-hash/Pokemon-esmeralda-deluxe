@@ -67,6 +67,12 @@ MODLANG ?= ES
 ifeq ($(MODLANG),EN)
   override CPPFLAGS += -DMOD_LANGUAGE=0
 endif
+# Las pruebas se compilan en inglés salvo que se pida lo contrario, que sirve
+# para comprobar que el texto español cabe en las pantallas:
+#   make check MODLANG=ES TESTS="Move names"
+ifeq ($(MODLANG),ES)
+  override CPPFLAGS += -DMOD_TEST_IN_SPANISH=1
+endif
 
 # Default make rule
 all: rom

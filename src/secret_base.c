@@ -726,9 +726,20 @@ void IsCurSecretBaseOwnedByAnotherPlayer(void)
 
 static u8 *GetSecretBaseName(u8 *dest, u8 secretBaseIdx)
 {
+#if MOD_LANGUAGE == MOD_LANG_ES
+    // MOD: en español el nombre del dueño va detrás ("Base de PEPE"), así que
+    // no se puede pegar el texto al final como en inglés ("PEPE's BASE").
+    u8 ownerName[PLAYER_NAME_LENGTH + 1];
+
+    *StringCopyN(ownerName, gSaveBlock1Ptr->secretBases[secretBaseIdx].trainerName, GetNameLength(gSaveBlock1Ptr->secretBases[secretBaseIdx].trainerName)) = EOS;
+    ConvertInternationalString(ownerName, gSaveBlock1Ptr->secretBases[secretBaseIdx].language);
+    StringCopy(dest, gText_ApostropheSBase);
+    return StringAppend(dest, ownerName);
+#else
     *StringCopyN(dest, gSaveBlock1Ptr->secretBases[secretBaseIdx].trainerName, GetNameLength(gSaveBlock1Ptr->secretBases[secretBaseIdx].trainerName)) = EOS;
     ConvertInternationalString(dest, gSaveBlock1Ptr->secretBases[secretBaseIdx].language);
     return StringAppend(dest, gText_ApostropheSBase);
+#endif
 }
 
 u8 *GetSecretBaseMapName(u8 *dest)
