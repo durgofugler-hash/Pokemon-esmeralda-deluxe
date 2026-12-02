@@ -210,6 +210,49 @@ def apply_file(path, key_re, fields, source_entries, dry_run, stats):
         f.write(text)
 
 
+# Las clases de entrenador guardan el nombre como primer miembro sin nombrar:
+#     [TRAINER_CLASS_LEADER] = { _("LEADER"), 25, ... }
+POSITIONAL = [("src/battle_main.c", r"TRAINER_CLASS_[A-Z0-9_]+")]
+POSITIONAL_RE = r'\[(%s)\]\s*=\s*\{\s*(_\(\s*"(?:[^"\\]|\\.)*"\s*\))'
+
+
+def parse_positional(path, key_re):
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    for m in re.finditer(POSITIONAL_RE % key_re, read(path)):
+        out.setdefault(m.group(1), m.group(2))
+    return out
+
+
+def apply_positional(path, key_re, source, dry_run, stats):
+    if not os.path.exists(path) or not source:
+        return
+    text = read(path)
+    edits = []
+    for m in re.finditer(POSITIONAL_RE % key_re, text):
+        spanish = source.get(m.group(1))
+        if not spanish:
+            continue
+        expr = m.group(2)
+        if same_text(expr, spanish):
+            stats["same"] += 1
+        elif not placeholders_ok(spanish):
+            stats["bad_placeholder"] += 1
+        else:
+            edits.append((m.start(2), m.end(2), wrap(expr, spanish)))
+            stats["wrapped"] += 1
+    if not edits:
+        return
+    stats["files"] += 1
+    if dry_run:
+        return
+    for s, e, new in sorted(edits, reverse=True):
+        text = text[:s] + new + text[e:]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", required=True)
@@ -222,6 +265,11 @@ def main():
         src = parse_keyed(os.path.join(args.source, rel), key_re, fields)
         print(f"{rel}: {len(src)} entradas en la fuente")
         apply_file(os.path.join(ROOT, rel), key_re, fields, src, args.dry_run, stats)
+
+    for rel, key_re in POSITIONAL:
+        src = parse_positional(os.path.join(args.source, rel), key_re)
+        print(f"{rel}: {len(src)} clases de entrenador en la fuente")
+        apply_positional(os.path.join(ROOT, rel), key_re, src, args.dry_run, stats)
 
     # mensajes de combate: tabla indexada por STRINGID
     src_table = parse_table(os.path.join(args.source, TABLE_FILE), TABLE_KEY)
