@@ -62,6 +62,12 @@ endif
 
 include config.mk
 
+# MOD: idioma del juego. Por defecto español; make MODLANG=EN lo compila en inglés.
+MODLANG ?= ES
+ifeq ($(MODLANG),EN)
+  override CPPFLAGS += -DMOD_LANGUAGE=0
+endif
+
 # Default make rule
 all: rom
 

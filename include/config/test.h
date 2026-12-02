@@ -13,6 +13,12 @@
 // esperan la forma base, así que 20 de ellas fallarían por diseño. Para que la
 // batería siga sirviendo de red de seguridad, aquí se compila con las reglas
 // originales; la megaevolución libre tiene su propia prueba en test/mod.c.
+// MOD: la batería comprueba los mensajes de combate en inglés.
+#undef MOD_LANGUAGE
+#define MOD_LANGUAGE MOD_LANG_EN
+#undef MOD_PICK
+#define MOD_PICK(en, es) en
+
 #undef MOD_FREE_MEGA_EVOLUTION
 #define MOD_FREE_MEGA_EVOLUTION          FALSE
 #undef MOD_FREE_MEGA_NO_KEYSTONE

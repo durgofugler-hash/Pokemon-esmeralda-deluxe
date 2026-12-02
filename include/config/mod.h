@@ -65,4 +65,29 @@
 #define MOD_BOTH_BIKES                  TRUE  // Rydel te da las dos bicis y puedes llevarlas juntas
 #define MOD_BIKE_INSTANT_SWAP           TRUE  // Usar la otra bici mientras montas cambia de bici (no te bajas)
 
+// ----------------------------------------------------------------------------
+//  5. IDIOMA
+//     El juego se compila en español. Los textos que vienen con los dos
+//     idiomas se escriben así:
+//
+//         .name = MOD_PICK(COMPOUND_STRING("Pound"), COMPOUND_STRING("Destructor")),
+//
+//     y MOD_PICK se queda con uno de los dos al compilar. Para compilar en
+//     inglés: make MODLANG=EN (o cambiar MOD_LANGUAGE aquí abajo).
+//     La batería de pruebas de la expansion se compila siempre en inglés,
+//     porque comprueba los mensajes de combate palabra por palabra.
+// ----------------------------------------------------------------------------
+#define MOD_LANG_EN 0
+#define MOD_LANG_ES 1
+
+#ifndef MOD_LANGUAGE
+#define MOD_LANGUAGE MOD_LANG_ES
+#endif
+
+#if MOD_LANGUAGE == MOD_LANG_ES
+#define MOD_PICK(en, es) es
+#else
+#define MOD_PICK(en, es) en
+#endif
+
 #endif // GUARD_CONFIG_MOD_H

@@ -29,7 +29,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_NONE] =
     {
         .name = COMPOUND_STRING("-"),
-        .description = COMPOUND_STRING(""),
+        .description = MOD_PICK(COMPOUND_STRING(""), COMPOUND_STRING(".")),
         .effect = EFFECT_HIT,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -47,10 +47,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POUND] =
     {
-        .name = COMPOUND_STRING("Pound"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Pound"), COMPOUND_STRING("Destructor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Pounds the foe with\n"
-            "forelegs or tail."),
+            "forelegs or tail."), COMPOUND_STRING(
+            "Golpea con las patas\n"
+            "o la cola.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_NORMAL,
@@ -70,10 +72,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_KARATE_CHOP] =
     {
-        .name = COMPOUND_STRING("Karate Chop"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Karate Chop"), COMPOUND_STRING("Golpe kárate")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A chopping attack with a\n"
-            "high critical-hit ratio."),
+            "high critical-hit ratio."), COMPOUND_STRING(
+            "Da un golpe cortante.\n"
+            "Suele ser crítico.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = B_UPDATED_MOVE_TYPES >= GEN_2 ? TYPE_FIGHTING : TYPE_NORMAL,
@@ -94,10 +98,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DOUBLE_SLAP] =
     {
-        .name = COMPOUND_STRING("Double Slap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Double Slap"), COMPOUND_STRING("Doble bofetón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Repeatedly slaps the foe\n"
-            "2 to 5 times."),
+            "2 to 5 times."), COMPOUND_STRING(
+            "Abofetea de 2 a 5\n"
+            "veces seguidas.")),
         .effect = EFFECT_HIT,
         .power = 15,
         .type = TYPE_NORMAL,
@@ -118,10 +124,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_COMET_PUNCH] =
     {
-        .name = COMPOUND_STRING("Comet Punch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Comet Punch"), COMPOUND_STRING("Puño cometa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Repeatedly punches the foe\n"
-            "2 to 5 times."),
+            "2 to 5 times."), COMPOUND_STRING(
+            "Pega de 2 a 5\n"
+            "veces seguidas.")),
         .effect = EFFECT_HIT,
         .power = 18,
         .type = TYPE_NORMAL,
@@ -142,10 +150,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MEGA_PUNCH] =
     {
-        .name = COMPOUND_STRING("Mega Punch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mega Punch"), COMPOUND_STRING("Megapuño")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A strong punch thrown with\n"
-            "incredible power."),
+            "incredible power."), COMPOUND_STRING(
+            "Un puñetazo de gran\n"
+            "potencia.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_NORMAL,
@@ -166,10 +176,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PAY_DAY] =
     {
-        .name = COMPOUND_STRING("Pay Day"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Pay Day"), COMPOUND_STRING("Día de pago")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Throws coins at the foe.\n"
-            "Money is recovered after."),
+            "Money is recovered after."), COMPOUND_STRING(
+            "Arroja monedas\n"
+            "que luego recupera.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_NORMAL,
@@ -190,10 +202,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FIRE_PUNCH] =
     {
-        .name = COMPOUND_STRING("Fire Punch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fire Punch"), COMPOUND_STRING("Puño fuego")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A fiery punch that may burn\n"
-            "the foe."),
+            "the foe."), COMPOUND_STRING(
+            "Puñetazo ardiente.\n"
+            "Puede quemar.")),
         .effect = EFFECT_HIT,
         .power = 75,
         .type = TYPE_FIRE,
@@ -218,7 +232,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ICE_PUNCH] =
     {
-        .name = COMPOUND_STRING("Ice Punch"),
+        .name = MOD_PICK(COMPOUND_STRING("Ice Punch"), COMPOUND_STRING("Puño hielo")),
         .description = COMPOUND_STRING(
             "An icy punch that may\n"
         #if B_USE_FROSTBITE
@@ -250,10 +264,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_THUNDER_PUNCH] =
     {
-        .name = COMPOUND_STRING("Thunder Punch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Thunder Punch"), COMPOUND_STRING("Puño trueno")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An electrified punch that\n"
-            "may paralyze the foe."),
+            "may paralyze the foe."), COMPOUND_STRING(
+            "Puñetazo eléctrico.\n"
+            "Puede paralizar.")),
         .effect = EFFECT_HIT,
         .power = 75,
         .type = TYPE_ELECTRIC,
@@ -278,10 +294,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SCRATCH] =
     {
-        .name = COMPOUND_STRING("Scratch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Scratch"), COMPOUND_STRING("Arañazo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Scratches the foe with\n"
-            "sharp claws."),
+            "sharp claws."), COMPOUND_STRING("Araña con afiladas garras.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_NORMAL,
@@ -300,10 +316,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_VISE_GRIP] =
     {
-        .name = COMPOUND_STRING("Vise Grip"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Vise Grip"), COMPOUND_STRING("Agarre")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Grips the foe with large and\n"
-            "powerful pincers."),
+            "powerful pincers."), COMPOUND_STRING(
+            "Atrapa con potentes\n"
+            "pinzas.")),
         .effect = EFFECT_HIT,
         .power = 55,
         .type = TYPE_NORMAL,
@@ -322,10 +340,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GUILLOTINE] =
     {
-        .name = COMPOUND_STRING("Guillotine"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Guillotine"), COMPOUND_STRING("Guillotina")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A powerful pincer attack\n"
-            "that causes fainting."),
+            "that causes fainting."), COMPOUND_STRING(
+            "Pinzas que pueden\n"
+            "debilitar de un golpe.")),
         .effect = EFFECT_OHKO,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -345,7 +365,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RAZOR_WIND] =
     {
-        .name = COMPOUND_STRING("Razor Wind"),
+        .name = MOD_PICK(COMPOUND_STRING("Razor Wind"), COMPOUND_STRING("Viento afilado")),
         .description = COMPOUND_STRING(
         #if B_UPDATED_MOVE_DATA == GEN_3 || B_UPDATED_MOVE_DATA == GEN_1
             "A 2-turn move that strikes\n"
@@ -382,10 +402,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SWORDS_DANCE] =
     {
-        .name = COMPOUND_STRING("Swords Dance"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Swords Dance"), COMPOUND_STRING("Danza espada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A fighting dance that\n"
-            "sharply raises Attack."),
+            "sharply raises Attack."), COMPOUND_STRING(
+            "Baile que mejora\n"
+            "el ataque.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -413,10 +435,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CUT] =
     {
-        .name = COMPOUND_STRING("Cut"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Cut"), COMPOUND_STRING("Corte")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Cuts the foe with sharp\n"
-            "scythes, claws, etc."),
+            "scythes, claws, etc."), COMPOUND_STRING(
+            "Corta con garras,\n"
+            "guadañas, etc.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_NORMAL,
@@ -436,10 +460,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GUST] =
     {
-        .name = COMPOUND_STRING("Gust"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Gust"), COMPOUND_STRING("Tornado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Strikes the foe with a gust\n"
-            "of wind whipped up by wings."),
+            "of wind whipped up by wings."), COMPOUND_STRING(
+            "Crea un tornado\n"
+            "con las alas.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = B_UPDATED_MOVE_TYPES >= GEN_2 ? TYPE_FLYING : TYPE_NORMAL,
@@ -460,10 +486,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WING_ATTACK] =
     {
-        .name = COMPOUND_STRING("Wing Attack"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Wing Attack"), COMPOUND_STRING("Ataque ala")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Strikes the foe with wings\n"
-            "spread wide."),
+            "spread wide."), COMPOUND_STRING(
+            "Golpea al objetivo\n"
+            "con las alas.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_2 ? 60 : 35,
         .type = TYPE_FLYING,
@@ -482,10 +510,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WHIRLWIND] =
     {
-        .name = COMPOUND_STRING("Whirlwind"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Whirlwind"), COMPOUND_STRING("Remolino")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Blows away the foe to switch\n"
-            "it out or end wild battles."),
+            "it out or end wild battles."), COMPOUND_STRING(
+            "Se lleva al rival\n"
+            "y termina el combate.")),
         .effect = EFFECT_ROAR,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -525,10 +555,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLY] =
     {
-        .name = COMPOUND_STRING("Fly"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fly"), COMPOUND_STRING("Vuelo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Flies up on the first turn,\n"
-            "then strikes the next turn."),
+            "then strikes the next turn."), COMPOUND_STRING(
+            "1{SUPER_ER} turno: vuela.\n"
+            "2º: ataca.")),
         .effect = EFFECT_SEMI_INVULNERABLE,
         .power = B_UPDATED_MOVE_DATA >= GEN_4 ? 90 : 70,
         .type = TYPE_FLYING,
@@ -553,10 +585,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BIND] =
     {
-        .name = COMPOUND_STRING("Bind"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bind"), COMPOUND_STRING("Atadura")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Binds and squeezes the foe\n"
-            "for "BINDING_TURNS" turns."),
+            "for "BINDING_TURNS" turns."), COMPOUND_STRING(
+            "Ata y oprime\n"
+            ""BINDING_TURNS" turnos.")),
         .effect = EFFECT_HIT,
         .power = 15,
         .type = TYPE_NORMAL,
@@ -581,10 +615,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SLAM] =
     {
-        .name = COMPOUND_STRING("Slam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Slam"), COMPOUND_STRING("Atizar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Slams the foe with a long\n"
-            "tail, vine, etc."),
+            "tail, vine, etc."), COMPOUND_STRING(
+            "Golpea con las\n"
+            "extremidades.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_NORMAL,
@@ -605,10 +641,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_VINE_WHIP] =
     {
-        .name = COMPOUND_STRING("Vine Whip"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Vine Whip"), COMPOUND_STRING("Látigo cepa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Strikes the foe with\n"
-            "slender, whiplike vines."),
+            "slender, whiplike vines."), COMPOUND_STRING(
+            "Azota al enemigo\n"
+            "con ramas finas.")),
     #if B_UPDATED_MOVE_DATA >= GEN_6
         .pp = 25,
     #elif B_UPDATED_MOVE_DATA >= GEN_4
@@ -633,10 +671,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STOMP] =
     {
-        .name = COMPOUND_STRING("Stomp"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Stomp"), COMPOUND_STRING("Pisotón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Stomps the enemy with a big\n"
-            "foot. May cause flinching."),
+            "foot. May cause flinching."), COMPOUND_STRING(
+            "Tremendo pisotón\n"
+            "que puede causar retroceso.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_NORMAL,
@@ -662,10 +702,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DOUBLE_KICK] =
     {
-        .name = COMPOUND_STRING("Double Kick"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Double Kick"), COMPOUND_STRING("Doble patada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A double-kicking attack\n"
-            "that strikes the foe twice."),
+            "that strikes the foe twice."), COMPOUND_STRING(
+            "Una patada doble.\n"
+            "Golpea 2 veces.")),
         .effect = EFFECT_HIT,
         .power = 30,
         .type = TYPE_FIGHTING,
@@ -686,10 +728,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MEGA_KICK] =
     {
-        .name = COMPOUND_STRING("Mega Kick"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mega Kick"), COMPOUND_STRING("Megapatada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An extremely powerful kick\n"
-            "with intense force."),
+            "with intense force."), COMPOUND_STRING(
+            "Patada de extrema\n"
+            "fuerza.")),
         .effect = EFFECT_HIT,
         .power = 120,
         .type = TYPE_NORMAL,
@@ -709,10 +753,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_JUMP_KICK] =
     {
-        .name = COMPOUND_STRING("Jump Kick"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Jump Kick"), COMPOUND_STRING("Patada salto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A strong jumping kick. May\n"
-            "miss and hurt the kicker."),
+            "miss and hurt the kicker."), COMPOUND_STRING(
+            "Si falla, dañará\n"
+            "a quien lo usa.")),
     #if B_UPDATED_MOVE_DATA >= GEN_5
         .power = 100,
     #elif B_UPDATED_MOVE_DATA == GEN_4
@@ -739,10 +785,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROLLING_KICK] =
     {
-        .name = COMPOUND_STRING("Rolling Kick"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rolling Kick"), COMPOUND_STRING("Patada giro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A fast kick delivered from\n"
-            "a rapid spin. May flinch."),
+            "a rapid spin. May flinch."), COMPOUND_STRING(
+            "Patada rápida y circular.\n"
+            "Puede hacer retroceder.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_FIGHTING,
@@ -767,10 +815,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SAND_ATTACK] =
     {
-        .name = COMPOUND_STRING("Sand Attack"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sand Attack"), COMPOUND_STRING("Ataque arena")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lowers the foe's accuracy\n"
-            "by hurling sand in its face."),
+            "by hurling sand in its face."), COMPOUND_STRING(
+            "Arroja arena a la cara\n"
+            "y baja la precisión.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = B_UPDATED_MOVE_TYPES >= GEN_2 ? TYPE_GROUND : TYPE_NORMAL,
@@ -795,10 +845,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEADBUTT] =
     {
-        .name = COMPOUND_STRING("Headbutt"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Headbutt"), COMPOUND_STRING("Golpe cabeza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A ramming attack that may\n"
-            "cause flinching."),
+            "cause flinching."), COMPOUND_STRING(
+            "Cabezazo que puede\n"
+            "hacer retroceder al rival.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_NORMAL,
@@ -822,10 +874,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HORN_ATTACK] =
     {
-        .name = COMPOUND_STRING("Horn Attack"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Horn Attack"), COMPOUND_STRING("Cornada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Jabs the foe with sharp\n"
-            "horns."),
+            "horns."), COMPOUND_STRING(
+            "Ataca al enemigo\n"
+            "con afilados cuernos.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_NORMAL,
@@ -844,10 +898,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FURY_ATTACK] =
     {
-        .name = COMPOUND_STRING("Fury Attack"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fury Attack"), COMPOUND_STRING("Ataque furia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Jabs the foe 2 to 5 times\n"
-            "with sharp horns, etc."),
+            "with sharp horns, etc."), COMPOUND_STRING(
+            "Cornea al enemigo\n"
+            "de 2 a 5 veces.")),
         .effect = EFFECT_HIT,
         .power = 15,
         .type = TYPE_NORMAL,
@@ -867,10 +923,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HORN_DRILL] =
     {
-        .name = COMPOUND_STRING("Horn Drill"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Horn Drill"), COMPOUND_STRING("Perforador")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A one-hit KO attack that\n"
-            "uses a horn like a drill."),
+            "uses a horn like a drill."), COMPOUND_STRING(
+            "Ataque taladro.\n"
+            "Fulmina en 1 golpe.")),
         .effect = EFFECT_OHKO,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -890,10 +948,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TACKLE] =
     {
-        .name = COMPOUND_STRING("Tackle"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Tackle"), COMPOUND_STRING("Placaje")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Charges the foe with a full-\n"
-            "body tackle."),
+            "body tackle."), COMPOUND_STRING(
+            "Embiste con todo\n"
+            "el cuerpo.")),
     #if B_UPDATED_MOVE_DATA >= GEN_7
         .power = 40,
     #elif B_UPDATED_MOVE_DATA >= GEN_5
@@ -918,10 +978,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BODY_SLAM] =
     {
-        .name = COMPOUND_STRING("Body Slam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Body Slam"), COMPOUND_STRING("Golpe cuerpo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A full-body slam that may\n"
-            "cause paralysis."),
+            "cause paralysis."), COMPOUND_STRING(
+            "Ataque corporal\n"
+            "que puede paralizar.")),
         .effect = EFFECT_HIT,
         .power = 85,
         .type = TYPE_NORMAL,
@@ -947,10 +1009,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WRAP] =
     {
-        .name = COMPOUND_STRING("Wrap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Wrap"), COMPOUND_STRING("Constricción")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Wraps and squeezes the foe\n"
-            BINDING_TURNS" times with vines, etc."),
+            BINDING_TURNS" times with vines, etc."), COMPOUND_STRING(
+            "Oprime con ramas al rival\n"
+            BINDING_TURNS" turnos.")),
         .effect = EFFECT_HIT,
         .power = 15,
         .type = TYPE_NORMAL,
@@ -975,10 +1039,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TAKE_DOWN] =
     {
-        .name = COMPOUND_STRING("Take Down"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Take Down"), COMPOUND_STRING("Derribo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A reckless charge attack\n"
-            "that also hurts the user."),
+            "that also hurts the user."), COMPOUND_STRING(
+            "Carga desmedida que\n"
+            "también hiere al agresor.")),
         .effect = EFFECT_RECOIL,
         .power = 90,
         .type = TYPE_NORMAL,
@@ -999,10 +1065,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_THRASH] =
     {
-        .name = COMPOUND_STRING("Thrash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Thrash"), COMPOUND_STRING("Golpe")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A rampage of 2 to 3 turns\n"
-            "that confuses the user."),
+            "that confuses the user."), COMPOUND_STRING(
+            "Dura de 2 a 3 turnos\n"
+            "y acaba confundiéndote.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 120 : 90,
         .type = TYPE_NORMAL,
@@ -1027,10 +1095,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DOUBLE_EDGE] =
     {
-        .name = COMPOUND_STRING("Double-Edge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Double-Edge"), COMPOUND_STRING("Doble filo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A life-risking tackle that\n"
-            "also hurts the user."),
+            "also hurts the user."), COMPOUND_STRING(
+            "Ataque arriesgado que\n"
+            "también hiere al agresor.")),
         .effect = EFFECT_RECOIL,
         .power = B_UPDATED_MOVE_DATA >= GEN_2 ? 120 : 100,
         .type = TYPE_NORMAL,
@@ -1051,10 +1121,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TAIL_WHIP] =
     {
-        .name = COMPOUND_STRING("Tail Whip"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Tail Whip"), COMPOUND_STRING("Látigo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Wags the tail to lower the\n"
-            "foes' Defense."),
+            "foes' Defense."), COMPOUND_STRING(
+            "Agita la cola para bajar\n"
+            "la defensa del otro.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -1078,10 +1150,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POISON_STING] =
     {
-        .name = COMPOUND_STRING("Poison Sting"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Poison Sting"), COMPOUND_STRING("Picotazo veneno")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A toxic attack with barbs,\n"
-            "etc., that may poison."),
+            "etc., that may poison."), COMPOUND_STRING(
+            "Puede envenenar al\n"
+            "enemigo con púas, etc.")),
         .effect = EFFECT_HIT,
         .power = 15,
         .type = TYPE_POISON,
@@ -1103,10 +1177,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TWINEEDLE] =
     {
-        .name = COMPOUND_STRING("Twineedle"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Twineedle"), COMPOUND_STRING("Doble ataque")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Stingers on the forelegs jab\n"
-            "the foe twice. May poison."),
+            "the foe twice. May poison."), COMPOUND_STRING(
+            "Aguijonea al rival 2\n"
+            "veces. Puede envenenar.")),
         .effect = EFFECT_HIT,
         .power = 25,
         .type = TYPE_BUG,
@@ -1131,10 +1207,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PIN_MISSILE] =
     {
-        .name = COMPOUND_STRING("Pin Missile"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Pin Missile"), COMPOUND_STRING("Pin misil")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sharp pins are fired to\n"
-            "strike 2 to 5 times."),
+            "strike 2 to 5 times."), COMPOUND_STRING(
+            "Lanza finas púas que\n"
+            "hieren de 2 a 5 veces.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 25 : 14,
         .type = TYPE_BUG,
@@ -1153,10 +1231,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LEER] =
     {
-        .name = COMPOUND_STRING("Leer"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Leer"), COMPOUND_STRING("Malicioso")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Frightens the foes with a\n"
-            "leer to lower Defense."),
+            "leer to lower Defense."), COMPOUND_STRING(
+            "Asusta al enemigo\n"
+            "para bajar su defensa.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -1180,10 +1260,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BITE] =
     {
-        .name = COMPOUND_STRING("Bite"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bite"), COMPOUND_STRING("Mordisco")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Bites with vicious fangs.\n"
-            "May cause flinching."),
+            "May cause flinching."), COMPOUND_STRING(
+            "Un voraz bocado\n"
+            "que puede causar retroceso.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = B_UPDATED_MOVE_TYPES >= GEN_2 ? TYPE_DARK : TYPE_NORMAL,
@@ -1208,10 +1290,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GROWL] =
     {
-        .name = COMPOUND_STRING("Growl"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Growl"), COMPOUND_STRING("Gruñido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Growls cutely to lower the\n"
-            "foes' Attack."),
+            "foes' Attack."), COMPOUND_STRING(
+            "Dulce gruñido que reduce\n"
+            "el ataque del otro.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -1237,10 +1321,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROAR] =
     {
-        .name = COMPOUND_STRING("Roar"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Roar"), COMPOUND_STRING("Rugido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The foe is scared to switch\n"
-            "it out or end wild battles."),
+            "it out or end wild battles."), COMPOUND_STRING(
+            "Fuerza cambia de rival\n"
+            "o finaliza el combate.")),
         .effect = EFFECT_ROAR,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -1275,10 +1361,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SING] =
     {
-        .name = COMPOUND_STRING("Sing"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sing"), COMPOUND_STRING("Canto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A soothing song lulls the\n"
-            "foe into a deep slumber."),
+            "foe into a deep slumber."), COMPOUND_STRING(
+            "Cancioncilla que puede\n"
+            "dormir al enemigo.")),
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -1305,10 +1393,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SUPERSONIC] =
     {
-        .name = COMPOUND_STRING("Supersonic"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Supersonic"), COMPOUND_STRING("Supersónico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Emits bizarre sound waves\n"
-            "that confuse the foe."),
+            "that confuse the foe."), COMPOUND_STRING(
+            "Raras ondas sónicas\n"
+            "que pueden confundir.")),
         .effect = EFFECT_CONFUSE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -1334,10 +1424,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SONIC_BOOM] =
     {
-        .name = COMPOUND_STRING("Sonic Boom"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sonic Boom"), COMPOUND_STRING("Bomba sónica")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Launches shock waves that\n"
-            "always inflict 20 HP damage."),
+            "always inflict 20 HP damage."), COMPOUND_STRING(
+            "Lanza ondas de choque\n"
+            "que restan 20 PS.")),
         .effect = EFFECT_FIXED_HP_DAMAGE,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -1357,7 +1449,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DISABLE] =
     {
-        .name = COMPOUND_STRING("Disable"),
+        .name = MOD_PICK(COMPOUND_STRING("Disable"), COMPOUND_STRING("Anulación")),
         #if B_DISABLE_TURNS == GEN_1
         .description = COMPOUND_STRING(
             "Prevents the foe from using\n"
@@ -1409,7 +1501,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ACID] =
     {
-        .name = COMPOUND_STRING("Acid"),
+        .name = MOD_PICK(COMPOUND_STRING("Acid"), COMPOUND_STRING("Ácido")),
         .description = COMPOUND_STRING(
             "Sprays a hide-melting acid.\n"
         #if B_UPDATED_MOVE_DATA >= GEN_4
@@ -1440,10 +1532,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_EMBER] =
     {
-        .name = COMPOUND_STRING("Ember"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Ember"), COMPOUND_STRING("Ascuas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A weak fire attack that may\n"
-            "inflict a burn."),
+            "inflict a burn."), COMPOUND_STRING(
+            "Débil ataque de fuego\n"
+            "que puede quemar.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_FIRE,
@@ -1465,10 +1559,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLAMETHROWER] =
     {
-        .name = COMPOUND_STRING("Flamethrower"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Flamethrower"), COMPOUND_STRING("Lanzallamas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A powerful fire attack that\n"
-            "may inflict a burn."),
+            "may inflict a burn."), COMPOUND_STRING(
+            "Ataque ígneo que puede\n"
+            "causar quemaduras.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 90 : 95,
         .type = TYPE_FIRE,
@@ -1491,10 +1587,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MIST] =
     {
-        .name = COMPOUND_STRING("Mist"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mist"), COMPOUND_STRING("Neblina")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Creates a mist that stops\n"
-            "lowering of allies' stats."),
+            "lowering of allies' stats."), COMPOUND_STRING(
+            "Crea una niebla que protege\n"
+            "de reducción de estadísticas.")),
         .effect = EFFECT_MIST,
         .power = 0,
         .type = TYPE_ICE,
@@ -1520,10 +1618,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WATER_GUN] =
     {
-        .name = COMPOUND_STRING("Water Gun"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Water Gun"), COMPOUND_STRING("Pistola agua")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Squirts water to attack\n"
-            "the foe."),
+            "the foe."), COMPOUND_STRING(
+            "Rocía agua para atacar.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_WATER,
@@ -1541,10 +1640,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HYDRO_PUMP] =
     {
-        .name = COMPOUND_STRING("Hydro Pump"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Hydro Pump"), COMPOUND_STRING("Hidrobomba")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Blasts water at high power\n"
-            "to strike the foe."),
+            "to strike the foe."), COMPOUND_STRING(
+            "Lanza agua a chorros\n"
+            "para atacar.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 110 : 120,
         .type = TYPE_WATER,
@@ -1591,7 +1692,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ICE_BEAM] =
     {
-        .name = COMPOUND_STRING("Ice Beam"),
+        .name = MOD_PICK(COMPOUND_STRING("Ice Beam"), COMPOUND_STRING("Rayo hielo")),
         .description = COMPOUND_STRING(
             "Blasts the foe with an icy\n"
         #if B_USE_FROSTBITE
@@ -1623,7 +1724,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BLIZZARD] =
     {
-        .name = COMPOUND_STRING("Blizzard"),
+        .name = MOD_PICK(COMPOUND_STRING("Blizzard"), COMPOUND_STRING("Ventisca")),
         .description = COMPOUND_STRING(
             "Hits the foes with an icy\n"
         #if B_USE_FROSTBITE
@@ -1655,10 +1756,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYBEAM] =
     {
-        .name = COMPOUND_STRING("Psybeam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Psybeam"), COMPOUND_STRING("Psicorrayo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Fires a peculiar ray that\n"
-            "may confuse the foe."),
+            "may confuse the foe."), COMPOUND_STRING(
+            "Extraño rayo que puede\n"
+            "causar confusión.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_PSYCHIC,
@@ -1681,10 +1784,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BUBBLE_BEAM] =
     {
-        .name = COMPOUND_STRING("Bubble Beam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bubble Beam"), COMPOUND_STRING("Rayo burbuja")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Forcefully sprays bubbles\n"
-            "that may lower Speed."),
+            "that may lower Speed."), COMPOUND_STRING(
+            "Diluvio de burbujas que\n"
+            "puede bajar la velocidad.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_WATER,
@@ -1707,10 +1812,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AURORA_BEAM] =
     {
-        .name = COMPOUND_STRING("Aurora Beam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Aurora Beam"), COMPOUND_STRING("Rayo aurora")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Fires a rainbow-colored\n"
-            "beam that may lower Attack."),
+            "beam that may lower Attack."), COMPOUND_STRING(
+            "Rayo multicolor que\n"
+            "puede reducir ataque.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_ICE,
@@ -1733,7 +1840,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HYPER_BEAM] =
     {
-        .name = COMPOUND_STRING("Hyper Beam"),
+        .name = MOD_PICK(COMPOUND_STRING("Hyper Beam"), COMPOUND_STRING("Hiperrayo")),
         .description = COMPOUND_STRING(
         #if B_SKIP_RECHARGE != GEN_1
             "Powerful, but leaves the\n"
@@ -1765,10 +1872,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PECK] =
     {
-        .name = COMPOUND_STRING("Peck"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Peck"), COMPOUND_STRING("Picotazo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks the foe with a\n"
-            "jabbing beak, etc."),
+            "jabbing beak, etc."), COMPOUND_STRING(
+            "Ataca con un punzante\n"
+            "pico.")),
         .effect = EFFECT_HIT,
         .power = 35,
         .type = TYPE_FLYING,
@@ -1787,10 +1896,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRILL_PECK] =
     {
-        .name = COMPOUND_STRING("Drill Peck"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Drill Peck"), COMPOUND_STRING("Pico taladro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A corkscrewing attack with\n"
-            "the beak acting as a drill."),
+            "the beak acting as a drill."), COMPOUND_STRING(
+            "Picotazo giratorio y\n"
+            "perforador muy potente.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_FLYING,
@@ -1810,10 +1921,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SUBMISSION] =
     {
-        .name = COMPOUND_STRING("Submission"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Submission"), COMPOUND_STRING("Sumisión")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A reckless body slam that\n"
-            "also hurts the user."),
+            "also hurts the user."), COMPOUND_STRING(
+            "Golpe desmedido que\n"
+            "también hiere al agresor.")),
         .effect = EFFECT_RECOIL,
         .power = 80,
         .type = TYPE_FIGHTING,
@@ -1834,7 +1947,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LOW_KICK] =
     {
-        .name = COMPOUND_STRING("Low Kick"),
+        .name = MOD_PICK(COMPOUND_STRING("Low Kick"), COMPOUND_STRING("Patada baja")),
             .description = COMPOUND_STRING(
     #if B_UPDATED_MOVE_DATA >= GEN_3
             "A kick that inflicts more\n"
@@ -1866,10 +1979,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_COUNTER] =
     {
-        .name = COMPOUND_STRING("Counter"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Counter"), COMPOUND_STRING("Contraataque")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Retaliates any physical hit\n"
-            "with double the power."),
+            "with double the power."), COMPOUND_STRING(
+            "Devuelve un golpe físico\n"
+            "por duplicado.")),
         .effect = EFFECT_REFLECT_DAMAGE,
         .power = 1,
         .type = TYPE_FIGHTING,
@@ -1900,10 +2015,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SEISMIC_TOSS] =
     {
-        .name = COMPOUND_STRING("Seismic Toss"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Seismic Toss"), COMPOUND_STRING("Sísmico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Inflicts damage identical\n"
-            "to the user's level."),
+            "to the user's level."), COMPOUND_STRING(
+            "Resta los mismos PS que\n"
+            "nivel tenga el agresor.")),
         .effect = EFFECT_LEVEL_DAMAGE,
         .power = 1,
         .type = TYPE_FIGHTING,
@@ -1924,10 +2041,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STRENGTH] =
     {
-        .name = COMPOUND_STRING("Strength"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Strength"), COMPOUND_STRING("Fuerza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Builds enormous power,\n"
-            "then slams the foe."),
+            "then slams the foe."), COMPOUND_STRING(
+            "Potente ataque físico.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_NORMAL,
@@ -1947,10 +2065,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ABSORB] =
     {
-        .name = COMPOUND_STRING("Absorb"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Absorb"), COMPOUND_STRING("Absorber")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack that absorbs\n"
-            "half the damage inflicted."),
+            "half the damage inflicted."), COMPOUND_STRING(
+            "Absorbe la mitad del daño\n"
+            "producido.")),
         .effect = EFFECT_HIT,
         .power = 20,
         .type = TYPE_GRASS,
@@ -1974,7 +2094,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MEGA_DRAIN] =
     {
-        .name = COMPOUND_STRING("Mega Drain"),
+        .name = MOD_PICK(COMPOUND_STRING("Mega Drain"), COMPOUND_STRING("Megaagotar")),
         .description = COMPOUND_STRING(
             "An attack that absorbs\n"
             "half the damage inflicted."),
@@ -2002,10 +2122,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LEECH_SEED] =
     {
-        .name = COMPOUND_STRING("Leech Seed"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Leech Seed"), COMPOUND_STRING("Drenadoras")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Plants a seed on the foe to\n"
-            "steal HP on every turn."),
+            "steal HP on every turn."), COMPOUND_STRING(
+            "Planta tres semillas que\n"
+            "quitan PS en cada turno.")),
         .effect = EFFECT_LEECH_SEED,
         .power = 0,
         .type = TYPE_GRASS,
@@ -2029,7 +2151,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GROWTH] =
     {
-        .name = COMPOUND_STRING("Growth"),
+        .name = MOD_PICK(COMPOUND_STRING("Growth"), COMPOUND_STRING("Desarrollo")),
         .description = COMPOUND_STRING(
         #if B_GROWTH_STAT_RAISE >= GEN_5
             "Forces the body to grow and\n"
@@ -2065,10 +2187,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RAZOR_LEAF] =
     {
-        .name = COMPOUND_STRING("Razor Leaf"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Razor Leaf"), COMPOUND_STRING("Hoja afilada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Cuts enemies with leaves.\n"
-            "High critical-hit ratio."),
+            "High critical-hit ratio."), COMPOUND_STRING(
+            "Corta con hojas.\n"
+            "Suele ser crítico.")),
         .effect = EFFECT_HIT,
         .power = 55,
         .type = TYPE_GRASS,
@@ -2089,10 +2213,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SOLAR_BEAM] =
     {
-        .name = COMPOUND_STRING("Solar Beam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Solar Beam"), COMPOUND_STRING("Rayo solar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Absorbs light in one turn,\n"
-            "then attacks next turn."),
+            "then attacks next turn."), COMPOUND_STRING(
+            "1{SUPER_ER} turno: absorbe luz.\n"
+            "2º: ataca.")),
         .effect = EFFECT_SOLAR_BEAM,
         .power = 120,
         .type = TYPE_GRASS,
@@ -2114,10 +2240,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POISON_POWDER] =
     {
-        .name = COMPOUND_STRING("Poison Powder"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Poison Powder"), COMPOUND_STRING("Polvo veneno")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Scatters a toxic powder\n"
-            "that poisons the foe."),
+            "that poisons the foe."), COMPOUND_STRING(
+            "Polvo tóxico que puede\n"
+            "envenenar al enemigo.")),
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_POISON,
@@ -2143,10 +2271,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STUN_SPORE] =
     {
-        .name = COMPOUND_STRING("Stun Spore"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Stun Spore"), COMPOUND_STRING("Paralizador")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Scatters a powder that\n"
-            "paralyzes the foe."),
+            "paralyzes the foe."), COMPOUND_STRING(
+            "Esparce polvo que puede\n"
+            "paralizar al enemigo.")),
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_GRASS,
@@ -2172,10 +2302,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SLEEP_POWDER] =
     {
-        .name = COMPOUND_STRING("Sleep Powder"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sleep Powder"), COMPOUND_STRING("Somnífero")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Scatters a powder that\n"
-            "causes the foe to sleep."),
+            "causes the foe to sleep."), COMPOUND_STRING(
+            "Esparce polvo que puede\n"
+            "dormir al enemigo.")),
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_GRASS,
@@ -2201,10 +2333,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PETAL_DANCE] =
     {
-        .name = COMPOUND_STRING("Petal Dance"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Petal Dance"), COMPOUND_STRING("Danza pétalo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A rampage of 2 to 3 turns\n"
-            "that confuses the user."),
+            "that confuses the user."), COMPOUND_STRING(
+            "Dura de 2 a 3 turnos\n"
+            "y acaba confundiéndote.")),
     #if B_UPDATED_MOVE_DATA >= GEN_5
         .power = 120,
     #elif B_UPDATED_MOVE_DATA == GEN_4
@@ -2236,7 +2370,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STRING_SHOT] =
     {
-        .name = COMPOUND_STRING("String Shot"),
+        .name = MOD_PICK(COMPOUND_STRING("String Shot"), COMPOUND_STRING("Disparo demora")),
         .description = COMPOUND_STRING(
             "Binds the foe with string\n"
         #if B_UPDATED_MOVE_DATA >= GEN_6
@@ -2267,10 +2401,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRAGON_RAGE] =
     {
-        .name = COMPOUND_STRING("Dragon Rage"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dragon Rage"), COMPOUND_STRING("Furia dragón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Launches shock waves that\n"
-            "always inflict 40 HP damage."),
+            "always inflict 40 HP damage."), COMPOUND_STRING(
+            "Cadena de ondas de\n"
+            "choque que quitan 40 PS.")),
         .effect = EFFECT_FIXED_HP_DAMAGE,
         .power = 1,
         .type = TYPE_DRAGON,
@@ -2291,10 +2427,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FIRE_SPIN] =
     {
-        .name = COMPOUND_STRING("Fire Spin"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fire Spin"), COMPOUND_STRING("Giro fuego")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Traps the foe in a ring of\n"
-            "fire for "BINDING_TURNS" turns."),
+            "fire for "BINDING_TURNS" turns."), COMPOUND_STRING(
+            "Un aro de fuego que\n"
+            "atrapa "BINDING_TURNS" veces.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 35 : 15,
         .type = TYPE_FIRE,
@@ -2318,10 +2456,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_THUNDER_SHOCK] =
     {
-        .name = COMPOUND_STRING("Thunder Shock"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Thunder Shock"), COMPOUND_STRING("Impactrueno")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An electrical attack that\n"
-            "may paralyze the foe."),
+            "may paralyze the foe."), COMPOUND_STRING(
+            "Ataque eléctrico que\n"
+            "puede paralizar al enemigo.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_ELECTRIC,
@@ -2343,10 +2483,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_THUNDERBOLT] =
     {
-        .name = COMPOUND_STRING("Thunderbolt"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Thunderbolt"), COMPOUND_STRING("Rayo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A strong electrical attack\n"
-            "that may paralyze the foe."),
+            "that may paralyze the foe."), COMPOUND_STRING(
+            "Duro ataque eléctrico que\n"
+            "puede paralizar al enemigo.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 90 : 95,
         .type = TYPE_ELECTRIC,
@@ -2369,10 +2511,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_THUNDER_WAVE] =
     {
-        .name = COMPOUND_STRING("Thunder Wave"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Thunder Wave"), COMPOUND_STRING("Onda trueno")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A weak jolt of electricity\n"
-            "that paralyzes the foe."),
+            "that paralyzes the foe."), COMPOUND_STRING(
+            "Una descarga que puede\n"
+            "paralizar al enemigo.")),
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_ELECTRIC,
@@ -2397,10 +2541,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_THUNDER] =
     {
-        .name = COMPOUND_STRING("Thunder"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Thunder"), COMPOUND_STRING("Trueno")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A lightning attack that may\n"
-            "cause paralysis."),
+            "cause paralysis."), COMPOUND_STRING(
+            "Un estruendo que puede\n"
+            "paralizar al enemigo.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 110 : 120,
         .type = TYPE_ELECTRIC,
@@ -2426,10 +2572,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROCK_THROW] =
     {
-        .name = COMPOUND_STRING("Rock Throw"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rock Throw"), COMPOUND_STRING("Lanzarrocas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Throws small rocks to\n"
-            "strike the foe."),
+            "strike the foe."), COMPOUND_STRING(
+            "Tira pequeñas rocas\n"
+            "al enemigo.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_ROCK,
@@ -2447,10 +2595,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_EARTHQUAKE] =
     {
-        .name = COMPOUND_STRING("Earthquake"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Earthquake"), COMPOUND_STRING("Terremoto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A powerful quake that\n"
-            "hits all other Pokémon."),
+            "hits all other Pokémon."), COMPOUND_STRING(
+            "Poderoso temblor que golpea\n"
+            "a todos menos Voladores.")),
         .effect = EFFECT_EARTHQUAKE,
         .power = 100,
         .type = TYPE_GROUND,
@@ -2472,10 +2622,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FISSURE] =
     {
-        .name = COMPOUND_STRING("Fissure"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fissure"), COMPOUND_STRING("Fisura")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A one-hit KO move that\n"
-            "drops the foe in a fissure."),
+            "drops the foe in a fissure."), COMPOUND_STRING(
+            "Ataque de tierra.\n"
+            "Fulmina en 1 golpe.")),
         .effect = EFFECT_OHKO,
         .power = 1,
         .type = TYPE_GROUND,
@@ -2496,10 +2648,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DIG] =
     {
-        .name = COMPOUND_STRING("Dig"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dig"), COMPOUND_STRING("Excavar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Digs underground the first\n"
-            "turn and strikes next turn."),
+            "turn and strikes next turn."), COMPOUND_STRING(
+            "1{SUPER_ER} turno: cava.\n"
+            "2º: ataca.")),
         .effect = EFFECT_SEMI_INVULNERABLE,
     #if B_UPDATED_MOVE_DATA >= GEN_4
         .power = 80,
@@ -2530,10 +2684,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TOXIC] =
     {
-        .name = COMPOUND_STRING("Toxic"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Toxic"), COMPOUND_STRING("Tóxico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Poisons the foe with an\n"
-            "intensifying toxin."),
+            "intensifying toxin."), COMPOUND_STRING(
+            "Envenena al rival\n"
+            "de forma progresiva.")),
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_POISON,
@@ -2559,10 +2715,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CONFUSION] =
     {
-        .name = COMPOUND_STRING("Confusion"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Confusion"), COMPOUND_STRING("Confusión")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A psychic attack that may\n"
-            "cause confusion."),
+            "cause confusion."), COMPOUND_STRING(
+            "Ataque psíquico que\n"
+            "puede causar confusión.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_PSYCHIC,
@@ -2584,10 +2742,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYCHIC] =
     {
-        .name = COMPOUND_STRING("Psychic"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Psychic"), COMPOUND_STRING("Psíquico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A powerful psychic attack\n"
-            "that may lower Sp. Def."),
+            "that may lower Sp. Def."), COMPOUND_STRING(
+            "Fuerte ataque que puede\n"
+            "bajar defensa especial.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_PSYCHIC,
@@ -2611,10 +2771,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HYPNOSIS] =
     {
-        .name = COMPOUND_STRING("Hypnosis"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Hypnosis"), COMPOUND_STRING("Hipnosis")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A hypnotizing move that\n"
-            "induces sleep."),
+            "induces sleep."), COMPOUND_STRING(
+            "Ataque hipnótico que\n"
+            "puede dormir al enemigo.")),
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -2639,10 +2801,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MEDITATE] =
     {
-        .name = COMPOUND_STRING("Meditate"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Meditate"), COMPOUND_STRING("Meditación")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Meditates in a peaceful\n"
-            "fashion to raise Attack."),
+            "fashion to raise Attack."), COMPOUND_STRING(
+            "Reposa y medita para\n"
+            "aumentar el ataque.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -2669,10 +2833,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AGILITY] =
     {
-        .name = COMPOUND_STRING("Agility"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Agility"), COMPOUND_STRING("Agilidad")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Relaxes the body to sharply\n"
-            "raise Speed."),
+            "raise Speed."), COMPOUND_STRING(
+            "Relaja el cuerpo\n"
+            "para ganar velocidad.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -2699,10 +2865,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_QUICK_ATTACK] =
     {
-        .name = COMPOUND_STRING("Quick Attack"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Quick Attack"), COMPOUND_STRING("Ataque rápido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An extremely fast attack\n"
-            "that always strikes first."),
+            "that always strikes first."), COMPOUND_STRING(
+            "Ataque rápido que permite\n"
+            "golpear en 1{SUPER_ER} lugar.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_NORMAL,
@@ -2722,10 +2890,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RAGE] =
     {
-        .name = COMPOUND_STRING("Rage"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rage"), COMPOUND_STRING("Furia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Raises the user's Attack\n"
-            "every time it is hit."),
+            "every time it is hit."), COMPOUND_STRING(
+            "Mejora tu ataque cada\n"
+            "vez que te golpean.")),
         .effect = EFFECT_HIT,
         .power = 20,
         .type = TYPE_NORMAL,
@@ -2748,7 +2918,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TELEPORT] =
     {
-        .name = COMPOUND_STRING("Teleport"),
+        .name = MOD_PICK(COMPOUND_STRING("Teleport"), COMPOUND_STRING("Teletransporte")),
         .description = COMPOUND_STRING(
         #if B_TELEPORT_BEHAVIOR >= GEN_8
             "The user switches places\n"
@@ -2777,10 +2947,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_NIGHT_SHADE] =
     {
-        .name = COMPOUND_STRING("Night Shade"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Night Shade"), COMPOUND_STRING("Tinieblas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Inflicts damage identical\n"
-            "to the user's level."),
+            "to the user's level."), COMPOUND_STRING(
+            "Se restarán tantos PS\n"
+            "como nivel tenga el agresor.")),
         .effect = EFFECT_LEVEL_DAMAGE,
         .power = 1,
         .type = TYPE_GHOST,
@@ -2799,10 +2971,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MIMIC] =
     {
-        .name = COMPOUND_STRING("Mimic"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mimic"), COMPOUND_STRING("Mimético")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Copies the last move used by\n"
-            "the foe during one battle."),
+            "the foe during one battle."), COMPOUND_STRING(
+            "Copia último ataque\n"
+            "usado por enemigo.")),
         .effect = EFFECT_MIMIC,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -2833,10 +3007,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SCREECH] =
     {
-        .name = COMPOUND_STRING("Screech"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Screech"), COMPOUND_STRING("Chirrido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Emits a screech to harshly\n"
-            "lower the foe's Defense."),
+            "lower the foe's Defense."), COMPOUND_STRING(
+            "Ruido agudo que baja mucho\n"
+            "la defensa del rival.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -2863,10 +3039,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DOUBLE_TEAM] =
     {
-        .name = COMPOUND_STRING("Double Team"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Double Team"), COMPOUND_STRING("Doble equipo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Creates illusory copies to\n"
-            "raise evasiveness."),
+            "raise evasiveness."), COMPOUND_STRING(
+            "Crea espejismos para \n"
+            "mejorar la evasión.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -2893,10 +3071,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RECOVER] =
     {
-        .name = COMPOUND_STRING("Recover"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Recover"), COMPOUND_STRING("Recuperación")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Recovers up to half the\n"
-            "user's maximum HP."),
+            "user's maximum HP."), COMPOUND_STRING(
+            "Restaura hasta la mitad\n"
+            "de los PS máximos.")),
     #if B_UPDATED_MOVE_DATA >= GEN_9
         .pp = 5,
     #elif B_UPDATED_MOVE_DATA >= GEN_4
@@ -2930,10 +3110,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HARDEN] =
     {
-        .name = COMPOUND_STRING("Harden"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Harden"), COMPOUND_STRING("Fortaleza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Stiffens the body's \n"
-            "muscles to raise Defense."),
+            "muscles to raise Defense."), COMPOUND_STRING(
+            "Tensa la musculatura para\n"
+            "aumentar la defensa.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -2960,7 +3142,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MINIMIZE] =
     {
-        .name = COMPOUND_STRING("Minimize"),
+        .name = MOD_PICK(COMPOUND_STRING("Minimize"), COMPOUND_STRING("Reducción")),
         .description = COMPOUND_STRING(
             "Minimizes the user's size\n"
         #if B_MINIMIZE_EVASION >= GEN_5
@@ -2994,10 +3176,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SMOKESCREEN] =
     {
-        .name = COMPOUND_STRING("Smokescreen"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Smokescreen"), COMPOUND_STRING("Pantallahumo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lowers the foe's accuracy\n"
-            "using smoke, ink, etc."),
+            "using smoke, ink, etc."), COMPOUND_STRING(
+            "Baja la precisión del\n"
+            "enemigo con humo, etc.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -3022,10 +3206,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CONFUSE_RAY] =
     {
-        .name = COMPOUND_STRING("Confuse Ray"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Confuse Ray"), COMPOUND_STRING("Rayo confuso")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A sinister ray that\n"
-            "confuses the foe."),
+            "confuses the foe."), COMPOUND_STRING(
+           "Rayo siniestro que\n"
+            "confunde al enemigo.")),
         .effect = EFFECT_CONFUSE,
         .power = 0,
         .type = TYPE_GHOST,
@@ -3049,10 +3235,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WITHDRAW] =
     {
-        .name = COMPOUND_STRING("Withdraw"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Withdraw"), COMPOUND_STRING("Refugio")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Withdraws the body into its\n"
-            "hard shell to raise Defense."),
+            "hard shell to raise Defense."), COMPOUND_STRING(
+            "El agresor se protege en su\n"
+            "coraza y sube la defensa.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_WATER,
@@ -3079,10 +3267,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DEFENSE_CURL] =
     {
-        .name = COMPOUND_STRING("Defense Curl"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Defense Curl"), COMPOUND_STRING("Rizo defensa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Curls up to conceal weak\n"
-            "spots and raise Defense."),
+            "spots and raise Defense."), COMPOUND_STRING(
+            "Oculta su punto débil al\n"
+            "rizarse. Sube la defensa.")),
         .effect = EFFECT_DEFENSE_CURL,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -3109,10 +3299,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BARRIER] =
     {
-        .name = COMPOUND_STRING("Barrier"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Barrier"), COMPOUND_STRING("Barrera")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Creates a barrier that\n"
-            "sharply raises Defense."),
+            "sharply raises Defense."), COMPOUND_STRING(
+            "Crea una barrera para subir\n"
+            "mucho la defensa.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -3139,10 +3331,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LIGHT_SCREEN] =
     {
-        .name = COMPOUND_STRING("Light Screen"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Light Screen"), COMPOUND_STRING("Pantalla luz")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "For 5 turns, a wall of light\n"
-            "reduces special damage."),
+            "reduces special damage."), COMPOUND_STRING(
+            "Muro de luz que reduce\n"
+            "daño especial por 5 turnos.")),
         .effect = EFFECT_LIGHT_SCREEN,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -3168,10 +3362,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HAZE] =
     {
-        .name = COMPOUND_STRING("Haze"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Haze"), COMPOUND_STRING("Niebla")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Creates a black haze that\n"
-            "eliminates all stat changes."),
+            "eliminates all stat changes."), COMPOUND_STRING(
+            "Nube negra que elimina\n"
+            "los cambios de caracterís.")),
         .effect = EFFECT_HAZE,
         .power = 0,
         .type = TYPE_ICE,
@@ -3197,10 +3393,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_REFLECT] =
     {
-        .name = COMPOUND_STRING("Reflect"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Reflect"), COMPOUND_STRING("Reflejo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "For 5 turns, a wall of light\n"
-            "weakens physical attacks."),
+            "weakens physical attacks."), COMPOUND_STRING(
+            "Muro de luz que reduce\n"
+            "daño físico por 5 turnos.")),
         .effect = EFFECT_REFLECT,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -3226,10 +3424,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FOCUS_ENERGY] =
     {
-        .name = COMPOUND_STRING("Focus Energy"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Focus Energy"), COMPOUND_STRING("Foco energía")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Focuses power to raise the\n"
-            "critical-hit ratio."),
+            "critical-hit ratio."), COMPOUND_STRING(
+            "Concentra energía para\n"
+            "asegurar un golpe crítico.")),
         .effect = EFFECT_FOCUS_ENERGY,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -3256,10 +3456,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BIDE] =
     {
-        .name = COMPOUND_STRING("Bide"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bide"), COMPOUND_STRING("Venganza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Endures attack for 2\n"
-            "turns to retaliate double."),
+            "turns to retaliate double."), COMPOUND_STRING(
+            "Espera 2 turnos para\n"
+            "atacar con doble potencia.")),
         .effect = EFFECT_BIDE,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -3281,10 +3483,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_METRONOME] =
     {
-        .name = COMPOUND_STRING("Metronome"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Metronome"), COMPOUND_STRING("Metrónomo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Waggles a finger to use any\n"
-            "Pokémon move at random."),
+            "Pokémon move at random."), COMPOUND_STRING(
+            "Usa al azar un\n"
+            "ataque Pokémon.")),
         .effect = EFFECT_METRONOME,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -3312,10 +3516,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MIRROR_MOVE] =
     {
-        .name = COMPOUND_STRING("Mirror Move"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mirror Move"), COMPOUND_STRING("Espejo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Counters the foe's attack\n"
-            "with the same move."),
+            "with the same move."), COMPOUND_STRING(
+            "Contraataca con\n"
+            "el mismo movimiento.")),
         .effect = EFFECT_MIRROR_MOVE,
         .power = 0,
         .type = TYPE_FLYING,
@@ -3344,10 +3550,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SELF_DESTRUCT] =
     {
-        .name = COMPOUND_STRING("Self-Destruct"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Self-Destruct"), COMPOUND_STRING("Autodestrucción")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Inflicts severe damage but\n"
-            "makes the user faint."),
+            "makes the user faint."), COMPOUND_STRING(
+            "Potente, pero hace\n"
+            "que te debilites.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_2 ? 200 : 130,
         .type = TYPE_NORMAL,
@@ -3369,10 +3577,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_EGG_BOMB] =
     {
-        .name = COMPOUND_STRING("Egg Bomb"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Egg Bomb"), COMPOUND_STRING("Bomba huevo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An egg is forcibly hurled at\n"
-            "the foe."),
+            "the foe."), COMPOUND_STRING(
+            "Arroja un huevo\n"
+            "al enemigo.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_NORMAL,
@@ -3392,10 +3602,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LICK] =
     {
-        .name = COMPOUND_STRING("Lick"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Lick"), COMPOUND_STRING("Lengüetazo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Licks with a long tongue to\n"
-            "injure. May also paralyze."),
+            "injure. May also paralyze."), COMPOUND_STRING(
+            "Usa la lengua para atacar.\n"
+            "Puede causar parálisis.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 30 : 20,
         .type = TYPE_GHOST,
@@ -3419,10 +3631,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SMOG] =
     {
-        .name = COMPOUND_STRING("Smog"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Smog"), COMPOUND_STRING("Polución")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An exhaust-gas attack\n"
-            "that may also poison."),
+            "that may also poison."), COMPOUND_STRING(
+            "Gases de escape que pueden\n"
+            "llegar a envenenar.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 30 : 20,
         .type = TYPE_POISON,
@@ -3444,10 +3658,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SLUDGE] =
     {
-        .name = COMPOUND_STRING("Sludge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sludge"), COMPOUND_STRING("Residuos")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sludge is hurled to inflict\n"
-            "damage. May also poison."),
+            "damage. May also poison."), COMPOUND_STRING(
+            "Arroja residuos al rival.\n"
+            "Puede llegar a envenenar.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_POISON,
@@ -3469,10 +3685,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BONE_CLUB] =
     {
-        .name = COMPOUND_STRING("Bone Club"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bone Club"), COMPOUND_STRING("Hueso palo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Clubs the foe with a bone.\n"
-            "May cause flinching."),
+            "May cause flinching."), COMPOUND_STRING(
+            "Aporrea con un hueso.\n"
+            "Puede causar retroceso.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_GROUND,
@@ -3494,10 +3712,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FIRE_BLAST] =
     {
-        .name = COMPOUND_STRING("Fire Blast"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fire Blast"), COMPOUND_STRING("Llamarada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Incinerates everything it\n"
-            "strikes. May cause a burn."),
+            "strikes. May cause a burn."), COMPOUND_STRING(
+            "Llama que lo chamusca todo\n"
+            "y suele causar quemadura.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 110 : 120,
         .type = TYPE_FIRE,
@@ -3520,11 +3740,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WATERFALL] =
     {
-        .name = COMPOUND_STRING("Waterfall"),
+        .name = MOD_PICK(COMPOUND_STRING("Waterfall"), COMPOUND_STRING("Cascada")),
     #if B_UPDATED_MOVE_DATA >= GEN_4
-        .description = COMPOUND_STRING(
+        .description = MOD_PICK(COMPOUND_STRING(
             "Charges with speed to\n"
-            "climb waterfalls. May flinch."),
+            "climb waterfalls. May flinch."), COMPOUND_STRING(
+            "Carga rápida para subir\n"
+            "cascadas. Puede retroceder.")),
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_FLINCH,
             .chance = 20,
@@ -3553,10 +3775,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CLAMP] =
     {
-        .name = COMPOUND_STRING("Clamp"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Clamp"), COMPOUND_STRING("Tenaza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Traps and squeezes the\n"
-            "foe for "BINDING_TURNS" turns."),
+            "foe for "BINDING_TURNS" turns."), COMPOUND_STRING(
+            "Atrapa y atenaza con\n"
+            "fuerza "BINDING_TURNS" turnos.")),
         .effect = EFFECT_HIT,
         .power = 35,
         .type = TYPE_WATER,
@@ -3581,10 +3805,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SWIFT] =
     {
-        .name = COMPOUND_STRING("Swift"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Swift"), COMPOUND_STRING("Rapidez")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sprays star-shaped rays\n"
-            "that never miss."),
+            "that never miss."), COMPOUND_STRING(
+            "Lanza rayos en forma de\n"
+            "estrella que no fallan.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_NORMAL,
@@ -3603,11 +3829,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SKULL_BASH] =
     {
-        .name = COMPOUND_STRING("Skull Bash"),
+        .name = MOD_PICK(COMPOUND_STRING("Skull Bash"), COMPOUND_STRING("Cabezazo")),
     #if B_UPDATED_MOVE_DATA >= GEN_2
-        .description = COMPOUND_STRING(
+        .description = MOD_PICK(COMPOUND_STRING(
             "Tucks in to raise Defense,\n"
-            "then attacks the next turn."),
+            "then attacks the next turn."), COMPOUND_STRING(
+            "1{SUPER_ER} turno: se prepara.\n"
+            "2º: da el cabezazo.")),
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_STAT_PLUS,
             .defense = 1,
@@ -3641,10 +3869,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPIKE_CANNON] =
     {
-        .name = COMPOUND_STRING("Spike Cannon"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Spike Cannon"), COMPOUND_STRING("Clavo cañón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Launches sharp spikes that\n"
-            "strike 2 to 5 times."),
+            "strike 2 to 5 times."), COMPOUND_STRING(
+            "Lanza finas púas que\n"
+            "hieren de 2 a 5 veces.")),
         .effect = EFFECT_HIT,
         .power = 20,
         .type = TYPE_NORMAL,
@@ -3663,10 +3893,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CONSTRICT] =
     {
-        .name = COMPOUND_STRING("Constrict"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Constrict"), COMPOUND_STRING("Restricción")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Constricts to inflict pain.\n"
-            "May lower Speed."),
+            "May lower Speed."), COMPOUND_STRING(
+            "Constriñe para herir y\n"
+            "puede bajar la velocidad.")),
         .effect = EFFECT_HIT,
         .power = 10,
         .type = TYPE_NORMAL,
@@ -3691,9 +3923,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_AMNESIA] =
     {
         .name = COMPOUND_STRING("Amnesia"),
-        .description = COMPOUND_STRING(
+        .description = MOD_PICK(COMPOUND_STRING(
             "Forgets about something\n"
-            "and sharply raises Sp. Def."),
+            "and sharply raises Sp. Def."), COMPOUND_STRING(
+            "Olvida algo y aumenta mucho\n"
+            "la defensa especial.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -3720,10 +3954,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_KINESIS] =
     {
-        .name = COMPOUND_STRING("Kinesis"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Kinesis"), COMPOUND_STRING("Kinético")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Distracts the foe.\n"
-            "Lowers accuracy."),
+            "Lowers accuracy."), COMPOUND_STRING(
+            "Distrae al rival y baja\n"
+            "su nivel de precisión.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -3748,10 +3984,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SOFT_BOILED] =
     {
-        .name = COMPOUND_STRING("Soft-Boiled"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Soft-Boiled"), COMPOUND_STRING("Amortiguador")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Recovers up to half the\n"
-            "user's maximum HP."),
+            "user's maximum HP."), COMPOUND_STRING(
+            "Restaura hasta la mitad\n"
+            "de tus PS máximos.")),
         .effect = EFFECT_RESTORE_HP,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -3779,10 +4017,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HIGH_JUMP_KICK] =
     {
-        .name = COMPOUND_STRING("High Jump Kick"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("High Jump Kick"), COMPOUND_STRING("Patada s. alta")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A jumping knee kick. If it\n"
-            "misses, the user is hurt."),
+            "misses, the user is hurt."), COMPOUND_STRING(
+            "Si fallas esta patada,\n"
+            "puedes autolesionarte.")),
     #if B_UPDATED_MOVE_DATA >= GEN_5
         .power = 130,
     #elif B_UPDATED_MOVE_DATA == GEN_4
@@ -3809,10 +4049,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GLARE] =
     {
-        .name = COMPOUND_STRING("Glare"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Glare"), COMPOUND_STRING("Deslumbrar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Intimidates and frightens\n"
-            "the foe into paralysis."),
+            "the foe into paralysis."), COMPOUND_STRING(
+            "Intimida y asusta al rival\n"
+            "hasta dejarlo paralizado.")),
     #if B_UPDATED_MOVE_DATA >= GEN_6
         .accuracy = 100,
     #elif B_UPDATED_MOVE_DATA == GEN_5
@@ -3843,10 +4085,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DREAM_EATER] =
     {
-        .name = COMPOUND_STRING("Dream Eater"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dream Eater"), COMPOUND_STRING("Comesueños")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Absorbs one half the damage\n"
-            "inflicted on a sleeping foe."),
+            "inflicted on a sleeping foe."), COMPOUND_STRING(
+            "Roba la mitad del daño\n"
+            "causado a un rival dormido.")),
         .effect = EFFECT_DREAM_EATER,
         .power = 100,
         .type = TYPE_PSYCHIC,
@@ -3870,7 +4114,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POISON_GAS] =
     {
-        .name = COMPOUND_STRING("Poison Gas"),
+        .name = MOD_PICK(COMPOUND_STRING("Poison Gas"), COMPOUND_STRING("Gas venenoso")),
         .description = COMPOUND_STRING(
         #if B_UPDATED_MOVE_DATA >= GEN_5
             "Envelops the foes in a toxic\n"
@@ -3907,10 +4151,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BARRAGE] =
     {
-        .name = COMPOUND_STRING("Barrage"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Barrage"), COMPOUND_STRING("Bombardeo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hurls round objects at the\n"
-            "foe 2 to 5 times."),
+            "foe 2 to 5 times."), COMPOUND_STRING(
+            "Arroja esferas al rival\n"
+            "de 2 a 5 veces.")),
         .effect = EFFECT_HIT,
         .power = 15,
         .type = TYPE_NORMAL,
@@ -3930,10 +4176,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LEECH_LIFE] =
     {
-        .name = COMPOUND_STRING("Leech Life"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Leech Life"), COMPOUND_STRING("Chupavidas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack that steals half\n"
-            "the damage inflicted."),
+            "the damage inflicted."), COMPOUND_STRING(
+            "Absorbe la mitad del\n"
+            "daño producido.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_7 ? 80 : 20,
         .type = TYPE_BUG,
@@ -3958,10 +4206,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LOVELY_KISS] =
     {
-        .name = COMPOUND_STRING("Lovely Kiss"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Lovely Kiss"), COMPOUND_STRING("Beso amoroso")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Demands a kiss with a scary\n"
-            "face that induces sleep."),
+            "face that induces sleep."), COMPOUND_STRING(
+            "Pide un beso con una cara\n"
+            "que asusta y adormece.")),
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -3986,11 +4236,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SKY_ATTACK] =
     {
-        .name = COMPOUND_STRING("Sky Attack"),
+        .name = MOD_PICK(COMPOUND_STRING("Sky Attack"), COMPOUND_STRING("Ataque aéreo")),
     #if B_UPDATED_MOVE_DATA >= GEN_3
-        .description = COMPOUND_STRING(
+        .description = MOD_PICK(COMPOUND_STRING(
             "2-turn move. May flinch and\n"
-            "has a high critical-hit rate."),
+            "has a high critical-hit rate."), COMPOUND_STRING(
+            "Ataque de 2 turnos que suele\n"
+            "ser crítico y hacer retroceder.")),
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_FLINCH,
             .chance = 30,
@@ -4022,10 +4274,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TRANSFORM] =
     {
-        .name = COMPOUND_STRING("Transform"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Transform"), COMPOUND_STRING("Transformación")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Alters the user's cells to\n"
-            "become a copy of the foe."),
+            "become a copy of the foe."), COMPOUND_STRING(
+            "Modifica las células\n"
+            "del rival y lo clona.")),
         .effect = EFFECT_TRANSFORM,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -4057,10 +4311,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BUBBLE] =
     {
-        .name = COMPOUND_STRING("Bubble"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bubble"), COMPOUND_STRING("Burbuja")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack using bubbles.\n"
-            "May lower the foes' Speed."),
+            "May lower the foes' Speed."), COMPOUND_STRING(
+            "Usa burbujas para intentar\n"
+            "bajar la velocidad.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 40 : 20,
         .type = TYPE_WATER,
@@ -4083,11 +4339,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DIZZY_PUNCH] =
     {
-        .name = COMPOUND_STRING("Dizzy Punch"),
+        .name = MOD_PICK(COMPOUND_STRING("Dizzy Punch"), COMPOUND_STRING("Puño mareo")),
     #if B_UPDATED_MOVE_DATA >= GEN_2
-        .description = COMPOUND_STRING(
+        .description = MOD_PICK(COMPOUND_STRING(
             "A rhythmic punch that may\n"
-            "confuse the foe."),
+            "confuse the foe."), COMPOUND_STRING(
+            "Puño repetitivo que puede\n"
+            "causar confusión.")),
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_CONFUSION,
             .chance = 20,
@@ -4117,10 +4375,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPORE] =
     {
-        .name = COMPOUND_STRING("Spore"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Spore"), COMPOUND_STRING("Espora")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Scatters a cloud of spores\n"
-            "that always induce sleep."),
+            "that always induce sleep."), COMPOUND_STRING(
+            "Esparce esporas\n"
+            "que inducen al sueño.")),
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_GRASS,
@@ -4146,10 +4406,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLASH] =
     {
-        .name = COMPOUND_STRING("Flash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Flash"), COMPOUND_STRING("Destello")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Looses a powerful blast of\n"
-            "light that lowers accuracy."),
+            "light that lowers accuracy."), COMPOUND_STRING(
+            "Ciega con un fogonazo de\n"
+            "luz y baja la precisión.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -4174,10 +4436,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYWAVE] =
     {
-        .name = COMPOUND_STRING("Psywave"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Psywave"), COMPOUND_STRING("Psicoonda")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a psychic\n"
-            "wave of varying intensity."),
+            "wave of varying intensity."), COMPOUND_STRING(
+            "Ataque con onda psíquica\n"
+            "de intensidad variable.")),
         .effect = EFFECT_PSYWAVE,
         .power = 1,
         .type = TYPE_PSYCHIC,
@@ -4196,10 +4460,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPLASH] =
     {
-        .name = COMPOUND_STRING("Splash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Splash"), COMPOUND_STRING("Salpicadura")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "It's just a splash...\n"
-            "Has no effect whatsoever."),
+            "Has no effect whatsoever."), COMPOUND_STRING(
+            "No tiene ningún efecto.\n"
+            "Sólo salpica.")),
         .effect = EFFECT_DO_NOTHING,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -4224,10 +4490,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ACID_ARMOR] =
     {
-        .name = COMPOUND_STRING("Acid Armor"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Acid Armor"), COMPOUND_STRING("Armadura ácida")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Liquifies the user's body\n"
-            "to sharply raise Defense."),
+            "to sharply raise Defense."), COMPOUND_STRING(
+            "Te hace líquido y aumenta\n"
+            "bastante tu defensa.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_POISON,
@@ -4254,10 +4522,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CRABHAMMER] =
     {
-        .name = COMPOUND_STRING("Crabhammer"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Crabhammer"), COMPOUND_STRING("Martillazo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hammers with a pincer. Has a\n"
-            "high critical-hit ratio."),
+            "high critical-hit ratio."), COMPOUND_STRING(
+            "Pinza con fuerza y suele\n"
+            "dar un golpe crítico.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 100 : 90,
         .type = TYPE_WATER,
@@ -4284,10 +4554,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_EXPLOSION] =
     {
-        .name = COMPOUND_STRING("Explosion"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Explosion"), COMPOUND_STRING("Explosión")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Inflicts severe damage but\n"
-            "makes the user faint."),
+            "makes the user faint."), COMPOUND_STRING(
+            "Causa mucho daño, pero\n"
+            "te debilita.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_2 ? 250 : 170,
         .type = TYPE_NORMAL,
@@ -4309,10 +4581,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FURY_SWIPES] =
     {
-        .name = COMPOUND_STRING("Fury Swipes"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fury Swipes"), COMPOUND_STRING("Golpes furia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Rakes the foe with sharp\n"
-            "claws, etc., 2 to 5 times."),
+            "claws, etc., 2 to 5 times."), COMPOUND_STRING(
+           "Araña rápidamente\n"
+            "de 2 a 5 veces.")),
         .effect = EFFECT_HIT,
         .power = 18,
         .type = TYPE_NORMAL,
@@ -4332,10 +4606,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BONEMERANG] =
     {
-        .name = COMPOUND_STRING("Bonemerang"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bonemerang"), COMPOUND_STRING("Huesomerang")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Throws a bone boomerang\n"
-            "that strikes twice."),
+            "that strikes twice."), COMPOUND_STRING(
+            "Lanza un hueso a modo de\n"
+            "bumerán, que da 2 veces.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_GROUND,
@@ -4355,10 +4631,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_REST] =
     {
-        .name = COMPOUND_STRING("Rest"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rest"), COMPOUND_STRING("Descanso")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user sleeps for 2 turns,\n"
-            "restoring HP and status."),
+            "restoring HP and status."), COMPOUND_STRING(
+            "Te duerme durante 2 turnos\n"
+            "para curarte totalmente.")),
         .effect = EFFECT_REST,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -4385,11 +4663,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROCK_SLIDE] =
     {
-        .name = COMPOUND_STRING("Rock Slide"),
+        .name = MOD_PICK(COMPOUND_STRING("Rock Slide"), COMPOUND_STRING("Avalancha")),
     #if B_UPDATED_MOVE_DATA >= GEN_2
-        .description = COMPOUND_STRING(
+        .description = MOD_PICK(COMPOUND_STRING(
             "Large boulders are hurled.\n"
-            "May cause flinching."),
+            "May cause flinching."), COMPOUND_STRING(
+            "Lanza grandes pedruscos.\n"
+            "Puede causar retroceso.")),
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_FLINCH,
             .chance = 30,
@@ -4417,10 +4697,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HYPER_FANG] =
     {
-        .name = COMPOUND_STRING("Hyper Fang"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Hyper Fang"), COMPOUND_STRING("Hipercolmillo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with sharp fangs.\n"
-            "May cause flinching."),
+            "May cause flinching."), COMPOUND_STRING(
+            "Ataque con finos colmillos.\n"
+            "Puede causar retroceso.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_NORMAL,
@@ -4445,10 +4727,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHARPEN] =
     {
-        .name = COMPOUND_STRING("Sharpen"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sharpen"), COMPOUND_STRING("Afilar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Reduces the polygon count\n"
-            "and raises Attack."),
+            "and raises Attack."), COMPOUND_STRING(
+            "Mejora el ataque\n"
+            "de quien lo usa.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -4475,7 +4759,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CONVERSION] =
     {
-        .name = COMPOUND_STRING("Conversion"),
+        .name = MOD_PICK(COMPOUND_STRING("Conversion"), COMPOUND_STRING("Conversión")),
         .description = COMPOUND_STRING(
             "Changes the user's type into\n"
         #if B_UPDATED_CONVERSION >= GEN_6
@@ -4508,7 +4792,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TRI_ATTACK] =
     {
-        .name = COMPOUND_STRING("Tri Attack"),
+        .name = MOD_PICK(COMPOUND_STRING("Tri Attack"), COMPOUND_STRING("Triataque")),
     #if B_UPDATED_MOVE_DATA >= GEN_2
         #if B_USE_FROSTBITE
         .description = COMPOUND_STRING(
@@ -4547,10 +4831,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SUPER_FANG] =
     {
-        .name = COMPOUND_STRING("Super Fang"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Super Fang"), COMPOUND_STRING("Superdiente")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with sharp fangs\n"
-            "and cuts half the foe's HP."),
+            "and cuts half the foe's HP."), COMPOUND_STRING(
+            "Finos colmillos que bajan\n"
+            "a la mitad los PS del rival.")),
         .effect = EFFECT_FIXED_PERCENT_DAMAGE,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -4572,10 +4858,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SLASH] =
     {
-        .name = COMPOUND_STRING("Slash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Slash"), COMPOUND_STRING("Cuchillada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Slashes with claws, etc. Has\n"
-            "a high critical-hit ratio."),
+            "a high critical-hit ratio."), COMPOUND_STRING(
+            "Acuchilla con pinzas, etc.\n"
+            "Suele dar un golpe crítico.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA == GEN_CHAMPIONS ? 80 : 70,
         .type = TYPE_NORMAL,
@@ -4597,10 +4885,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SUBSTITUTE] =
     {
-        .name = COMPOUND_STRING("Substitute"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Substitute"), COMPOUND_STRING("Sustituto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Creates a decoy using 1/4\n"
-            "of the user's maximum HP."),
+            "of the user's maximum HP."), COMPOUND_STRING(
+            "Crea un señuelo con\n"
+            "1/4 de tus PS máximos.")),
         .effect = EFFECT_SUBSTITUTE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -4628,10 +4918,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STRUGGLE] =
     {
-        .name = COMPOUND_STRING("Struggle"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Struggle"), COMPOUND_STRING("Forcejeo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Used only if all PP are gone.\n"
-            "Also hurts the user a little."),
+            "Also hurts the user a little."), COMPOUND_STRING(
+            "Sólo se usa al acabarse\n"
+            "los PP. Te hiere un poco.")),
         .effect = B_UPDATED_MOVE_DATA >= GEN_4 ? EFFECT_STRUGGLE : EFFECT_RECOIL,
     #if B_UPDATED_MOVE_DATA >= GEN_4
         .additionalEffects = ADDITIONAL_EFFECTS({
@@ -4669,10 +4961,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SKETCH] =
     {
-        .name = COMPOUND_STRING("Sketch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sketch"), COMPOUND_STRING("Esquema")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Copies the foe's last move\n"
-            "permanently."),
+            "permanently."), COMPOUND_STRING(
+            "Copia siempre el último\n"
+            "ataque del rival.")),
         .effect = EFFECT_SKETCH,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -4706,10 +5000,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TRIPLE_KICK] =
     {
-        .name = COMPOUND_STRING("Triple Kick"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Triple Kick"), COMPOUND_STRING("Triple patada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Kicks the foe 3 times in a\n"
-            "row with rising intensity."),
+            "row with rising intensity."), COMPOUND_STRING(
+            "Patea 3 veces seguidas\n"
+            "y cada vez más fuerte.")),
         .effect = EFFECT_TRIPLE_KICK,
         .power = 10,
         .type = TYPE_FIGHTING,
@@ -4730,10 +5026,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_THIEF] =
     {
-        .name = COMPOUND_STRING("Thief"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Thief"), COMPOUND_STRING("Ladrón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "While attacking, it\n"
-            "steals the foe's held item."),
+            "steals the foe's held item."), COMPOUND_STRING(
+            "Puede quitarle al rival\n"
+            "el objeto que lleve.")),
         .effect = EFFECT_STEAL_ITEM,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 60 : 40,
         .type = TYPE_DARK,
@@ -4758,10 +5056,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPIDER_WEB] =
     {
-        .name = COMPOUND_STRING("Spider Web"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Spider Web"), COMPOUND_STRING("Telaraña")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Ensnares the foe to stop it\n"
-            "from fleeing or switching."),
+            "from fleeing or switching."), COMPOUND_STRING(
+            "Enreda al rival para evitar\n"
+            "que huya o pida el relevo.")),
         .effect = EFFECT_MEAN_LOOK,
         .power = 0,
         .type = TYPE_BUG,
@@ -4786,10 +5086,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MIND_READER] =
     {
-        .name = COMPOUND_STRING("Mind Reader"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mind Reader"), COMPOUND_STRING("Telépata")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Senses the foe's action to\n"
-            "ensure the next move's hit."),
+            "ensure the next move's hit."), COMPOUND_STRING(
+            "Adivina el ataque del otro\n"
+            "y actúa en consecuencia.")),
         .effect = EFFECT_LOCK_ON,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -4812,10 +5114,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_NIGHTMARE] =
     {
-        .name = COMPOUND_STRING("Nightmare"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Nightmare"), COMPOUND_STRING("Pesadilla")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Inflicts 1/4 damage on a\n"
-            "sleeping foe every turn."),
+            "sleeping foe every turn."), COMPOUND_STRING(
+            "El rival dormido pierde\n"
+            "1/4 de PS por turno.")),
         .effect = EFFECT_NIGHTMARE,
         .power = 0,
         .type = TYPE_GHOST,
@@ -4839,10 +5143,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLAME_WHEEL] =
     {
-        .name = COMPOUND_STRING("Flame Wheel"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Flame Wheel"), COMPOUND_STRING("Rueda fuego")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A fiery charge attack that\n"
-            "may inflict a burn."),
+            "may inflict a burn."), COMPOUND_STRING(
+            "Ataque de fuego que puede\n"
+            "causar quemaduras.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_FIRE,
@@ -4866,10 +5172,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SNORE] =
     {
-        .name = COMPOUND_STRING("Snore"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Snore"), COMPOUND_STRING("Ronquido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A loud move that can be used\n"
-            "only while asleep. May flinch."),
+            "only while asleep. May flinch."), COMPOUND_STRING(
+            "Solo puede usarse dormido.\n"
+            "Puede hacer retroceder.")),
         .effect = EFFECT_SNORE,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 50 : 40,
         .type = TYPE_NORMAL,
@@ -4895,10 +5203,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CURSE] =
     {
-        .name = COMPOUND_STRING("Curse"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Curse"), COMPOUND_STRING("Maldición")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A move that functions\n"
-            "differently for Ghosts."),
+            "differently for Ghosts."), COMPOUND_STRING(
+            "En el tipo Fantasma\n"
+            "tiene un efecto distinto.")),
         .effect = EFFECT_CURSE,
         .power = 0,
         .type = B_UPDATED_MOVE_TYPES >= GEN_5 ? TYPE_GHOST : TYPE_MYSTERY,
@@ -4933,10 +5243,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLAIL] =
     {
-        .name = COMPOUND_STRING("Flail"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Flail"), COMPOUND_STRING("Azote")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Inflicts more damage when\n"
-            "the user's HP is down."),
+            "the user's HP is down."), COMPOUND_STRING(
+            "Causa un daño mayor\n"
+            "si tienes pocos PS.")),
         .effect = EFFECT_FLAIL,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -4956,10 +5268,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CONVERSION_2] =
     {
-        .name = COMPOUND_STRING("Conversion 2"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Conversion 2"), COMPOUND_STRING("Conversión2")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Makes the user resistant\n"
-            "to the last attack's type."),
+            "to the last attack's type."), COMPOUND_STRING(
+            "Tu tipo se hace resistente\n"
+            "al último tipo de ataque.")),
         .effect = EFFECT_CONVERSION_2,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -4985,10 +5299,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AEROBLAST] =
     {
-        .name = COMPOUND_STRING("Aeroblast"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Aeroblast"), COMPOUND_STRING("Aerochorro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Launches a vacuumed blast.\n"
-            "High critical-hit ratio."),
+            "High critical-hit ratio."), COMPOUND_STRING(
+            "Lanza un chorro de aire que\n"
+            "suele dar un golpe crítico.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_FLYING,
@@ -5009,7 +5325,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_COTTON_SPORE] =
     {
-        .name = COMPOUND_STRING("Cotton Spore"),
+        .name = MOD_PICK(COMPOUND_STRING("Cotton Spore"), COMPOUND_STRING("Esporagodón")),
         .description = COMPOUND_STRING(
         #if B_UPDATED_MOVE_DATA >= GEN_6
             "Spores cling to the foes,\n"
@@ -5042,10 +5358,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_REVERSAL] =
     {
-        .name = COMPOUND_STRING("Reversal"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Reversal"), COMPOUND_STRING("Inversión")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Inflicts more damage when\n"
-            "the user's HP is down."),
+            "the user's HP is down."), COMPOUND_STRING(
+            "Si tienes pocos PS, el daño\n"
+            "que causa es mucho mayor.")),
         .effect = EFFECT_FLAIL,
         .power = 1,
         .type = TYPE_FIGHTING,
@@ -5065,7 +5383,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPITE] =
     {
-        .name = COMPOUND_STRING("Spite"),
+        .name = MOD_PICK(COMPOUND_STRING("Spite"), COMPOUND_STRING("Rencor")),
         .description = COMPOUND_STRING(
             "Spitefully cuts the PP of\n"
         #if B_PP_REDUCED_BY_SPITE >= GEN_4
@@ -5097,7 +5415,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POWDER_SNOW] =
     {
-        .name = COMPOUND_STRING("Powder Snow"),
+        .name = MOD_PICK(COMPOUND_STRING("Powder Snow"), COMPOUND_STRING("Nieve polvo")),
         .description = COMPOUND_STRING(
             "Blasts the foes with a snowy\n"
         #if B_USE_FROSTBITE
@@ -5126,7 +5444,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PROTECT] =
     {
-        .name = COMPOUND_STRING("Protect"),
+        .name = MOD_PICK(COMPOUND_STRING("Protect"), COMPOUND_STRING("Protección")),
         .description = COMPOUND_STRING(
             "Evades attack, but may fail\n"
             "if used in succession."),
@@ -5164,10 +5482,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MACH_PUNCH] =
     {
-        .name = COMPOUND_STRING("Mach Punch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mach Punch"), COMPOUND_STRING("Ultrapuño")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A punch is thrown at wicked\n"
-            "speed to strike first."),
+            "speed to strike first."), COMPOUND_STRING(
+            "Puñetazo que se da rápido\n"
+            "para golpear primero.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_FIGHTING,
@@ -5188,10 +5508,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SCARY_FACE] =
     {
-        .name = COMPOUND_STRING("Scary Face"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Scary Face"), COMPOUND_STRING("Cara susto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Frightens with a scary face\n"
-            "to harshly lower Speed."),
+            "to harshly lower Speed."), COMPOUND_STRING(
+            "Asusta al enemigo para\n"
+            "bajarle velocidad.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -5216,7 +5538,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FEINT_ATTACK] =
     {
-        .name = COMPOUND_STRING("Feint Attack"),
+        .name = MOD_PICK(COMPOUND_STRING("Feint Attack"), COMPOUND_STRING("Finta")),
         .description = COMPOUND_STRING(
             "Draws the foe close, then\n"
             "strikes without fail."),
@@ -5239,10 +5561,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SWEET_KISS] =
     {
-        .name = COMPOUND_STRING("Sweet Kiss"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sweet Kiss"), COMPOUND_STRING("Beso dulce")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Demands a kiss with a cute\n"
-            "look. Causes confusion."),
+            "look. Causes confusion."), COMPOUND_STRING(
+            "Pide un beso con dulzura\n"
+            "y suele causar confusión.")),
         .effect = EFFECT_CONFUSE,
         .power = 0,
         .type = B_UPDATED_MOVE_TYPES >= GEN_6 ? TYPE_FAIRY : TYPE_NORMAL,
@@ -5266,10 +5590,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BELLY_DRUM] =
     {
-        .name = COMPOUND_STRING("Belly Drum"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Belly Drum"), COMPOUND_STRING("Tambor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Maximizes Attack while\n"
-            "sacrificing half the max HP."),
+            "sacrificing half the max HP."), COMPOUND_STRING(
+            "Maximiza ataque a cambio de\n"
+            "la mitad de los PS máximos.")),
         .effect = EFFECT_BELLY_DRUM,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -5296,10 +5622,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SLUDGE_BOMB] =
     {
-        .name = COMPOUND_STRING("Sludge Bomb"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sludge Bomb"), COMPOUND_STRING("Bomba lodo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sludge is hurled to inflict\n"
-            "damage. May also poison."),
+            "damage. May also poison."), COMPOUND_STRING(
+            "Explosión de lodo que puede\n"
+            "llegar a envenenar.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_POISON,
@@ -5323,10 +5651,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MUD_SLAP] =
     {
-        .name = COMPOUND_STRING("Mud-Slap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mud-Slap"), COMPOUND_STRING("Bofetón lodo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hurls mud in the foe's face\n"
-            "to lower its accuracy."),
+            "to lower its accuracy."), COMPOUND_STRING(
+            "Echa lodo en la cara\n"
+            "para bajar la precisión.")),
         .effect = EFFECT_HIT,
         .power = 20,
         .type = TYPE_GROUND,
@@ -5350,10 +5680,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_OCTAZOOKA] =
     {
-        .name = COMPOUND_STRING("Octazooka"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Octazooka"), COMPOUND_STRING("Pulpocañón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Fires a lump of ink to\n"
-            "damage. May lower accuracy."),
+            "damage. May lower accuracy."), COMPOUND_STRING(
+            "Dispara tinta para atacar\n"
+            "y bajar la precisión.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_WATER,
@@ -5378,10 +5710,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPIKES] =
     {
-        .name = COMPOUND_STRING("Spikes"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Spikes"), COMPOUND_STRING("Púas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sets spikes that hurt a \n"
-            "foe switching in."),
+            "foe switching in."), COMPOUND_STRING(
+            "Riega púas que hieren\n"
+            "si el rival pide el relevo.")),
         .effect = EFFECT_SPIKES,
         .power = 0,
         .type = TYPE_GROUND,
@@ -5409,10 +5743,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ZAP_CANNON] =
     {
-        .name = COMPOUND_STRING("Zap Cannon"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Zap Cannon"), COMPOUND_STRING("Electrocañón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Powerful and sure to cause\n"
-            "paralysis, but inaccurate."),
+            "paralysis, but inaccurate."), COMPOUND_STRING(
+            "No es certero, pero causa\n"
+            "parálisis si atina.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_4 ? 120 : 100,
         .type = TYPE_ELECTRIC,
@@ -5436,10 +5772,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FORESIGHT] =
     {
-        .name = COMPOUND_STRING("Foresight"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Foresight"), COMPOUND_STRING("Profecía")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Negates evasion and the\n"
-            "Ghost type's immunities."),
+            "Ghost type's immunities."), COMPOUND_STRING(
+            "Anula los intentos del rival\n"
+            "de aumentar la evasión.")),
         .effect = EFFECT_FORESIGHT,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -5464,10 +5802,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DESTINY_BOND] =
     {
-        .name = COMPOUND_STRING("Destiny Bond"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Destiny Bond"), COMPOUND_STRING("Mismodestino")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "If the user faints, the foe\n"
-            "is also made to faint."),
+            "is also made to faint."), COMPOUND_STRING(
+            "Si te debilitas, el enemigo\n"
+            "se debilita contigo.")),
         .effect = EFFECT_DESTINY_BOND,
         .power = 0,
         .type = TYPE_GHOST,
@@ -5496,10 +5836,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PERISH_SONG] =
     {
-        .name = COMPOUND_STRING("Perish Song"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Perish Song"), COMPOUND_STRING("Canto mortal")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Any Pokémon hearing this\n"
-            "song faints in 3 turns."),
+            "song faints in 3 turns."), COMPOUND_STRING(
+            "A los 3 turnos del canto,\n"
+            "caen rival y atacante.")),
         .effect = EFFECT_PERISH_SONG,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -5526,10 +5868,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ICY_WIND] =
     {
-        .name = COMPOUND_STRING("Icy Wind"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Icy Wind"), COMPOUND_STRING("Viento hielo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A chilling attack that\n"
-            "lowers the foes' Speed."),
+            "lowers the foes' Speed."), COMPOUND_STRING(
+            "Ataque helado que\n"
+            "baja la velocidad.")),
         .effect = EFFECT_HIT,
         .power = 55,
         .type = TYPE_ICE,
@@ -5554,7 +5898,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DETECT] =
     {
-        .name = COMPOUND_STRING("Detect"),
+        .name = MOD_PICK(COMPOUND_STRING("Detect"), COMPOUND_STRING("Detección")),
         .description = COMPOUND_STRING(
             "Evades attack, but may fail\n"
             "if used in succession."),
@@ -5592,10 +5936,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BONE_RUSH] =
     {
-        .name = COMPOUND_STRING("Bone Rush"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bone Rush"), COMPOUND_STRING("Ataque óseo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Strikes the foe with a bone\n"
-            "in hand 2 to 5 times."),
+            "in hand 2 to 5 times."), COMPOUND_STRING(
+            "Hueso en ristre, aporrea\n"
+            "al enemigo de 2 a 5 veces.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 30 : 25,
         .type = TYPE_GROUND,
@@ -5614,10 +5960,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LOCK_ON] =
     {
-        .name = COMPOUND_STRING("Lock-On"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Lock-On"), COMPOUND_STRING("Fijar blanco")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Locks on to the foe to\n"
-            "ensure the next move hits."),
+            "ensure the next move hits."), COMPOUND_STRING(
+            "Fija el blanco para que el\n"
+            "siguiente ataque no falle.")),
         .effect = EFFECT_LOCK_ON,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -5640,10 +5988,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_OUTRAGE] =
     {
-        .name = COMPOUND_STRING("Outrage"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Outrage"), COMPOUND_STRING("Enfado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A rampage of 2 to 3 turns\n"
-            "that confuses the user."),
+            "that confuses the user."), COMPOUND_STRING(
+            "Embestida que dura 2 o 3\n"
+            "turnos y te confunde.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_4 ? 120 : 90,
         .type = TYPE_DRAGON,
@@ -5668,10 +6018,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SANDSTORM] =
     {
-        .name = COMPOUND_STRING("Sandstorm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sandstorm"), COMPOUND_STRING("Tormenta arena")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Causes a sandstorm that\n"
-            "rages for 5 turns."),
+            "rages for 5 turns."), COMPOUND_STRING(
+            "Tormenta de arena\n"
+            "que dura varios turnos.")),
         .effect = EFFECT_WEATHER,
         .power = 0,
         .type = TYPE_ROCK,
@@ -5698,10 +6050,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GIGA_DRAIN] =
     {
-        .name = COMPOUND_STRING("Giga Drain"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Giga Drain"), COMPOUND_STRING("Gigadrenado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack that steals half\n"
-            "the damage inflicted."),
+            "the damage inflicted."), COMPOUND_STRING(
+            "Absorbe la mitad\n"
+            "del daño producido.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 75 : 60,
         .type = TYPE_GRASS,
@@ -5726,10 +6080,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ENDURE] =
     {
-        .name = COMPOUND_STRING("Endure"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Endure"), COMPOUND_STRING("Aguante")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Endures any attack for\n"
-            "1 turn, leaving at least 1 HP."),
+            "1 turn, leaving at least 1 HP."), COMPOUND_STRING(
+            "Resiste el ataque de 1\n"
+            "turno y deja al menos 1 PS.")),
         .effect = EFFECT_ENDURE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -5764,10 +6120,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CHARM] =
     {
-        .name = COMPOUND_STRING("Charm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Charm"), COMPOUND_STRING("Encanto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Charms the foe and harshly\n"
-            "lowers its Attack."),
+            "lowers its Attack."), COMPOUND_STRING(
+            "Engatusa al rival y reduce\n"
+            "bastante su ataque.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = B_UPDATED_MOVE_TYPES >= GEN_6 ? TYPE_FAIRY : TYPE_NORMAL,
@@ -5792,10 +6150,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROLLOUT] =
     {
-        .name = COMPOUND_STRING("Rollout"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rollout"), COMPOUND_STRING("Rodar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack lasting 5 turns\n"
-            "with rising intensity."),
+            "with rising intensity."), COMPOUND_STRING(
+            "Ataque de 5 turnos,\n"
+            "con fuerza cada vez mayor.")),
         .effect = EFFECT_ROLLOUT,
         .power = 30,
         .type = TYPE_ROCK,
@@ -5817,7 +6177,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FALSE_SWIPE] =
     {
-        .name = COMPOUND_STRING("False Swipe"),
+        .name = MOD_PICK(COMPOUND_STRING("False Swipe"), COMPOUND_STRING("Falsotortazo")),
         .description = COMPOUND_STRING(
             "An attack that leaves the\n"
             "foe with at least 1 HP."),
@@ -5840,10 +6200,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SWAGGER] =
     {
-        .name = COMPOUND_STRING("Swagger"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Swagger"), COMPOUND_STRING("Contoneo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Confuses the foe, but also\n"
-            "sharply raises its Attack."),
+            "sharply raises its Attack."), COMPOUND_STRING(
+            "Provoca confusión, pero\n"
+            "sube mucho el ataque.")),
         .effect = EFFECT_SWAGGER,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -5869,10 +6231,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MILK_DRINK] =
     {
-        .name = COMPOUND_STRING("Milk Drink"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Milk Drink"), COMPOUND_STRING("Batido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Recovers up to half the\n"
-            "user's maximum HP."),
+            "user's maximum HP."), COMPOUND_STRING(
+            "Restaura hasta la mitad\n"
+            "de tus PS máximos.")),
         .effect = EFFECT_HEAL_PULSE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -5906,10 +6270,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPARK] =
     {
-        .name = COMPOUND_STRING("Spark"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Spark"), COMPOUND_STRING("Chispa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An electrified tackle that\n"
-            "may paralyze the foe."),
+            "may paralyze the foe."), COMPOUND_STRING(
+            "Ataque eléctrico que puede\n"
+            "llegar a paralizar.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_ELECTRIC,
@@ -5932,10 +6298,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FURY_CUTTER] =
     {
-        .name = COMPOUND_STRING("Fury Cutter"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fury Cutter"), COMPOUND_STRING("Corte furia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack that intensifies\n"
-            "on each successive hit."),
+            "on each successive hit."), COMPOUND_STRING(
+            "Crece en intensidad\n"
+            "si se usa repetidas veces.")),
     #if B_UPDATED_MOVE_DATA >= GEN_6
         .power = 40,
     #elif B_UPDATED_MOVE_DATA == GEN_5
@@ -5962,10 +6330,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STEEL_WING] =
     {
-        .name = COMPOUND_STRING("Steel Wing"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Steel Wing"), COMPOUND_STRING("Ala de acero")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Strikes the foe with hard\n"
-            "wings. May raise Defense."),
+            "wings. May raise Defense."), COMPOUND_STRING(
+            "Alas rígidas que\n"
+            "golpean al rival.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_STEEL,
@@ -5992,10 +6362,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MEAN_LOOK] =
     {
-        .name = COMPOUND_STRING("Mean Look"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mean Look"), COMPOUND_STRING("Mal de ojo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Fixes the foe with a mean\n"
-            "look that prevents escape."),
+            "look that prevents escape."), COMPOUND_STRING(
+            "Mal de ojo que impide al\n"
+            "rival huir o pedir el relevo.")),
         .effect = EFFECT_MEAN_LOOK,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -6020,10 +6392,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ATTRACT] =
     {
-        .name = COMPOUND_STRING("Attract"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Attract"), COMPOUND_STRING("Atracción")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Makes the opposite gender\n"
-            "less likely to attack."),
+            "less likely to attack."), COMPOUND_STRING(
+            "Reduce la posibilidad\n"
+            "de que el enemigo ataque.")),
         .effect = EFFECT_ATTRACT,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -6048,10 +6422,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SLEEP_TALK] =
     {
-        .name = COMPOUND_STRING("Sleep Talk"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sleep Talk"), COMPOUND_STRING("Sonámbulo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Uses an available move\n"
-            "randomly while asleep."),
+            "randomly while asleep."), COMPOUND_STRING(
+            "Mientras duerme, usa\n"
+            "un ataque elegido al azar.")),
         .effect = EFFECT_SLEEP_TALK,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -6080,10 +6456,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEAL_BELL] =
     {
-        .name = COMPOUND_STRING("Heal Bell"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Heal Bell"), COMPOUND_STRING("Campana cura")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Chimes soothingly to heal\n"
-            "the party's status problems."),
+            "the party's status problems."), COMPOUND_STRING(
+            "Repicar que cura los\n"
+            "problemas de estado.")),
         .effect = EFFECT_HEAL_BELL,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -6111,10 +6489,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RETURN] =
     {
-        .name = COMPOUND_STRING("Return"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Return"), COMPOUND_STRING("Retribución")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack that increases\n"
-            "in power with friendship."),
+            "in power with friendship."), COMPOUND_STRING(
+            "Ataque que aumenta sus\n"
+            "efectos con la amistad.")),
         .effect = EFFECT_RETURN,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -6134,10 +6514,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PRESENT] =
     {
-        .name = COMPOUND_STRING("Present"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Present"), COMPOUND_STRING("Regalo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A gift in the form of a\n"
-            "bomb. May restore HP."),
+            "bomb. May restore HP."), COMPOUND_STRING(
+            "Regalo con forma de bomba.\n"
+            "Puede que restaure los PS.")),
         .effect = EFFECT_PRESENT,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -6160,10 +6542,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FRUSTRATION] =
     {
-        .name = COMPOUND_STRING("Frustration"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Frustration"), COMPOUND_STRING("Frustración")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack that is stronger\n"
-            "if the Trainer is disliked."),
+            "if the Trainer is disliked."), COMPOUND_STRING(
+            "Es más fuerte si no se\n"
+            "aprecia al Entrenador.")),
         .effect = EFFECT_FRUSTRATION,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -6183,10 +6567,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SAFEGUARD] =
     {
-        .name = COMPOUND_STRING("Safeguard"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Safeguard"), COMPOUND_STRING("Velo sagrado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Protects allies from status\n"
-            "problems for 5 turns."),
+            "problems for 5 turns."), COMPOUND_STRING(
+            "Protege equipo de problemas\n"
+            "de estado por 5 turnos.")),
         .effect = EFFECT_SAFEGUARD,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -6212,10 +6598,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PAIN_SPLIT] =
     {
-        .name = COMPOUND_STRING("Pain Split"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Pain Split"), COMPOUND_STRING("Divide dolor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Adds the user and foe's HP,\n"
-            "then shares them equally."),
+            "then shares them equally."), COMPOUND_STRING(
+            "Une tus PS a los del rival\n"
+            "y los reparte por igual.")),
         .effect = EFFECT_PAIN_SPLIT,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -6238,10 +6626,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SACRED_FIRE] =
     {
-        .name = COMPOUND_STRING("Sacred Fire"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sacred Fire"), COMPOUND_STRING("Fuego sagrado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A mystical fire attack that\n"
-            "may inflict a burn."),
+            "may inflict a burn."), COMPOUND_STRING(
+            "Fuego místico que\n"
+            "puede causar quemaduras.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_FIRE,
@@ -6265,10 +6655,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAGNITUDE] =
     {
-        .name = COMPOUND_STRING("Magnitude"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Magnitude"), COMPOUND_STRING("Magnitud")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A ground-shaking attack\n"
-            "of random intensity."),
+            "of random intensity."), COMPOUND_STRING(
+            "Sacudida sísmica\n"
+            "de intensidad variable.")),
         .effect = EFFECT_MAGNITUDE,
         .power = 1,
         .type = TYPE_GROUND,
@@ -6288,10 +6680,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DYNAMIC_PUNCH] =
     {
-        .name = COMPOUND_STRING("Dynamic Punch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dynamic Punch"), COMPOUND_STRING("Puño dinámico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Powerful and sure to cause\n"
-            "confusion, but inaccurate."),
+            "confusion, but inaccurate."), COMPOUND_STRING(
+            "No es certero, pero\n"
+            "causa confusión si atina.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_FIGHTING,
@@ -6316,10 +6710,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MEGAHORN] =
     {
-        .name = COMPOUND_STRING("Megahorn"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Megahorn"), COMPOUND_STRING("Megacuerno")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A brutal ramming attack\n"
-            "using out-thrust horns."),
+            "using out-thrust horns."), COMPOUND_STRING(
+            "Violenta embestida con\n"
+            "retorcidos cuernos.")),
         .effect = EFFECT_HIT,
         .power = 120,
         .type = TYPE_BUG,
@@ -6339,10 +6735,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRAGON_BREATH] =
     {
-        .name = COMPOUND_STRING("Dragon Breath"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dragon Breath"), COMPOUND_STRING("Dragoaliento")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Strikes the foe with a blast\n"
-            "of breath. May paralyze."),
+            "of breath. May paralyze."), COMPOUND_STRING(
+            "Golpea al rival con aliento\n"
+            "que puede paralizar.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_DRAGON,
@@ -6366,10 +6764,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BATON_PASS] =
     {
-        .name = COMPOUND_STRING("Baton Pass"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Baton Pass"), COMPOUND_STRING("Relevo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Switches out the user while\n"
-            "keeping effects in play."),
+            "keeping effects in play."), COMPOUND_STRING(
+            "Cambia de compañero y\n"
+            "mantiene los estados.")),
         .effect = EFFECT_BATON_PASS,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -6391,7 +6791,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ENCORE] =
     {
-        .name = COMPOUND_STRING("Encore"),
+        .name = MOD_PICK(COMPOUND_STRING("Encore"), COMPOUND_STRING("Otra vez")),
         .description = COMPOUND_STRING(
         #if B_ENCORE_TURNS >= GEN_5
             "Makes the foe repeat its\n"
@@ -6428,10 +6828,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PURSUIT] =
     {
-        .name = COMPOUND_STRING("Pursuit"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Pursuit"), COMPOUND_STRING("Persecución")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Inflicts double damage if\n"
-            "used on a foe switching out."),
+            "used on a foe switching out."), COMPOUND_STRING(
+            "Hace mucho daño al rival\n"
+            "que pide el relevo.")),
         .effect = EFFECT_PURSUIT,
         .power = 40,
         .type = TYPE_DARK,
@@ -6452,7 +6854,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RAPID_SPIN] =
     {
-        .name = COMPOUND_STRING("Rapid Spin"),
+        .name = MOD_PICK(COMPOUND_STRING("Rapid Spin"), COMPOUND_STRING("Giro rápido")),
     #if B_SPEED_BUFFING_RAPID_SPIN >= GEN_8
         .description = COMPOUND_STRING(
             "Spins to remove traps\n"
@@ -6487,7 +6889,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SWEET_SCENT] =
     {
-        .name = COMPOUND_STRING("Sweet Scent"),
+        .name = MOD_PICK(COMPOUND_STRING("Sweet Scent"), COMPOUND_STRING("Dulce aroma")),
         .description = COMPOUND_STRING(
         #if B_UPDATED_MOVE_DATA >= GEN_6
             "Allures the foes to harshly\n"
@@ -6520,10 +6922,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_IRON_TAIL] =
     {
-        .name = COMPOUND_STRING("Iron Tail"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Iron Tail"), COMPOUND_STRING("Cola férrea")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a rock-hard\n"
-            "tail. May lower Defense."),
+            "tail. May lower Defense."), COMPOUND_STRING(
+            "Ataca con una cola férrea\n"
+            "y puede bajar la defensa.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_STEEL,
@@ -6548,10 +6952,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_METAL_CLAW] =
     {
-        .name = COMPOUND_STRING("Metal Claw"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Metal Claw"), COMPOUND_STRING("Garra metal")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A claw attack that may\n"
-            "raise the user's Attack."),
+            "raise the user's Attack."), COMPOUND_STRING(
+            "Ataque con garra que puede\n"
+            "aumentar tu ataque.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_STEEL,
@@ -6578,10 +6984,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_VITAL_THROW] =
     {
-        .name = COMPOUND_STRING("Vital Throw"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Vital Throw"), COMPOUND_STRING("Tiro vital")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Makes the user's move last,\n"
-            "but it never misses."),
+            "but it never misses."), COMPOUND_STRING(
+            "Lleva su tiempo, pero no\n"
+            "falla.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_FIGHTING,
@@ -6601,10 +7009,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MORNING_SUN] =
     {
-        .name = COMPOUND_STRING("Morning Sun"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Morning Sun"), COMPOUND_STRING("Sol matinal")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Restores HP. The amount\n"
-            "varies with the weather."),
+            "varies with the weather."), COMPOUND_STRING(
+            "Restaura PS. La cantidad\n"
+            "varía según el clima.")),
         .effect = EFFECT_MORNING_SUN,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -6632,10 +7042,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SYNTHESIS] =
     {
-        .name = COMPOUND_STRING("Synthesis"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Synthesis"), COMPOUND_STRING("Síntesis")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Restores HP. The amount\n"
-            "varies with the weather."),
+            "varies with the weather."), COMPOUND_STRING(
+            "Restaura PS. La cantidad\n"
+            "varía según el clima.")),
         .effect = EFFECT_SYNTHESIS,
         .power = 0,
         .type = TYPE_GRASS,
@@ -6663,10 +7075,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MOONLIGHT] =
     {
-        .name = COMPOUND_STRING("Moonlight"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Moonlight"), COMPOUND_STRING("Luz lunar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Restores HP. The amount\n"
-            "varies with the weather."),
+            "varies with the weather."), COMPOUND_STRING(
+            "Restaura PS. La cantidad\n"
+            "varía según el clima.")),
         .effect = EFFECT_MOONLIGHT,
         .power = 0,
         .type = B_UPDATED_MOVE_TYPES >= GEN_6 ? TYPE_FAIRY : TYPE_NORMAL,
@@ -6694,7 +7108,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HIDDEN_POWER] =
     {
-        .name = COMPOUND_STRING("Hidden Power"),
+        .name = MOD_PICK(COMPOUND_STRING("Hidden Power"), COMPOUND_STRING("Poder oculto")),
         .description = COMPOUND_STRING(
             "The effectiveness varies\n"
             "with the user."),
@@ -6716,10 +7130,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CROSS_CHOP] =
     {
-        .name = COMPOUND_STRING("Cross Chop"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Cross Chop"), COMPOUND_STRING("Tajo cruzado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A double-chopping attack.\n"
-            "High critical-hit ratio."),
+            "High critical-hit ratio."), COMPOUND_STRING(
+            "Corte doble que suele\n"
+            "propinar un golpe crítico.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_FIGHTING,
@@ -6740,10 +7156,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TWISTER] =
     {
-        .name = COMPOUND_STRING("Twister"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Twister"), COMPOUND_STRING("Ciclón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Whips up a vicious twister\n"
-            "to tear at foes. May flinch."),
+            "to tear at foes. May flinch."), COMPOUND_STRING(
+            "Violento tornado que destroza\n"
+            "al rival. Puede retroceder.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_DRAGON,
@@ -6768,10 +7186,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RAIN_DANCE] =
     {
-        .name = COMPOUND_STRING("Rain Dance"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rain Dance"), COMPOUND_STRING("Danza lluvia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Boosts the power of Water-\n"
-            "type moves for 5 turns."),
+            "type moves for 5 turns."), COMPOUND_STRING(
+            "Refuerza los ataques de\n"
+            "tipo Agua durante 5 turnos.")),
         .effect = EFFECT_WEATHER,
         .power = 0,
         .type = TYPE_WATER,
@@ -6797,10 +7217,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SUNNY_DAY] =
     {
-        .name = COMPOUND_STRING("Sunny Day"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sunny Day"), COMPOUND_STRING("Día soleado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Boosts the power of Fire-\n"
-            "type moves for 5 turns."),
+            "type moves for 5 turns."), COMPOUND_STRING(
+            "Sube los ataques de tipo\n"
+            "Fuego durante 5 turnos.")),
         .effect = EFFECT_WEATHER,
         .power = 0,
         .type = TYPE_FIRE,
@@ -6826,7 +7248,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CRUNCH] =
     {
-        .name = COMPOUND_STRING("Crunch"),
+        .name = MOD_PICK(COMPOUND_STRING("Crunch"), COMPOUND_STRING("Triturar")),
         .description = COMPOUND_STRING(
             "Crunches with sharp fangs.\n"
         #if B_UPDATED_MOVE_DATA >= GEN_4
@@ -6860,10 +7282,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MIRROR_COAT] =
     {
-        .name = COMPOUND_STRING("Mirror Coat"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mirror Coat"), COMPOUND_STRING("Manto espejo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Counters the foe's special\n"
-            "attack at double the power."),
+            "attack at double the power."), COMPOUND_STRING(
+            "Responde a un ataque\n"
+            "especial con doble fuerza.")),
         .effect = EFFECT_REFLECT_DAMAGE,
         .power = 1,
         .type = TYPE_PSYCHIC,
@@ -6892,10 +7316,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYCH_UP] =
     {
-        .name = COMPOUND_STRING("Psych Up"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Psych Up"), COMPOUND_STRING("Más psique")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Copies foe's stat changes\n"
-            "and gives to the user."),
+            "and gives to the user."), COMPOUND_STRING(
+            "Copia cambios de estadísticas\n"
+            "del rival.")),
         .effect = EFFECT_PSYCH_UP,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -6922,10 +7348,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_EXTREME_SPEED] =
     {
-        .name = COMPOUND_STRING("Extreme Speed"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Extreme Speed"), COMPOUND_STRING("Velocidad extrema")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An extremely powerful\n"
-            "attack. Always goes first."),
+            "attack. Always goes first."), COMPOUND_STRING(
+            "Ataque extremadamente\n"
+            "rápido y demoledor.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_NORMAL,
@@ -6945,10 +7373,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ANCIENT_POWER] =
     {
-        .name = COMPOUND_STRING("Ancient Power"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Ancient Power"), COMPOUND_STRING("Poder pasado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack that may raise\n"
-            "all stats."),
+            "all stats."), COMPOUND_STRING(
+            "Puede subir todas\n"
+            "las características.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_ROCK,
@@ -6978,10 +7408,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHADOW_BALL] =
     {
-        .name = COMPOUND_STRING("Shadow Ball"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Shadow Ball"), COMPOUND_STRING("Bola sombra")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hurls a black blob that may\n"
-            "lower the foe's Sp. Def."),
+            "lower the foe's Sp. Def."), COMPOUND_STRING(
+            "Bola negra que puede\n"
+            "bajar defensa especial.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_GHOST,
@@ -7006,10 +7438,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FUTURE_SIGHT] =
     {
-        .name = COMPOUND_STRING("Future Sight"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Future Sight"), COMPOUND_STRING("Premonición")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Heightens inner power to\n"
-            "strike 2 turns later."),
+            "strike 2 turns later."), COMPOUND_STRING(
+            "Aumenta la energía interior\n"
+            "para golpear a los 2 turnos.")),
     #if B_UPDATED_MOVE_DATA >= GEN_6
         .power = 120,
     #elif B_UPDATED_MOVE_DATA == GEN_5
@@ -7036,10 +7470,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROCK_SMASH] =
     {
-        .name = COMPOUND_STRING("Rock Smash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rock Smash"), COMPOUND_STRING("Golpe roca")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A rock-crushing attack\n"
-            "that may lower Defense."),
+            "that may lower Defense."), COMPOUND_STRING(
+            "Ataque de fuerza brutal\n"
+            "que puede bajar defensa.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_4 ? 40 : 20,
         .type = TYPE_FIGHTING,
@@ -7064,10 +7500,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WHIRLPOOL] =
     {
-        .name = COMPOUND_STRING("Whirlpool"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Whirlpool"), COMPOUND_STRING("Torbellino")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Traps and hurts the foe in\n"
-            "a whirlpool for "BINDING_TURNS" turns."),
+            "a whirlpool for "BINDING_TURNS" turns."), COMPOUND_STRING(
+            "Atrapa y daña al rival en un\n"
+            "torbellino "BINDING_TURNS" turnos.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 35 : 15,
         .type = TYPE_WATER,
@@ -7092,10 +7530,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BEAT_UP] =
     {
-        .name = COMPOUND_STRING("Beat Up"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Beat Up"), COMPOUND_STRING("Paliza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Summons party Pokémon to\n"
-            "join in the attack."),
+            "join in the attack."), COMPOUND_STRING(
+            "Ataque de todo el\n"
+            "equipo Pokémon.")),
         .effect = EFFECT_BEAT_UP,
         .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 1 : 10,
         .type = TYPE_DARK,
@@ -7119,10 +7559,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FAKE_OUT] =
     {
-        .name = COMPOUND_STRING("Fake Out"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fake Out"), COMPOUND_STRING("Sorpresa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A 1st-turn only, 1st-strike\n"
-            "move that causes flinching."),
+            "move that causes flinching."), COMPOUND_STRING(
+            "Ataca primero y hace retroceder.\n"
+            "Solo funciona el primer turno.")),
         .priority = B_UPDATED_MOVE_DATA >= GEN_5 ? 3 : 1,
         .makesContact = B_UPDATED_MOVE_DATA >= GEN_4,
         .effect = EFFECT_FIRST_TURN_ONLY,
@@ -7146,7 +7588,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_UPROAR] =
     {
-        .name = COMPOUND_STRING("Uproar"),
+        .name = MOD_PICK(COMPOUND_STRING("Uproar"), COMPOUND_STRING("Alboroto")),
         .description = COMPOUND_STRING(
         #if B_UPROAR_TURNS >= GEN_5
             "Causes an uproar for 3\n"
@@ -7181,7 +7623,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STOCKPILE] =
     {
-        .name = COMPOUND_STRING("Stockpile"),
+        .name = MOD_PICK(COMPOUND_STRING("Stockpile"), COMPOUND_STRING("Reserva")),
         .description = COMPOUND_STRING(
             "Charges up power for up to\n"
         #if B_STOCKPILE_RAISES_DEFS >= GEN_4
@@ -7217,10 +7659,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPIT_UP] =
     {
-        .name = COMPOUND_STRING("Spit Up"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Spit Up"), COMPOUND_STRING("Escupir")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Releases stockpiled power\n"
-            "(the more the better)."),
+            "(the more the better)."), COMPOUND_STRING(
+            "Libera energía acumulada.\n"
+            "Cuanta más, mejor.")),
         .effect = EFFECT_SPIT_UP,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -7240,10 +7684,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SWALLOW] =
     {
-        .name = COMPOUND_STRING("Swallow"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Swallow"), COMPOUND_STRING("Tragar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Absorbs stockpiled power\n"
-            "and restores HP."),
+            "and restores HP."), COMPOUND_STRING(
+            "Absorbe energía acumulada\n"
+            "y restaura PS.")),
         .effect = EFFECT_SWALLOW,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -7270,10 +7716,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEAT_WAVE] =
     {
-        .name = COMPOUND_STRING("Heat Wave"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Heat Wave"), COMPOUND_STRING("Onda ígnea")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Exhales a hot breath on the\n"
-            "foes. May inflict a burn."),
+            "foes. May inflict a burn."), COMPOUND_STRING(
+            "Exhala un vaho ígneo que\n"
+            "puede quemar al rival.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 95 : 100,
         .type = TYPE_FIRE,
@@ -7297,7 +7745,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HAIL] =
     {
-        .name = COMPOUND_STRING("Hail"),
+        .name = MOD_PICK(COMPOUND_STRING("Hail"), COMPOUND_STRING("Granizo")),
         .description = COMPOUND_STRING(
         #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
             "Boosts the Defense of Ice-\n"
@@ -7331,10 +7779,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TORMENT] =
     {
-        .name = COMPOUND_STRING("Torment"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Torment"), COMPOUND_STRING("Tormento")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Torments the foe and stops\n"
-            "successive use of a move."),
+            "successive use of a move."), COMPOUND_STRING(
+            "Agobia e impide el uso\n"
+            "reiterado de un ataque.")),
         .effect = EFFECT_TORMENT,
         .power = 0,
         .type = TYPE_DARK,
@@ -7358,10 +7808,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLATTER] =
     {
-        .name = COMPOUND_STRING("Flatter"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Flatter"), COMPOUND_STRING("Camelo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Confuses the foe, but\n"
-            "sharply raises its Sp. Atk."),
+            "sharply raises its Sp. Atk."), COMPOUND_STRING(
+            "Confunde al rival, pero\n"
+            "sube su ataque especial.")),
         .effect = EFFECT_SWAGGER,
         .power = 0,
         .type = TYPE_DARK,
@@ -7386,10 +7838,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WILL_O_WISP] =
     {
-        .name = COMPOUND_STRING("Will-O-Wisp"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Will-O-Wisp"), COMPOUND_STRING("Fuego fatuo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Inflicts a burn on the foe\n"
-            "with intense fire."),
+            "with intense fire."), COMPOUND_STRING(
+            "Fuego muy intenso que\n"
+            "produce quemaduras.")),
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_FIRE,
@@ -7414,10 +7868,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MEMENTO] =
     {
-        .name = COMPOUND_STRING("Memento"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Memento"), COMPOUND_STRING("Legado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user faints and harshly\n"
-            "lowers the foe's offenses."),
+            "lowers the foe's offenses."), COMPOUND_STRING(
+            "Usuario se debilita y baja\n"
+            "mucho ataques de rivales.")),
         .effect = EFFECT_MEMENTO,
         .power = 0,
         .type = TYPE_DARK,
@@ -7442,10 +7898,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FACADE] =
     {
-        .name = COMPOUND_STRING("Facade"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Facade"), COMPOUND_STRING("Imagen")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Boosts power when burned,\n"
-            "paralyzed, or poisoned."),
+            "paralyzed, or poisoned."), COMPOUND_STRING(
+            "Potencia el ataque al sufrir\n"
+            "problemas de estado.")),
         .effect = EFFECT_FACADE,
         .power = 70,
         .type = TYPE_NORMAL,
@@ -7465,10 +7923,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FOCUS_PUNCH] =
     {
-        .name = COMPOUND_STRING("Focus Punch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Focus Punch"), COMPOUND_STRING("Puño certero")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Focuses before launching.\n"
-            "Fails if the user if hit."),
+            "Fails if the user if hit."), COMPOUND_STRING(
+            "Golpeas siempre el último.\n"
+            "Si recibes daño, retrocedes.")),
         .effect = EFFECT_FOCUS_PUNCH,
         .power = 150,
         .type = TYPE_FIGHTING,
@@ -7496,10 +7956,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SMELLING_SALTS] =
     {
-        .name = COMPOUND_STRING("Smelling Salts"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Smelling Salts"), COMPOUND_STRING("Estímulo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Powerful against a paralyzed\n"
-            "foe, but also heals it."),
+            "foe, but also heals it."), COMPOUND_STRING(
+            "Afecta a paralizados\n"
+            "pero los cura.")),
         .effect = EFFECT_DOUBLE_POWER_ON_ARG_STATUS,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 70 : 60,
         .type = TYPE_NORMAL,
@@ -7523,10 +7985,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FOLLOW_ME] =
     {
-        .name = COMPOUND_STRING("Follow Me"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Follow Me"), COMPOUND_STRING("Señuelo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Draws attention to make\n"
-            "foes attack only the user."),
+            "foes attack only the user."), COMPOUND_STRING(
+            "Llama la atención para\n"
+            "concentrar los ataques.")),
         .effect = EFFECT_FOLLOW_ME,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -7554,10 +8018,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_NATURE_POWER] =
     {
-        .name = COMPOUND_STRING("Nature Power"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Nature Power"), COMPOUND_STRING("Adaptación")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The type of attack varies\n"
-            "depending on the location."),
+            "depending on the location."), COMPOUND_STRING(
+            "El tipo de ataque\n"
+            "varía según el sitio.")),
         .effect = EFFECT_NATURE_POWER,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -7585,12 +8051,14 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CHARGE] =
     {
-        .name = COMPOUND_STRING("Charge"),
+        .name = MOD_PICK(COMPOUND_STRING("Charge"), COMPOUND_STRING("Carga")),
     #if B_CHARGE >= GEN_9
         #if B_CHARGE_SPDEF_RAISE >= GEN_5
-        .description = COMPOUND_STRING(
+        .description = MOD_PICK(COMPOUND_STRING(
             "Ups the user's next Electric\n"
-            "move. It also raises Sp. Def."),
+            "move. It also raises Sp. Def."), COMPOUND_STRING(
+            "Recarga energía y sube el\n"
+            "ataque eléctrico posterior.")),
         #else
         .description = COMPOUND_STRING(
             "Charges power to boost the\n"
@@ -7635,7 +8103,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TAUNT] =
     {
-        .name = COMPOUND_STRING("Taunt"),
+        .name = MOD_PICK(COMPOUND_STRING("Taunt"), COMPOUND_STRING("Mofa")),
         .description = COMPOUND_STRING(
             "The foe can use only attack\n"
         #if B_TAUNT_TURNS >= GEN_5
@@ -7670,10 +8138,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HELPING_HAND] =
     {
-        .name = COMPOUND_STRING("Helping Hand"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Helping Hand"), COMPOUND_STRING("Refuerzo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Boosts the power of an\n"
-            "ally's move."),
+            "ally's move."), COMPOUND_STRING(
+            "Potencia ataques\n"
+            "del aliado.")),
         .effect = EFFECT_HELPING_HAND,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -7702,10 +8172,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TRICK] =
     {
-        .name = COMPOUND_STRING("Trick"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Trick"), COMPOUND_STRING("Truco")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Tricks the foe into trading\n"
-            "held items."),
+            "held items."), COMPOUND_STRING(
+            "Engaña al rival y provoca\n"
+            "un cambio de objeto.")),
         .effect = EFFECT_TRICK,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -7731,10 +8203,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROLE_PLAY] =
     {
-        .name = COMPOUND_STRING("Role Play"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Role Play"), COMPOUND_STRING("Imitación")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Mimics the target and\n"
-            "copies its Ability."),
+            "copies its Ability."), COMPOUND_STRING(
+            "Imita al rival y copia\n"
+            "su habilidad.")),
         .effect = EFFECT_ROLE_PLAY,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -7761,10 +8235,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WISH] =
     {
-        .name = COMPOUND_STRING("Wish"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Wish"), COMPOUND_STRING("Deseo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A wish that restores HP.\n"
-            "It takes one turn to work."),
+            "It takes one turn to work."), COMPOUND_STRING(
+            "Lleva tiempo, pero cumple\n"
+            "el deseo de restaurar PS.")),
         .effect = EFFECT_WISH,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -7791,10 +8267,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ASSIST] =
     {
-        .name = COMPOUND_STRING("Assist"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Assist"), COMPOUND_STRING("Ayuda")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks randomly with one\n"
-            "of the party's moves."),
+            "of the party's moves."), COMPOUND_STRING(
+            "Ataque elegido al azar\n"
+            "de un miembro del equipo.")),
         .effect = EFFECT_ASSIST,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -7822,10 +8300,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_INGRAIN] =
     {
-        .name = COMPOUND_STRING("Ingrain"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Ingrain"), COMPOUND_STRING("Arraigo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lays roots that restore HP.\n"
-            "The user can't switch out."),
+            "The user can't switch out."), COMPOUND_STRING(
+            "Echa raíces para recuperar\n"
+            "PS, pero impide el relevo.")),
         .effect = EFFECT_INGRAIN,
         .power = 0,
         .type = TYPE_GRASS,
@@ -7852,10 +8332,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SUPERPOWER] =
     {
-        .name = COMPOUND_STRING("Superpower"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Superpower"), COMPOUND_STRING("Fuerza bruta")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Powerful, but it lowers the\n"
-            "user's Attack and Defense."),
+            "user's Attack and Defense."), COMPOUND_STRING(
+            "Aumenta mucho la fuerza,\n"
+            "pero las habilidades bajan.")),
         .effect = EFFECT_HIT,
         .power = 120,
         .type = TYPE_FIGHTING,
@@ -7881,10 +8363,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAGIC_COAT] =
     {
-        .name = COMPOUND_STRING("Magic Coat"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Magic Coat"), COMPOUND_STRING("Capa mágica")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Reflects special effects\n"
-            "back to the attacker."),
+            "back to the attacker."), COMPOUND_STRING(
+            "El agresor recibe el reflejo\n"
+            "de los efectos especiales.")),
         .effect = EFFECT_MAGIC_COAT,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -7909,10 +8393,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RECYCLE] =
     {
-        .name = COMPOUND_STRING("Recycle"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Recycle"), COMPOUND_STRING("Reciclaje")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Recycles a used item for\n"
-            "one more use."),
+            "one more use."), COMPOUND_STRING(
+            "Recicla un objeto usado\n"
+            "para utilizarlo de nuevo.")),
         .effect = EFFECT_RECYCLE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -7938,7 +8424,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_REVENGE] =
     {
-        .name = COMPOUND_STRING("Revenge"),
+        .name = MOD_PICK(COMPOUND_STRING("Revenge"), COMPOUND_STRING("Desquite")),
         .description = COMPOUND_STRING(
             "An attack that gains power\n"
             "if injured by the foe."),
@@ -7961,10 +8447,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BRICK_BREAK] =
     {
-        .name = COMPOUND_STRING("Brick Break"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Brick Break"), COMPOUND_STRING("Demolición")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Destroys barriers such as\n"
-            "Reflect and causes damage."),
+            "Reflect and causes damage."), COMPOUND_STRING(
+            "Destruye barreras como\n"
+            "Reflejo y causa daño.")),
         .effect = EFFECT_HIT,
         .power = 75,
         .type = TYPE_FIGHTING,
@@ -7988,10 +8476,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_YAWN] =
     {
-        .name = COMPOUND_STRING("Yawn"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Yawn"), COMPOUND_STRING("Bostezo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lulls the foe into yawning,\n"
-            "then sleeping next turn."),
+            "then sleeping next turn."), COMPOUND_STRING(
+            "Provoca el bostezo\n"
+            "y después el sueño.")),
         .effect = EFFECT_YAWN,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -8016,7 +8506,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_KNOCK_OFF] =
     {
-        .name = COMPOUND_STRING("Knock Off"),
+        .name = MOD_PICK(COMPOUND_STRING("Knock Off"), COMPOUND_STRING("Desarme")),
         .description = COMPOUND_STRING(
         #if B_KNOCK_OFF_DMG >= GEN_6 && B_KNOCK_OFF_REMOVAL >= GEN_5
             "Deals more damage to a foe\n"
@@ -8044,10 +8534,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ENDEAVOR] =
     {
-        .name = COMPOUND_STRING("Endeavor"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Endeavor"), COMPOUND_STRING("Esfuerzo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Cuts down the foe's HP\n"
-            "to equal the user's HP."),
+            "to equal the user's HP."), COMPOUND_STRING(
+            "Reduce PS rivales a los\n"
+            "PS del usuario.")),
         .effect = EFFECT_ENDEAVOR,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -8068,10 +8560,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ERUPTION] =
     {
-        .name = COMPOUND_STRING("Eruption"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Eruption"), COMPOUND_STRING("Estallido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The higher the user's HP,\n"
-            "the more damage caused."),
+            "the more damage caused."), COMPOUND_STRING(
+            "Cuanto mayor sea el número\n"
+            "de tus PS, más daño harás.")),
         .effect = EFFECT_POWER_BASED_ON_USER_HP,
         .power = 150,
         .type = TYPE_FIRE,
@@ -8090,10 +8584,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SKILL_SWAP] =
     {
-        .name = COMPOUND_STRING("Skill Swap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Skill Swap"), COMPOUND_STRING("Intercambio")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user swaps\n"
-            "Abilities with the target."),
+            "Abilities with the target."), COMPOUND_STRING(
+            "Intercambia la habilidad\n"
+            "especial con otro Pokémon.")),
         .effect = EFFECT_SKILL_SWAP,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -8117,10 +8613,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_IMPRISON] =
     {
-        .name = COMPOUND_STRING("Imprison"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Imprison"), COMPOUND_STRING("Sellar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Prevents foes from using\n"
-            "moves known by the user."),
+            "moves known by the user."), COMPOUND_STRING(
+            "Impide al rival usar ataques\n"
+            "que tú conoces.")),
         .effect = EFFECT_IMPRISON,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -8148,10 +8646,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_REFRESH] =
     {
-        .name = COMPOUND_STRING("Refresh"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Refresh"), COMPOUND_STRING("Alivio")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Heals poisoning, paralysis,\n"
-            "or a burn."),
+            "or a burn."), COMPOUND_STRING(
+            "Cura envenenamientos,\n"
+            "parálisis y quemaduras.")),
         .effect = EFFECT_REFRESH,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -8177,10 +8677,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GRUDGE] =
     {
-        .name = COMPOUND_STRING("Grudge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Grudge"), COMPOUND_STRING("Rabia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "If the user faints, deletes\n"
-            "all PP of foe's last move."),
+            "all PP of foe's last move."), COMPOUND_STRING(
+            "Si te debilitas, borra los PP\n"
+            "del último ataque del rival.")),
         .effect = EFFECT_GRUDGE,
         .power = 0,
         .type = TYPE_GHOST,
@@ -8206,10 +8708,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SNATCH] =
     {
-        .name = COMPOUND_STRING("Snatch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Snatch"), COMPOUND_STRING("Robo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Steals the next healing\n"
-            "or stat-changing move."),
+            "or stat-changing move."), COMPOUND_STRING(
+            "Roba efecto de ataque que\n"
+            "objetivo use después.")),
         .effect = EFFECT_SNATCH,
         .power = 0,
         .type = TYPE_DARK,
@@ -8240,10 +8744,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SECRET_POWER] =
     {
-        .name = COMPOUND_STRING("Secret Power"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Secret Power"), COMPOUND_STRING("Daño secreto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack with effects\n"
-            "that vary by location."),
+            "that vary by location."), COMPOUND_STRING(
+            "Los efectos de este ataque\n"
+            "varían según la zona.")),
         .effect = EFFECT_SECRET_POWER,
         .power = 70,
         .type = TYPE_NORMAL,
@@ -8266,10 +8772,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DIVE] =
     {
-        .name = COMPOUND_STRING("Dive"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dive"), COMPOUND_STRING("Buceo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Dives underwater the first\n"
-            "turn and strikes next turn."),
+            "turn and strikes next turn."), COMPOUND_STRING(
+            "1{SUPER_ER} turno: bucea.\n"
+            "2º: golpea.")),
         .effect = EFFECT_SEMI_INVULNERABLE,
         .power = B_UPDATED_MOVE_DATA >= GEN_4 ? 80 : 60,
         .type = TYPE_WATER,
@@ -8294,10 +8802,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ARM_THRUST] =
     {
-        .name = COMPOUND_STRING("Arm Thrust"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Arm Thrust"), COMPOUND_STRING("Empujón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Straight-arm punches that\n"
-            "strike the foe 2 to 5 times."),
+            "strike the foe 2 to 5 times."), COMPOUND_STRING(
+            "Se dan puñetazos directos\n"
+            "de 2 a 5 veces.")),
         .effect = EFFECT_HIT,
         .power = 15,
         .type = TYPE_FIGHTING,
@@ -8317,10 +8827,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CAMOUFLAGE] =
     {
-        .name = COMPOUND_STRING("Camouflage"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Camouflage"), COMPOUND_STRING("Camuflaje")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Alters the Pokémon's type\n"
-            "depending on the location."),
+            "depending on the location."), COMPOUND_STRING(
+            "Modifica el tipo del Pokémon\n"
+            "según la zona donde esté.")),
         .effect = EFFECT_CAMOUFLAGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -8346,7 +8858,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TAIL_GLOW] =
     {
-        .name = COMPOUND_STRING("Tail Glow"),
+        .name = MOD_PICK(COMPOUND_STRING("Tail Glow"), COMPOUND_STRING("Ráfaga")),
         .description = COMPOUND_STRING(
         #if B_UPDATED_MOVE_DATA >= GEN_5
             "Flashes a light that\n"
@@ -8381,10 +8893,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LUSTER_PURGE] =
     {
-        .name = COMPOUND_STRING("Luster Purge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Luster Purge"), COMPOUND_STRING("Resplandor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a burst of\n"
-            "light. May lower Sp. Def."),
+            "light. May lower Sp. Def."), COMPOUND_STRING(
+            "Fogonazo de luz que puede\n"
+            "bajar defensa especial.")),
         .effect = EFFECT_HIT,
         .power = (B_UPDATED_MOVE_DATA >= GEN_9) ? 95 : 70,
         .type = TYPE_PSYCHIC,
@@ -8408,10 +8922,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MIST_BALL] =
     {
-        .name = COMPOUND_STRING("Mist Ball"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mist Ball"), COMPOUND_STRING("Bola neblina")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a flurry of\n"
-            "down. May lower Sp. Atk."),
+            "down. May lower Sp. Atk."), COMPOUND_STRING(
+            "Banco de niebla que\n"
+            "puede bajar ataque especial.")),
         .effect = EFFECT_HIT,
         .power = (B_UPDATED_MOVE_DATA >= GEN_9) ? 95 : 70,
         .type = TYPE_PSYCHIC,
@@ -8436,10 +8952,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FEATHER_DANCE] =
     {
-        .name = COMPOUND_STRING("Feather Dance"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Feather Dance"), COMPOUND_STRING("Danza pluma")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Envelops the foe with down\n"
-            "to harshly lower Attack."),
+            "to harshly lower Attack."), COMPOUND_STRING(
+            "Envuelve al rival con plumón\n"
+            "para reducir su ataque.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_FLYING,
@@ -8465,9 +8983,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TEETER_DANCE] =
     {
-        .name = COMPOUND_STRING("Teeter Dance"),
-        .description = COMPOUND_STRING(
-            "Confuses all others."),
+        .name = MOD_PICK(COMPOUND_STRING("Teeter Dance"), COMPOUND_STRING("Danza caos")),
+        .description = MOD_PICK(COMPOUND_STRING(
+            "Confuses all others."), COMPOUND_STRING(
+            "Confunde a todos los\n"
+            "Pokémon que hay en escena.")),
         .effect = EFFECT_CONFUSE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -8492,10 +9012,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BLAZE_KICK] =
     {
-        .name = COMPOUND_STRING("Blaze Kick"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Blaze Kick"), COMPOUND_STRING("Patada ígnea")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A kick with a high critical-\n"
-            "hit ratio. May cause a burn."),
+            "hit ratio. May cause a burn."), COMPOUND_STRING(
+            "Suele ser un golpe crítico\n"
+            "y causar quemaduras.")),
         .effect = EFFECT_HIT,
         .power = 85,
         .type = TYPE_FIRE,
@@ -8520,7 +9042,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MUD_SPORT] =
     {
-        .name = COMPOUND_STRING("Mud Sport"),
+        .name = MOD_PICK(COMPOUND_STRING("Mud Sport"), COMPOUND_STRING("Chapoteolodo")),
         .description = COMPOUND_STRING(
         #if B_UPDATED_MOVE_DATA >= GEN_6
             "Mud weakens Electric-\n"
@@ -8555,10 +9077,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ICE_BALL] =
     {
-        .name = COMPOUND_STRING("Ice Ball"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Ice Ball"), COMPOUND_STRING("Bola hielo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A 5-turn attack that gains\n"
-            "power on successive hits."),
+            "power on successive hits."), COMPOUND_STRING(
+            "Dura 5 turnos y gana fuerza\n"
+            "en cada uno.")),
         .effect = EFFECT_ROLLOUT,
         .power = 30,
         .type = TYPE_ICE,
@@ -8580,10 +9104,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_NEEDLE_ARM] =
     {
-        .name = COMPOUND_STRING("Needle Arm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Needle Arm"), COMPOUND_STRING("Brazo pincho")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with thorny arms.\n"
-            "May cause flinching."),
+            "May cause flinching."), COMPOUND_STRING(
+            "Pega con brazos de pinchos\n"
+            "y puede causar retroceso.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_GRASS,
@@ -8608,10 +9134,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SLACK_OFF] =
     {
-        .name = COMPOUND_STRING("Slack Off"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Slack Off"), COMPOUND_STRING("Relajo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Slacks off and restores\n"
-            "half the maximum HP."),
+            "half the maximum HP."), COMPOUND_STRING(
+            "Te relaja y restaura la\n"
+            "mitad de los PS máximos.")),
         .effect = EFFECT_RESTORE_HP,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -8639,10 +9167,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HYPER_VOICE] =
     {
-        .name = COMPOUND_STRING("Hyper Voice"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Hyper Voice"), COMPOUND_STRING("Vozarrón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A loud attack that uses\n"
-            "sound waves to injure."),
+            "sound waves to injure."), COMPOUND_STRING(
+            "Ondas sonoras de alta\n"
+            "frecuencia que hieren.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_NORMAL,
@@ -8663,10 +9193,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POISON_FANG] =
     {
-        .name = COMPOUND_STRING("Poison Fang"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Poison Fang"), COMPOUND_STRING("Colmillo veneno")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A sharp-fanged attack.\n"
-            "May badly poison the foe."),
+            "May badly poison the foe."), COMPOUND_STRING(
+            "Incisivos colmillos que\n"
+            "pueden envenenar al rival.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_POISON,
@@ -8690,10 +9222,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CRUSH_CLAW] =
     {
-        .name = COMPOUND_STRING("Crush Claw"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Crush Claw"), COMPOUND_STRING("Garra brutal")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Tears at the foe with sharp\n"
-            "claws. May lower Defense."),
+            "claws. May lower Defense."), COMPOUND_STRING(
+            "Hace trizas al enemigo y\n"
+            "puede bajar defensa.")),
         .effect = EFFECT_HIT,
         .power = 75,
         .type = TYPE_NORMAL,
@@ -8719,7 +9253,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BLAST_BURN] =
     {
-        .name = COMPOUND_STRING("Blast Burn"),
+        .name = MOD_PICK(COMPOUND_STRING("Blast Burn"), COMPOUND_STRING("Anillo ígneo")),
         .description = COMPOUND_STRING(
         #if B_SKIP_RECHARGE != GEN_1
             "Powerful, but leaves the\n"
@@ -8750,7 +9284,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HYDRO_CANNON] =
     {
-        .name = COMPOUND_STRING("Hydro Cannon"),
+        .name = MOD_PICK(COMPOUND_STRING("Hydro Cannon"), COMPOUND_STRING("Hidrocañón")),
         .description = COMPOUND_STRING(
         #if B_SKIP_RECHARGE != GEN_1
             "Powerful, but leaves the\n"
@@ -8781,10 +9315,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_METEOR_MASH] =
     {
-        .name = COMPOUND_STRING("Meteor Mash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Meteor Mash"), COMPOUND_STRING("Puño meteoro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Fires a meteor-like punch.\n"
-            "May raise Attack."),
+            "May raise Attack."), COMPOUND_STRING(
+            "Impacta como un meteorito\n"
+            "y suele subir el ataque.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 90 : 100,
         .type = TYPE_STEEL,
@@ -8811,10 +9347,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ASTONISH] =
     {
-        .name = COMPOUND_STRING("Astonish"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Astonish"), COMPOUND_STRING("Impresionar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack that may shock\n"
-            "the foe into flinching."),
+            "the foe into flinching."), COMPOUND_STRING(
+            "Impresiona tanto que puede\n"
+            "hacer retroceder al rival.")),
         .effect = EFFECT_HIT,
         .power = 30,
         .type = TYPE_GHOST,
@@ -8839,10 +9377,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WEATHER_BALL] =
     {
-        .name = COMPOUND_STRING("Weather Ball"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Weather Ball"), COMPOUND_STRING("Meteorobola")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The move's type and power\n"
-            "change with the weather."),
+            "change with the weather."), COMPOUND_STRING(
+            "El tipo y fuerza del ataque\n"
+            "varían según el clima.")),
         .effect = EFFECT_WEATHER_BALL,
         .power = 50,
         .type = TYPE_NORMAL,
@@ -8863,10 +9403,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AROMATHERAPY] =
     {
-        .name = COMPOUND_STRING("Aromatherapy"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Aromatherapy"), COMPOUND_STRING("Aromaterapia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Heals all status problems\n"
-            "with a soothing scent."),
+            "with a soothing scent."), COMPOUND_STRING(
+            "Cura todos los problemas de\n"
+            "estado con un suave aroma.")),
         .effect = EFFECT_HEAL_BELL,
         .power = 0,
         .type = TYPE_GRASS,
@@ -8893,10 +9435,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FAKE_TEARS] =
     {
-        .name = COMPOUND_STRING("Fake Tears"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fake Tears"), COMPOUND_STRING("Llanto falso")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Feigns crying to harshly\n"
-            "lower the foe's Sp. Def."),
+            "lower the foe's Sp. Def."), COMPOUND_STRING(
+            "Engaña para bajar mucho\n"
+            "la defensa especial.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_DARK,
@@ -8921,10 +9465,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AIR_CUTTER] =
     {
-        .name = COMPOUND_STRING("Air Cutter"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Air Cutter"), COMPOUND_STRING("Aire afilado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hacks with razorlike wind.\n"
-            "High critical-hit ratio."),
+            "High critical-hit ratio."), COMPOUND_STRING(
+            "Viento cortante que azota.\n"
+            "Suele ser un golpe crítico.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 60 : 55,
         .type = TYPE_FLYING,
@@ -8946,10 +9492,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_OVERHEAT] =
     {
-        .name = COMPOUND_STRING("Overheat"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Overheat"), COMPOUND_STRING("Sofoco")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Allows a full-power attack,\n"
-            "but harshly lowers Sp. Atk."),
+            "but harshly lowers Sp. Atk."), COMPOUND_STRING(
+            "Ataque brutal que baja\n"
+            "mucho tu ataque especial.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 130 : 140,
         .type = TYPE_FIRE,
@@ -8974,10 +9522,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ODOR_SLEUTH] =
     {
-        .name = COMPOUND_STRING("Odor Sleuth"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Odor Sleuth"), COMPOUND_STRING("Rastreo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Negates evasion and the\n"
-            "Ghost type's immunities."),
+            "Ghost type's immunities."), COMPOUND_STRING(
+            "Anula evasión e inmunidad\n"
+            "de Fantasmas.")),
         .effect = EFFECT_FORESIGHT,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -9002,10 +9552,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROCK_TOMB] =
     {
-        .name = COMPOUND_STRING("Rock Tomb"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rock Tomb"), COMPOUND_STRING("Tumba rocas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Stops the foe from moving\n"
-            "with rocks and lowers Speed."),
+            "with rocks and lowers Speed."), COMPOUND_STRING(
+            "Tira rocas al rival, lo para\n"
+            "y le baja la velocidad.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 60 : 50,
         .type = TYPE_ROCK,
@@ -9029,10 +9581,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SILVER_WIND] =
     {
-        .name = COMPOUND_STRING("Silver Wind"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Silver Wind"), COMPOUND_STRING("Viento plata")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A powdery attack that may\n"
-            "raise all stats."),
+            "raise all stats."), COMPOUND_STRING(
+            "Partículas de plata que\n"
+            "quizá suban las habilidades.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_BUG,
@@ -9062,10 +9616,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_METAL_SOUND] =
     {
-        .name = COMPOUND_STRING("Metal Sound"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Metal Sound"), COMPOUND_STRING("Eco metálico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Emits a horrible screech\n"
-            "that harshly lowers Sp. Def."),
+            "that harshly lowers Sp. Def."), COMPOUND_STRING(
+            "Tremendo chirrido que baja\n"
+            "mucho defensa especial.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_STEEL,
@@ -9092,10 +9648,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GRASS_WHISTLE] =
     {
-        .name = COMPOUND_STRING("Grass Whistle"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Grass Whistle"), COMPOUND_STRING("Silbato")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lulls the foe into sleep\n"
-            "with a pleasant melody."),
+            "with a pleasant melody."), COMPOUND_STRING(
+            "Agradable melodía que\n"
+            "adormece al rival.")),
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_GRASS,
@@ -9122,10 +9680,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TICKLE] =
     {
-        .name = COMPOUND_STRING("Tickle"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Tickle"), COMPOUND_STRING("Cosquillas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Makes the foe laugh to\n"
-            "lower Attack and Defense."),
+            "lower Attack and Defense."), COMPOUND_STRING(
+            "Hace reír para bajar el\n"
+            "ataque y la defensa.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -9152,10 +9712,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_COSMIC_POWER] =
     {
-        .name = COMPOUND_STRING("Cosmic Power"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Cosmic Power"), COMPOUND_STRING("Masa cósmica")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Raises Defense and Sp. Def\n"
-            "with a mystic power."),
+            "with a mystic power."), COMPOUND_STRING(
+            "Sube defensa y defensa especial\n"
+            "con energía mística.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -9183,10 +9745,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WATER_SPOUT] =
     {
-        .name = COMPOUND_STRING("Water Spout"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Water Spout"), COMPOUND_STRING("Salpicar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Inflicts more damage if the\n"
-            "user's HP is high."),
+            "user's HP is high."), COMPOUND_STRING(
+            "Si tienes muchos PS, el daño\n"
+            "que causa es mucho mayor.")),
         .effect = EFFECT_POWER_BASED_ON_USER_HP,
         .power = 150,
         .type = TYPE_WATER,
@@ -9205,10 +9769,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SIGNAL_BEAM] =
     {
-        .name = COMPOUND_STRING("Signal Beam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Signal Beam"), COMPOUND_STRING("Doble rayo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A strange beam attack that\n"
-            "may confuse the foe."),
+            "may confuse the foe."), COMPOUND_STRING(
+            "Extraño ataque con rayo.\n"
+            "Puede causar confusión.")),
         .effect = EFFECT_HIT,
         .power = 75,
         .type = TYPE_BUG,
@@ -9231,10 +9797,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHADOW_PUNCH] =
     {
-        .name = COMPOUND_STRING("Shadow Punch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Shadow Punch"), COMPOUND_STRING("Puño sombra")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An unavoidable punch that\n"
-            "is thrown from shadows."),
+            "is thrown from shadows."), COMPOUND_STRING(
+            "Puñetazo ineludible\n"
+            "procedente de las sombras.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_GHOST,
@@ -9255,10 +9823,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_EXTRASENSORY] =
     {
-        .name = COMPOUND_STRING("Extrasensory"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Extrasensory"), COMPOUND_STRING("Paranormal")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a peculiar\n"
-            "power. May cause flinching."),
+            "power. May cause flinching."), COMPOUND_STRING(
+            "Energía muy extraña\n"
+            "que puede causar retroceso.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_PSYCHIC,
@@ -9282,10 +9852,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SKY_UPPERCUT] =
     {
-        .name = COMPOUND_STRING("Sky Uppercut"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sky Uppercut"), COMPOUND_STRING("Gancho alto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An uppercut thrown as if\n"
-            "leaping into the sky."),
+            "leaping into the sky."), COMPOUND_STRING(
+            "Gancho ascendente\n"
+            "de gran ímpetu.")),
         .effect = EFFECT_HIT,
         .power = 85,
         .type = TYPE_FIGHTING,
@@ -9307,10 +9879,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SAND_TOMB] =
     {
-        .name = COMPOUND_STRING("Sand Tomb"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sand Tomb"), COMPOUND_STRING("Bucle arena")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Traps and hurts the foe in\n"
-            "quicksand for "BINDING_TURNS" turns."),
+            "quicksand for "BINDING_TURNS" turns."), COMPOUND_STRING(
+            "Enreda en un remolino de\n"
+            "arena "BINDING_TURNS" turnos.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 35 : 15,
         .type = TYPE_GROUND,
@@ -9333,7 +9907,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHEER_COLD] =
     {
-        .name = COMPOUND_STRING("Sheer Cold"),
+        .name = MOD_PICK(COMPOUND_STRING("Sheer Cold"), COMPOUND_STRING("Frío polar")),
         .description = COMPOUND_STRING(
         #if B_SHEER_COLD_ACC >= GEN_7
             "Causes fainting. Unlikely to\n"
@@ -9362,10 +9936,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MUDDY_WATER] =
     {
-        .name = COMPOUND_STRING("Muddy Water"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Muddy Water"), COMPOUND_STRING("Agua lodosa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with muddy water.\n"
-            "May lower accuracy."),
+            "May lower accuracy."), COMPOUND_STRING(
+            "Ataque con agua lodosa que\n"
+            "puede bajar la precisión.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 90 : 95,
         .type = TYPE_WATER,
@@ -9390,10 +9966,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BULLET_SEED] =
     {
-        .name = COMPOUND_STRING("Bullet Seed"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bullet Seed"), COMPOUND_STRING("Semilladora")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Shoots 2 to 5 seeds in a row\n"
-            "to strike the foe."),
+            "to strike the foe."), COMPOUND_STRING(
+            "Dispara de 2 a 5 ráfagas\n"
+            "consecutivas de semillas.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 25 : 10,
         .type = TYPE_GRASS,
@@ -9413,10 +9991,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AERIAL_ACE] =
     {
-        .name = COMPOUND_STRING("Aerial Ace"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Aerial Ace"), COMPOUND_STRING("Golpe aéreo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An extremely speedy and\n"
-            "unavoidable attack."),
+            "unavoidable attack."), COMPOUND_STRING(
+            "Ataque tremendamente\n"
+            "rápido e ineludible.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_FLYING,
@@ -9437,10 +10017,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ICICLE_SPEAR] =
     {
-        .name = COMPOUND_STRING("Icicle Spear"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Icicle Spear"), COMPOUND_STRING("Carámbano")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks the foe by firing\n"
-            "2 to 5 icicles in a row."),
+            "2 to 5 icicles in a row."), COMPOUND_STRING(
+            "Ataca lanzando de 2 a 5\n"
+            "ráfagas de carámbanos.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 25 : 10,
         .type = TYPE_ICE,
@@ -9459,10 +10041,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_IRON_DEFENSE] =
     {
-        .name = COMPOUND_STRING("Iron Defense"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Iron Defense"), COMPOUND_STRING("Defensa férrea")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hardens the body's surface\n"
-            "to sharply raise Defense."),
+            "to sharply raise Defense."), COMPOUND_STRING(
+            "Te fortalece y sube\n"
+            "mucho la defensa.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_STEEL,
@@ -9489,10 +10073,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BLOCK] =
     {
-        .name = COMPOUND_STRING("Block"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Block"), COMPOUND_STRING("Bloqueo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Blocks the foe's way to\n"
-            "prevent escape."),
+            "prevent escape."), COMPOUND_STRING(
+            "Le corta el paso al rival\n"
+            "para que no pueda escapar.")),
         .effect = EFFECT_MEAN_LOOK,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -9517,7 +10103,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HOWL] =
     {
-        .name = COMPOUND_STRING("Howl"),
+        .name = MOD_PICK(COMPOUND_STRING("Howl"), COMPOUND_STRING("Aullido")),
         .description = COMPOUND_STRING(
         #if B_UPDATED_MOVE_DATA >= GEN_8
             "Howls to raise the spirit\n"
@@ -9554,10 +10140,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRAGON_CLAW] =
     {
-        .name = COMPOUND_STRING("Dragon Claw"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dragon Claw"), COMPOUND_STRING("Garra dragón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Slashes the foe with sharp\n"
-            "claws."),
+            "claws."), COMPOUND_STRING(
+            "Araña al rival con garras\n"
+            "afiladas.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_DRAGON,
@@ -9578,7 +10166,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FRENZY_PLANT] =
     {
-        .name = COMPOUND_STRING("Frenzy Plant"),
+        .name = MOD_PICK(COMPOUND_STRING("Frenzy Plant"), COMPOUND_STRING("Planta feroz")),
         .description = COMPOUND_STRING(
         #if B_SKIP_RECHARGE != GEN_1
             "Powerful, but leaves the\n"
@@ -9610,10 +10198,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BULK_UP] =
     {
-        .name = COMPOUND_STRING("Bulk Up"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bulk Up"), COMPOUND_STRING("Corpulencia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Bulks up the body to raise\n"
-            "both Attack and Defense."),
+            "both Attack and Defense."), COMPOUND_STRING(
+            "Robustece el cuerpo para\n"
+            "subir ataque y defensa.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_FIGHTING,
@@ -9641,10 +10231,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BOUNCE] =
     {
-        .name = COMPOUND_STRING("Bounce"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bounce"), COMPOUND_STRING("Bote")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Bounces up, then down the\n"
-            "next turn. May paralyze."),
+            "next turn. May paralyze."), COMPOUND_STRING(
+            "1{SUPER_ER} turno: bota.\n"
+            "2º: golpea. Puede paralizar.")),
         .effect = EFFECT_SEMI_INVULNERABLE,
         .power = 85,
         .type = TYPE_FLYING,
@@ -9673,10 +10265,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MUD_SHOT] =
     {
-        .name = COMPOUND_STRING("Mud Shot"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mud Shot"), COMPOUND_STRING("Disparo lodo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hurls mud at the foe and\n"
-            "lowers Speed."),
+            "lowers Speed."), COMPOUND_STRING(
+            "Dispara lodo al rival y\n"
+            "reduce su velocidad.")),
         .effect = EFFECT_HIT,
         .power = 55,
         .type = TYPE_GROUND,
@@ -9699,10 +10293,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POISON_TAIL] =
     {
-        .name = COMPOUND_STRING("Poison Tail"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Poison Tail"), COMPOUND_STRING("Cola veneno")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Has a high critical-hit\n"
-            "ratio. May also poison."),
+            "ratio. May also poison."), COMPOUND_STRING(
+            "Puede envenenar y dar un\n"
+            "golpe crítico.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_POISON,
@@ -9727,10 +10323,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_COVET] =
     {
-        .name = COMPOUND_STRING("Covet"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Covet"), COMPOUND_STRING("Antojo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Cutely begs to obtain an\n"
-            "item held by the foe."),
+            "item held by the foe."), COMPOUND_STRING(
+            "Pide con ternura al rival\n"
+            "el objeto que lleve.")),
         .effect = EFFECT_STEAL_ITEM,
         .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 60 : 40,
         .type = TYPE_NORMAL,
@@ -9754,11 +10352,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_VOLT_TACKLE] =
     {
-        .name = COMPOUND_STRING("Volt Tackle"),
+        .name = MOD_PICK(COMPOUND_STRING("Volt Tackle"), COMPOUND_STRING("Placaje eléctrico")),
     #if B_UPDATED_MOVE_DATA >= GEN_4
-        .description = COMPOUND_STRING(
+        .description = MOD_PICK(COMPOUND_STRING(
             "A life-risking tackle that\n"
-            "hurts the user. May paralyze."),
+            "hurts the user. May paralyze."), COMPOUND_STRING(
+            "Hiere al atacante, pero\n"
+            "puede paralizar.")),
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_PARALYSIS,
             .chance = 10,
@@ -9788,10 +10388,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAGICAL_LEAF] =
     {
-        .name = COMPOUND_STRING("Magical Leaf"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Magical Leaf"), COMPOUND_STRING("Hoja mágica")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a strange leaf\n"
-            "that cannot be evaded."),
+            "that cannot be evaded."), COMPOUND_STRING(
+            "Ataca con una extraña hoja\n"
+            "que no se puede esquivar.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_GRASS,
@@ -9810,7 +10412,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WATER_SPORT] =
     {
-        .name = COMPOUND_STRING("Water Sport"),
+        .name = MOD_PICK(COMPOUND_STRING("Water Sport"), COMPOUND_STRING("Hidrochorro")),
         .description = COMPOUND_STRING(
         #if B_UPDATED_MOVE_DATA >= GEN_6
             "Water weakens Fire-\n"
@@ -9845,10 +10447,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CALM_MIND] =
     {
-        .name = COMPOUND_STRING("Calm Mind"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Calm Mind"), COMPOUND_STRING("Paz mental")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Raises Sp. Atk and Sp. Def\n"
-            "by focusing the mind."),
+            "by focusing the mind."), COMPOUND_STRING(
+            "Se concentra para subir\n"
+            "ataque y defensa especial.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -9876,10 +10480,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LEAF_BLADE] =
     {
-        .name = COMPOUND_STRING("Leaf Blade"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Leaf Blade"), COMPOUND_STRING("Hoja aguda")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Slashes with a sharp leaf.\n"
-            "High critical-hit ratio."),
+            "High critical-hit ratio."), COMPOUND_STRING(
+            "Acuchilla con una hoja fina.\n"
+            "Suele dar un golpe crítico.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_4 ? 90 : 70,
         .type = TYPE_GRASS,
@@ -9901,10 +10507,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRAGON_DANCE] =
     {
-        .name = COMPOUND_STRING("Dragon Dance"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dragon Dance"), COMPOUND_STRING("Danza dragón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A mystical dance that\n"
-            "raises Attack and Speed."),
+            "raises Attack and Speed."), COMPOUND_STRING(
+            "Danza mística que sube\n"
+            "el ataque y la velocidad.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_DRAGON,
@@ -9933,10 +10541,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROCK_BLAST] =
     {
-        .name = COMPOUND_STRING("Rock Blast"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rock Blast"), COMPOUND_STRING("Pedrada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hurls boulders at the foe\n"
-            "2 to 5 times in a row."),
+            "2 to 5 times in a row."), COMPOUND_STRING(
+            "Lanza pedruscos al rival de\n"
+            "2 a 5 veces consecutivas.")),
         .effect = EFFECT_HIT,
         .power = 25,
         .type = TYPE_ROCK,
@@ -9956,10 +10566,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHOCK_WAVE] =
     {
-        .name = COMPOUND_STRING("Shock Wave"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Shock Wave"), COMPOUND_STRING("Onda voltio")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A fast and unavoidable\n"
-            "electric attack."),
+            "electric attack."), COMPOUND_STRING(
+            "Ataque eléctrico muy rápido\n"
+            "e ineludible.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_ELECTRIC,
@@ -9978,10 +10590,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WATER_PULSE] =
     {
-        .name = COMPOUND_STRING("Water Pulse"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Water Pulse"), COMPOUND_STRING("Hidropulso")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with ultrasonic\n"
-            "waves. May confuse the foe."),
+            "waves. May confuse the foe."), COMPOUND_STRING(
+            "Ondas ultrasónicas que\n"
+            "pueden confundir al rival.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_WATER,
@@ -10005,10 +10619,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DOOM_DESIRE] =
     {
-        .name = COMPOUND_STRING("Doom Desire"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Doom Desire"), COMPOUND_STRING("Deseo oculto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Summons strong light to\n"
-            "attack 2 turns later."),
+            "attack 2 turns later."), COMPOUND_STRING(
+            "Concentra intensa luz para\n"
+            "atacar 2 turnos después.")),
         .effect = EFFECT_FUTURE_SIGHT,
         .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 140 : 120,
         .type = TYPE_STEEL,
@@ -10029,10 +10645,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYCHO_BOOST] =
     {
-        .name = COMPOUND_STRING("Psycho Boost"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Psycho Boost"), COMPOUND_STRING("Psicoataque")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Allows a full-power attack,\n"
-            "but harshly lowers Sp. Atk."),
+            "but harshly lowers Sp. Atk."), COMPOUND_STRING(
+            "Es tremendamente potente,\n"
+            "pero baja mucho ataque especial.")),
         .effect = EFFECT_HIT,
         .power = 140,
         .type = TYPE_PSYCHIC,
@@ -10056,10 +10674,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROOST] =
     {
-        .name = COMPOUND_STRING("Roost"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Roost"), COMPOUND_STRING("Respiro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Restores the user's HP by\n"
-            "half of its max HP."),
+            "half of its max HP."), COMPOUND_STRING(
+            "Recupera hasta la mitad de\n"
+            "los PS del usuario.")),
         .effect = EFFECT_ROOST,
         .power = 0,
         .type = TYPE_FLYING,
@@ -10086,10 +10706,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GRAVITY] =
     {
-        .name = COMPOUND_STRING("Gravity"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Gravity"), COMPOUND_STRING("Gravedad")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Gravity is intensified\n"
-            "negating levitation."),
+            "negating levitation."), COMPOUND_STRING(
+            "Intensifica la gravedad,\n"
+            "negando vuelo y levitación.")),
         .effect = EFFECT_GRAVITY,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -10115,10 +10737,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MIRACLE_EYE] =
     {
-        .name = COMPOUND_STRING("Miracle Eye"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Miracle Eye"), COMPOUND_STRING("Gran ojo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Negates evasion and the\n"
-            "Dark type's immunities."),
+            "Dark type's immunities."), COMPOUND_STRING(
+            "Anula evasión e inmunidad\n"
+            "de Siniestros.")),
         .effect = EFFECT_MIRACLE_EYE,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -10142,10 +10766,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WAKE_UP_SLAP] =
     {
-        .name = COMPOUND_STRING("Wake-Up Slap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Wake-Up Slap"), COMPOUND_STRING("Espabila")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Powerful against a sleeping\n"
-            "foe, but also wakes it."),
+            "foe, but also wakes it."), COMPOUND_STRING(
+            "Poderoso contra dormidos,\n"
+            "pero también los despierta.")),
         .effect = EFFECT_DOUBLE_POWER_ON_ARG_STATUS,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 70 : 60,
         .type = TYPE_FIGHTING,
@@ -10168,10 +10794,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HAMMER_ARM] =
     {
-        .name = COMPOUND_STRING("Hammer Arm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Hammer Arm"), COMPOUND_STRING("Machada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Swings with a heavy fist.\n"
-            "Lowers the user's Speed."),
+            "Lowers the user's Speed."), COMPOUND_STRING(
+            "Un gran puñetazo que baja\n"
+            "la velocidad del usuario.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_FIGHTING,
@@ -10196,10 +10824,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GYRO_BALL] =
     {
-        .name = COMPOUND_STRING("Gyro Ball"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Gyro Ball"), COMPOUND_STRING("Giro bola")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A high-speed spin that does\n"
-            "more damage to faster a foe."),
+            "more damage to faster a foe."), COMPOUND_STRING(
+            "Un giro rápido que hace más\n"
+            "daño a rivales más rápidos.")),
         .effect = EFFECT_GYRO_BALL,
         .power = 1,
         .type = TYPE_STEEL,
@@ -10219,7 +10849,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEALING_WISH] =
     {
-        .name = COMPOUND_STRING("Healing Wish"),
+        .name = MOD_PICK(COMPOUND_STRING("Healing Wish"), COMPOUND_STRING("Deseo cura")),
         .description = COMPOUND_STRING(
             "Faints to restore the HP and\n"
             "status of the next Pokémon."),
@@ -10244,10 +10874,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BRINE] =
     {
-        .name = COMPOUND_STRING("Brine"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Brine"), COMPOUND_STRING("Salmuera")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Does double damage to a foe\n"
-            "with half HP or less."),
+            "with half HP or less."), COMPOUND_STRING(
+            "Hace doble de daño al que\n"
+            "tiene mitad de PS o menos.")),
         .effect = EFFECT_BRINE,
         .power = 65,
         .type = TYPE_WATER,
@@ -10265,10 +10897,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_NATURAL_GIFT] =
     {
-        .name = COMPOUND_STRING("Natural Gift"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Natural Gift"), COMPOUND_STRING("Don natural")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The effectiveness varies\n"
-            "with the held Berry."),
+            "with the held Berry."), COMPOUND_STRING(
+            "Su poder varía en función\n"
+            "de la baya equipada.")),
         .effect = EFFECT_NATURAL_GIFT,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -10286,10 +10920,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FEINT] =
     {
-        .name = COMPOUND_STRING("Feint"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Feint"), COMPOUND_STRING("Amago")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits a protecting foe\n"
-            "and lifts those effects."),
+            "and lifts those effects."), COMPOUND_STRING(
+            "Golpea a usuarios de\n"
+            "movimientos protectores.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 30 : 50,
         .type = TYPE_NORMAL,
@@ -10316,7 +10952,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PLUCK] =
     {
-        .name = COMPOUND_STRING("Pluck"),
+        .name = MOD_PICK(COMPOUND_STRING("Pluck"), COMPOUND_STRING("Picoteo")),
         .description = COMPOUND_STRING(
             "Eats the foe's held Berry\n"
             "and gains its effect."),
@@ -10341,7 +10977,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TAILWIND] =
     {
-        .name = COMPOUND_STRING("Tailwind"),
+        .name = MOD_PICK(COMPOUND_STRING("Tailwind"), COMPOUND_STRING("Viento afín")),
         .description = COMPOUND_STRING(
             "Whips up a wind that boosts\n"
         #if B_TAILWIND_TURNS >= GEN_5
@@ -10374,10 +11010,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ACUPRESSURE] =
     {
-        .name = COMPOUND_STRING("Acupressure"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Acupressure"), COMPOUND_STRING("Acupresión")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user sharply raises\n"
-            "one of its stats."),
+            "one of its stats."), COMPOUND_STRING(
+            "Sube mucho una de las\n"
+            "estadísticas al azar.")),
         .effect = EFFECT_ACUPRESSURE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -10399,10 +11037,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_METAL_BURST] =
     {
-        .name = COMPOUND_STRING("Metal Burst"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Metal Burst"), COMPOUND_STRING("Represión metal")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Retaliates against the foe\n"
-            "that last damaged the user."),
+            "that last damaged the user."), COMPOUND_STRING(
+            "Reprime cualquier golpe\n"
+            "con un gran poder.")),
         .effect = EFFECT_REFLECT_DAMAGE,
         .power = 1,
         .type = TYPE_STEEL,
@@ -10426,7 +11066,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_U_TURN] =
     {
-        .name = COMPOUND_STRING("U-turn"),
+        .name = MOD_PICK(COMPOUND_STRING("U-turn"), COMPOUND_STRING("Ida y vuelta")),
         .description = COMPOUND_STRING(
             "Attacks and rushes back to\n"
             "switch with a party Pokémon."),
@@ -10448,7 +11088,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CLOSE_COMBAT] =
     {
-        .name = COMPOUND_STRING("Close Combat"),
+        .name = MOD_PICK(COMPOUND_STRING("Close Combat"), COMPOUND_STRING("A bocajarro")),
         .description = COMPOUND_STRING(
             "Fights up close. This lowers\n"
             "the user's defensive stats."),
@@ -10476,10 +11116,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PAYBACK] =
     {
-        .name = COMPOUND_STRING("Payback"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Payback"), COMPOUND_STRING("Vendetta")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack that gains power\n"
-            "if the user moves last."),
+            "if the user moves last."), COMPOUND_STRING(
+            "Gana potencia si el usuario\n"
+            "ataca el último este turno.")),
         .effect = EFFECT_PAYBACK,
         .power = 50,
         .type = TYPE_DARK,
@@ -10498,10 +11140,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ASSURANCE] =
     {
-        .name = COMPOUND_STRING("Assurance"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Assurance"), COMPOUND_STRING("Buena baza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack that gains power\n"
-            "if the foe has been hurt."),
+            "if the foe has been hurt."), COMPOUND_STRING(
+            "Gana potencia si el enemigo\n"
+            "ha sido herido este turno.")),
         .effect = EFFECT_ASSURANCE,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 60 : 50,
         .type = TYPE_DARK,
@@ -10521,9 +11165,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_EMBARGO] =
     {
         .name = COMPOUND_STRING("Embargo"),
-        .description = COMPOUND_STRING(
+        .description = MOD_PICK(COMPOUND_STRING(
             "Prevents the foe from\n"
-            "using any items."),
+            "using any items."), COMPOUND_STRING(
+            "Impide que el enemigo use\n"
+            "objetos.")),
         .effect = EFFECT_EMBARGO,
         .power = 0,
         .type = TYPE_DARK,
@@ -10546,10 +11192,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLING] =
     {
-        .name = COMPOUND_STRING("Fling"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fling"), COMPOUND_STRING("Lanzamiento")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The effectiveness varies\n"
-            "with the held item."),
+            "with the held item."), COMPOUND_STRING(
+            "Su poder varía en función\n"
+            "del objeto equipado.")),
         .effect = EFFECT_FLING,
         .power = 1,
         .type = TYPE_DARK,
@@ -10576,10 +11224,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYCHO_SHIFT] =
     {
-        .name = COMPOUND_STRING("Psycho Shift"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Psycho Shift"), COMPOUND_STRING("Psicocambio")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Transfers status problems\n"
-            "to the foe."),
+            "to the foe."), COMPOUND_STRING(
+            "Transfiere el estado\n"
+            "alterado al enemigo.")),
         .effect = EFFECT_PSYCHO_SHIFT,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -10601,10 +11251,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TRUMP_CARD] =
     {
-        .name = COMPOUND_STRING("Trump Card"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Trump Card"), COMPOUND_STRING("As oculto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The less PP the move has\n"
-            "the more damage it does."),
+            "the more damage it does."), COMPOUND_STRING(
+            "Cuantos menos PP tenga, más\n"
+            "daño hace.")),
         .effect = EFFECT_TRUMP_CARD,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -10623,10 +11275,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEAL_BLOCK] =
     {
-        .name = COMPOUND_STRING("Heal Block"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Heal Block"), COMPOUND_STRING("Anticura")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Prevents the foes from\n"
-            "recovering HP for 5 turns."),
+            "recovering HP for 5 turns."), COMPOUND_STRING(
+            "Impide que el enemigo\n"
+            "recupere PS por 5 turnos.")),
         .effect = EFFECT_HEAL_BLOCK,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -10649,7 +11303,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WRING_OUT] =
     {
-        .name = COMPOUND_STRING("Wring Out"),
+        .name = MOD_PICK(COMPOUND_STRING("Wring Out"), COMPOUND_STRING("Estrujón")),
         .description = COMPOUND_STRING(
             "The more HP the foe has,\n"
             "the greater the power."),
@@ -10671,10 +11325,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POWER_TRICK] =
     {
-        .name = COMPOUND_STRING("Power Trick"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Power Trick"), COMPOUND_STRING("Truco fuerza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user swaps its Attack\n"
-            "and Defense stats."),
+            "and Defense stats."), COMPOUND_STRING(
+            "Intercambia el ataque y la\n"
+            "defensa del usuario.")),
         .effect = EFFECT_POWER_TRICK,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -10699,10 +11355,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GASTRO_ACID] =
     {
-        .name = COMPOUND_STRING("Gastro Acid"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Gastro Acid"), COMPOUND_STRING("Bilis")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Stomach acid suppresses\n"
-            "the foe's Ability."),
+            "the foe's Ability."), COMPOUND_STRING(
+            "Anula la habilidad del\n"
+            "enemigo con jugo gástrico.")),
         .effect = EFFECT_GASTRO_ACID,
         .power = 0,
         .type = TYPE_POISON,
@@ -10725,10 +11383,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LUCKY_CHANT] =
     {
-        .name = COMPOUND_STRING("Lucky Chant"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Lucky Chant"), COMPOUND_STRING("Conjuro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Prevents the foe from\n"
-            "landing critical hits."),
+            "landing critical hits."), COMPOUND_STRING(
+            "Impide recibir golpes\n"
+            "críticos por 5 turnos.")),
         .effect = EFFECT_LUCKY_CHANT,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -10753,10 +11413,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ME_FIRST] =
     {
-        .name = COMPOUND_STRING("Me First"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Me First"), COMPOUND_STRING("Yo primero")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Executes the foe's attack\n"
-            "with greater power."),
+            "with greater power."), COMPOUND_STRING(
+            "Ejecuta el movimiento del\n"
+            "enemigo con más poder.")),
         .effect = EFFECT_ME_FIRST,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -10785,10 +11447,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_COPYCAT] =
     {
-        .name = COMPOUND_STRING("Copycat"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Copycat"), COMPOUND_STRING("Copión")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user mimics the last\n"
-            "move used by a foe."),
+            "move used by a foe."), COMPOUND_STRING(
+            "Copia el último movimiento\n"
+            "usado por el enemigo.")),
         .effect = EFFECT_COPYCAT,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -10816,10 +11480,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POWER_SWAP] =
     {
-        .name = COMPOUND_STRING("Power Swap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Power Swap"), COMPOUND_STRING("Cambiafuerza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Swaps changes to Attack\n"
-            "and Sp. Atk with the foe."),
+            "and Sp. Atk with the foe."), COMPOUND_STRING(
+            "Modifica cambios de ataque\n"
+            "y ataque especial con rival.")),
         .effect = EFFECT_POWER_SWAP,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -10843,10 +11509,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GUARD_SWAP] =
     {
-        .name = COMPOUND_STRING("Guard Swap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Guard Swap"), COMPOUND_STRING("Cambiadefensa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Swaps changes to Defense\n"
-            "and Sp. Def with the foe."),
+            "and Sp. Def with the foe."), COMPOUND_STRING(
+            "Modifica cambios de defensa y\n"
+            "y defensa especial con rival.")),
         .effect = EFFECT_GUARD_SWAP,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -10870,10 +11538,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PUNISHMENT] =
     {
-        .name = COMPOUND_STRING("Punishment"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Punishment"), COMPOUND_STRING("Castigo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Does more damage the more\n"
-            "the foe has powered up."),
+            "the foe has powered up."), COMPOUND_STRING(
+            "Se potencia con los cambios\n"
+            "positivos del rival.")),
         .effect = EFFECT_PUNISHMENT,
         .power = 60,
         .type = TYPE_DARK,
@@ -10892,10 +11562,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LAST_RESORT] =
     {
-        .name = COMPOUND_STRING("Last Resort"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Last Resort"), COMPOUND_STRING("Última baza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Can only be used if every\n"
-            "other move has been used."),
+            "other move has been used."), COMPOUND_STRING(
+            "Solo puede usarse si se ha\n"
+            "usado los demás movimientos.")),
         .effect = EFFECT_LAST_RESORT,
         .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 140 : 130,
         .type = TYPE_NORMAL,
@@ -10914,10 +11586,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WORRY_SEED] =
     {
-        .name = COMPOUND_STRING("Worry Seed"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Worry Seed"), COMPOUND_STRING("Abatidoras")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Plants a seed on the foe\n"
-            "giving it Insomnia."),
+            "giving it Insomnia."), COMPOUND_STRING(
+            "Cambia la habilidad del\n"
+            "objetivo a Insomnio.")),
         .effect = EFFECT_OVERWRITE_ABILITY,
         .power = 0,
         .type = TYPE_GRASS,
@@ -10942,7 +11616,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SUCKER_PUNCH] =
     {
-        .name = COMPOUND_STRING("Sucker Punch"),
+        .name = MOD_PICK(COMPOUND_STRING("Sucker Punch"), COMPOUND_STRING("Golpe bajo")),
         .description = COMPOUND_STRING(
             "Attacks first if the foe\n"
             "is readying an attack."),
@@ -10964,10 +11638,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TOXIC_SPIKES] =
     {
-        .name = COMPOUND_STRING("Toxic Spikes"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Toxic Spikes"), COMPOUND_STRING("Púas tóxicas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sets spikes that poison a\n"
-            "foe switching in."),
+            "foe switching in."), COMPOUND_STRING(
+            "Esparce púas que envenenan\n"
+            "a los Pokémon que entran.")),
         .effect = EFFECT_TOXIC_SPIKES,
         .power = 0,
         .type = TYPE_POISON,
@@ -10994,10 +11670,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEART_SWAP] =
     {
-        .name = COMPOUND_STRING("Heart Swap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Heart Swap"), COMPOUND_STRING("Cambia almas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Swaps any stat changes\n"
-            "with the foe."),
+            "with the foe."), COMPOUND_STRING(
+            "Intercambia los cambios de\n"
+            "estadísticas con el enemigo.")),
         .effect = EFFECT_HEART_SWAP,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -11021,10 +11699,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AQUA_RING] =
     {
-        .name = COMPOUND_STRING("Aqua Ring"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Aqua Ring"), COMPOUND_STRING("Acua aro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Forms a veil of water\n"
-            "that restores HP."),
+            "that restores HP."), COMPOUND_STRING(
+            "Creo un velo acuoso que\n"
+            "restaura PS.")),
         .effect = EFFECT_AQUA_RING,
         .power = 0,
         .type = TYPE_WATER,
@@ -11049,10 +11729,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAGNET_RISE] =
     {
-        .name = COMPOUND_STRING("Magnet Rise"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Magnet Rise"), COMPOUND_STRING("Levitón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user levitates with\n"
-            "electromagnetism."),
+            "electromagnetism."), COMPOUND_STRING(
+            "El usuario levita gracias\n"
+            "al electromagnetismo.")),
         .effect = EFFECT_MAGNET_RISE,
         .power = 0,
         .type = TYPE_ELECTRIC,
@@ -11078,10 +11760,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLARE_BLITZ] =
     {
-        .name = COMPOUND_STRING("Flare Blitz"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Flare Blitz"), COMPOUND_STRING("Envite ígneo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A charge that may burn the\n"
-            "foe. Also hurts the user."),
+            "foe. Also hurts the user."), COMPOUND_STRING(
+            "Embestida que puede quemar\n"
+            "al enemigo. Tamabién hiere.")),
         .effect = EFFECT_RECOIL,
         .power = 120,
         .type = TYPE_FIRE,
@@ -11106,10 +11790,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FORCE_PALM] =
     {
-        .name = COMPOUND_STRING("Force Palm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Force Palm"), COMPOUND_STRING("Palmeo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A shock wave attack that\n"
-            "may paralyze the foe."),
+            "may paralyze the foe."), COMPOUND_STRING(
+            "Palmada rápida que puede\n"
+            "paralizar al enemigo.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_FIGHTING,
@@ -11132,10 +11818,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AURA_SPHERE] =
     {
-        .name = COMPOUND_STRING("Aura Sphere"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Aura Sphere"), COMPOUND_STRING("Esfera aural")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with an aura blast\n"
-            "that cannot be evaded."),
+            "that cannot be evaded."), COMPOUND_STRING(
+            "Esfera imbuida en aura\n"
+            "totalmente ineludible.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 80 : 90,
         .type = TYPE_FIGHTING,
@@ -11155,10 +11843,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROCK_POLISH] =
     {
-        .name = COMPOUND_STRING("Rock Polish"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rock Polish"), COMPOUND_STRING("Pulimento")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Polishes the body to\n"
-            "sharply raise Speed."),
+            "sharply raise Speed."), COMPOUND_STRING(
+            "Pule el cuerpo para subir\n"
+            "mucho la velocidad.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_ROCK,
@@ -11184,10 +11874,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POISON_JAB] =
     {
-        .name = COMPOUND_STRING("Poison Jab"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Poison Jab"), COMPOUND_STRING("Puya nociva")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A stabbing attack that\n"
-            "may poison the foe."),
+            "may poison the foe."), COMPOUND_STRING(
+            "Ataque punzante que puede\n"
+            "envenenar al enemigo.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_POISON,
@@ -11210,10 +11902,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DARK_PULSE] =
     {
-        .name = COMPOUND_STRING("Dark Pulse"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dark Pulse"), COMPOUND_STRING("Pulso umbrío")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a horrible\n"
-            "aura. May cause flinching."),
+            "aura. May cause flinching."), COMPOUND_STRING(
+            "Ataca con un aura oscura.\n"
+            "Puede causar retroceso.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_DARK,
@@ -11236,10 +11930,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_NIGHT_SLASH] =
     {
-        .name = COMPOUND_STRING("Night Slash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Night Slash"), COMPOUND_STRING("Tajo umbrío")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits as soon as possible.\n"
-            "High critical-hit ratio."),
+            "High critical-hit ratio."), COMPOUND_STRING(
+            "Tiene alta propabilidad\n"
+            "de golpe crítico.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_DARK,
@@ -11260,10 +11956,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AQUA_TAIL] =
     {
-        .name = COMPOUND_STRING("Aqua Tail"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Aqua Tail"), COMPOUND_STRING("Acua cola")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user swings its tail\n"
-            "like a wave to attack."),
+            "like a wave to attack."), COMPOUND_STRING(
+            "Balancea la cola como una\n"
+            "ola para atacar.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_WATER,
@@ -11282,10 +11980,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SEED_BOMB] =
     {
-        .name = COMPOUND_STRING("Seed Bomb"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Seed Bomb"), COMPOUND_STRING("Bomba germen")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A barrage of hard seeds\n"
-            "is fired at the foe."),
+            "is fired at the foe."), COMPOUND_STRING(
+            "Bombardea al enemigo\n"
+            "con una gran semilla.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_GRASS,
@@ -11304,10 +12004,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AIR_SLASH] =
     {
-        .name = COMPOUND_STRING("Air Slash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Air Slash"), COMPOUND_STRING("Tajo aéreo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a blade of\n"
-            "air. May cause flinching."),
+            "air. May cause flinching."), COMPOUND_STRING(
+            "Ataca con un hoja voladora.\n"
+            "Puede hacer retroceder.")),
         .effect = EFFECT_HIT,
         .power = 75,
         .type = TYPE_FLYING,
@@ -11330,10 +12032,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_X_SCISSOR] =
     {
-        .name = COMPOUND_STRING("X-Scissor"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("X-Scissor"), COMPOUND_STRING("Tijera X")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Slashes the foe with crossed\n"
-            "scythes, claws, etc."),
+            "scythes, claws, etc."), COMPOUND_STRING(
+            "Corta al enemigo con\n"
+            "cuchillas, guadañas, etc.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_BUG,
@@ -11353,10 +12057,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BUG_BUZZ] =
     {
-        .name = COMPOUND_STRING("Bug Buzz"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bug Buzz"), COMPOUND_STRING("Zumbido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A damaging sound wave that\n"
-            "may lower Sp. Def."),
+            "may lower Sp. Def."), COMPOUND_STRING(
+            "Una gran onda sonora que\n"
+            "puede bajar defensa especial.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_BUG,
@@ -11381,10 +12087,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRAGON_PULSE] =
     {
-        .name = COMPOUND_STRING("Dragon Pulse"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dragon Pulse"), COMPOUND_STRING("Pulso dragón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Generates a shock wave to\n"
-            "damage the foe."),
+            "damage the foe."), COMPOUND_STRING(
+            "Genera una onda de choque\n"
+            "para dañar al enemigo.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 85 : 90,
         .type = TYPE_DRAGON,
@@ -11403,10 +12111,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRAGON_RUSH] =
     {
-        .name = COMPOUND_STRING("Dragon Rush"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dragon Rush"), COMPOUND_STRING("Carga dragón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Tackles the foe with menace.\n"
-            "May cause flinching."),
+            "May cause flinching."), COMPOUND_STRING(
+            "Una gran carga violenta.\n"
+            "Puede hacer retroceder.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_DRAGON,
@@ -11430,10 +12140,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POWER_GEM] =
     {
-        .name = COMPOUND_STRING("Power Gem"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Power Gem"), COMPOUND_STRING("Joya de luz")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with rays of light\n"
-            "that sparkle like diamonds."),
+            "that sparkle like diamonds."), COMPOUND_STRING(
+            "Ataca con rayos de luz que\n"
+            "brillan como diamantes.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 80 : 70,
         .type = TYPE_ROCK,
@@ -11451,7 +12163,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRAIN_PUNCH] =
     {
-        .name = COMPOUND_STRING("Drain Punch"),
+        .name = MOD_PICK(COMPOUND_STRING("Drain Punch"), COMPOUND_STRING("Puño drenaje")),
         .description = COMPOUND_STRING(
             "A punch that drains\n"
             "half the damage inflicted."),
@@ -11479,10 +12191,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_VACUUM_WAVE] =
     {
-        .name = COMPOUND_STRING("Vacuum Wave"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Vacuum Wave"), COMPOUND_STRING("Onda vacío")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Whirls its fists to send\n"
-            "a wave that strikes first."),
+            "a wave that strikes first."), COMPOUND_STRING(
+            "Gira sus puños para lanzar\n"
+            "ondas que golpean primero.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_FIGHTING,
@@ -11500,10 +12214,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FOCUS_BLAST] =
     {
-        .name = COMPOUND_STRING("Focus Blast"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Focus Blast"), COMPOUND_STRING("Onda certera")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks at full power.\n"
-            "May lower Sp. Def."),
+            "May lower Sp. Def."), COMPOUND_STRING(
+            "Ataque a plena potencia.\n"
+            "Puede bajar defensa especial.")),
         .effect = EFFECT_HIT,
         .power = 120,
         .type = TYPE_FIGHTING,
@@ -11527,10 +12243,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ENERGY_BALL] =
     {
-        .name = COMPOUND_STRING("Energy Ball"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Energy Ball"), COMPOUND_STRING("Energibola")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Draws power from nature to\n"
-            "attack. May lower Sp. Def."),
+            "attack. May lower Sp. Def."), COMPOUND_STRING(
+            "Usa la naturaleza y puede\n"
+            "bajar la defensa especial.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 90 : 80,
         .type = TYPE_GRASS,
@@ -11554,10 +12272,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BRAVE_BIRD] =
     {
-        .name = COMPOUND_STRING("Brave Bird"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Brave Bird"), COMPOUND_STRING("Pájaro osado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A low altitude charge that\n"
-            "also hurts the user."),
+            "also hurts the user."), COMPOUND_STRING(
+            "Carga de baja altitud que\n"
+            "hiere también al usuario.")),
         .effect = EFFECT_RECOIL,
         .power = 120,
         .type = TYPE_FLYING,
@@ -11577,10 +12297,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_EARTH_POWER] =
     {
-        .name = COMPOUND_STRING("Earth Power"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Earth Power"), COMPOUND_STRING("Tierra viva")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Makes the ground erupt with\n"
-            "power. May lower Sp. Def."),
+            "power. May lower Sp. Def."), COMPOUND_STRING(
+            "Gran erupción que puede\n"
+            "bajar defensa especial.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_GROUND,
@@ -11604,10 +12326,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SWITCHEROO] =
     {
-        .name = COMPOUND_STRING("Switcheroo"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Switcheroo"), COMPOUND_STRING("Trapicheo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Swaps items with the foe\n"
-            "faster than the eye can see."),
+            "faster than the eye can see."), COMPOUND_STRING(
+            "Intercambia objetos con\n"
+            "el enemigo rápidamente.")),
         .effect = EFFECT_TRICK,
         .power = 0,
         .type = TYPE_DARK,
@@ -11632,7 +12356,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GIGA_IMPACT] =
     {
-        .name = COMPOUND_STRING("Giga Impact"),
+        .name = MOD_PICK(COMPOUND_STRING("Giga Impact"), COMPOUND_STRING("Gigaimpacto")),
         .description = COMPOUND_STRING(
         #if B_SKIP_RECHARGE != GEN_1
             "Powerful, but leaves the\n"
@@ -11663,10 +12387,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_NASTY_PLOT] =
     {
-        .name = COMPOUND_STRING("Nasty Plot"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Nasty Plot"), COMPOUND_STRING("Maquinación")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Thinks bad thoughts to\n"
-            "sharply raise Sp. Atk."),
+            "sharply raise Sp. Atk."), COMPOUND_STRING(
+            "Piensa cosas maléficas y\n"
+            "sube mucho ataque especial.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_DARK,
@@ -11692,10 +12418,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BULLET_PUNCH] =
     {
-        .name = COMPOUND_STRING("Bullet Punch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bullet Punch"), COMPOUND_STRING("Puño bala")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Punches as fast as a bul-\n"
-            "let. It always hits first."),
+            "let. It always hits first."), COMPOUND_STRING(
+            "Golpea con un puño muy\n"
+            "veloz. Siempre va primero.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_STEEL,
@@ -11715,7 +12443,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AVALANCHE] =
     {
-        .name = COMPOUND_STRING("Avalanche"),
+        .name = MOD_PICK(COMPOUND_STRING("Avalanche"), COMPOUND_STRING("Alud")),
         .description = COMPOUND_STRING(
             "An attack that gains power\n"
             "if injured by the foe."),
@@ -11737,10 +12465,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ICE_SHARD] =
     {
-        .name = COMPOUND_STRING("Ice Shard"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Ice Shard"), COMPOUND_STRING("Canto helado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hurls a chunk of ice that\n"
-            "always strikes first."),
+            "always strikes first."), COMPOUND_STRING(
+            "Lanza un trozo de hielo\n"
+            "que siempre va primero.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_ICE,
@@ -11758,10 +12488,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHADOW_CLAW] =
     {
-        .name = COMPOUND_STRING("Shadow Claw"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Shadow Claw"), COMPOUND_STRING("Garra umbría")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Strikes with a shadow claw.\n"
-            "High critical-hit ratio."),
+            "High critical-hit ratio."), COMPOUND_STRING(
+            "Golpea con una garra umbría.\n"
+            "Probabilidad de crítico.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_GHOST,
@@ -11782,10 +12514,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_THUNDER_FANG] =
     {
-        .name = COMPOUND_STRING("Thunder Fang"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Thunder Fang"), COMPOUND_STRING("Colmillo rayo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "May cause flinching or\n"
-            "leave the foe paralyzed."),
+            "leave the foe paralyzed."), COMPOUND_STRING(
+            "Puede hacer retroceder o\n"
+            "paralizar al enemigo.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_ELECTRIC,
@@ -11813,7 +12547,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ICE_FANG] =
     {
-        .name = COMPOUND_STRING("Ice Fang"),
+        .name = MOD_PICK(COMPOUND_STRING("Ice Fang"), COMPOUND_STRING("Colmillo hielo")),
         .description = COMPOUND_STRING(
             "May cause flinching or\n"
         #if B_USE_FROSTBITE
@@ -11848,10 +12582,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FIRE_FANG] =
     {
-        .name = COMPOUND_STRING("Fire Fang"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fire Fang"), COMPOUND_STRING("Colmillo ígneo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "May cause flinching or\n"
-            "leave the foe with a burn."),
+            "leave the foe with a burn."), COMPOUND_STRING(
+            "Puede hacer retroceder o\n"
+            "quemar al enemigo.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_FIRE,
@@ -11879,10 +12615,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHADOW_SNEAK] =
     {
-        .name = COMPOUND_STRING("Shadow Sneak"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Shadow Sneak"), COMPOUND_STRING("Sombra vil")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Extends the user's shadow\n"
-            "to strike first."),
+            "to strike first."), COMPOUND_STRING(
+            "Golpea primero usando la\n"
+            "sombra del usuario.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_GHOST,
@@ -11901,10 +12639,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MUD_BOMB] =
     {
-        .name = COMPOUND_STRING("Mud Bomb"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mud Bomb"), COMPOUND_STRING("Bomba fango")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Throws a blob of mud to\n"
-            "damage and cut accuracy."),
+            "damage and cut accuracy."), COMPOUND_STRING(
+            "Lanza un trozo de barro\n"
+            "que baja la precisión.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_GROUND,
@@ -11928,10 +12668,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYCHO_CUT] =
     {
-        .name = COMPOUND_STRING("Psycho Cut"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Psycho Cut"), COMPOUND_STRING("Psicocorte")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Tears with psychic blades.\n"
-            "High critical-hit ratio."),
+            "High critical-hit ratio."), COMPOUND_STRING(
+            "Usa cuchillas psíquicas.\n"
+            "Probabilidad de crítico.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_PSYCHIC,
@@ -11951,10 +12693,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ZEN_HEADBUTT] =
     {
-        .name = COMPOUND_STRING("Zen Headbutt"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Zen Headbutt"), COMPOUND_STRING("Cabezazo zen")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits with a strong head-\n"
-            "butt. May cause flinching."),
+            "butt. May cause flinching."), COMPOUND_STRING(
+            "Gran cabezazo que puede\n"
+            "hacer retroceder.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_PSYCHIC,
@@ -11977,10 +12721,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MIRROR_SHOT] =
     {
-        .name = COMPOUND_STRING("Mirror Shot"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mirror Shot"), COMPOUND_STRING("Disparo espejo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Emits a flash of energy to\n"
-            "damage and cut accuracy."),
+            "damage and cut accuracy."), COMPOUND_STRING(
+            "Emite una luz cegadora que\n"
+            "baja la precisión.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_STEEL,
@@ -12003,10 +12749,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLASH_CANNON] =
     {
-        .name = COMPOUND_STRING("Flash Cannon"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Flash Cannon"), COMPOUND_STRING("Foco resplandor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Releases a blast of light\n"
-            "that may lower Sp. Def."),
+            "that may lower Sp. Def."), COMPOUND_STRING(
+            "Golpe luminoso que puede\n"
+            "bajar defensa especial.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_STEEL,
@@ -12029,10 +12777,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROCK_CLIMB] =
     {
-        .name = COMPOUND_STRING("Rock Climb"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rock Climb"), COMPOUND_STRING("Treparrocas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A charging attack that may\n"
-            "confuse the foe."),
+            "confuse the foe."), COMPOUND_STRING(
+            "Carga contra el enemigo y\n"
+            "puede llegar a confundirlo.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_NORMAL,
@@ -12055,10 +12805,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DEFOG] =
     {
-        .name = COMPOUND_STRING("Defog"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Defog"), COMPOUND_STRING("Despejar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Removes obstacles and\n"
-            "lowers evasion."),
+            "lowers evasion."), COMPOUND_STRING(
+            "Elimina obstáculos y baja\n"
+            "la evasión del enemigo.")),
         .effect = EFFECT_DEFOG,
         .power = 0,
         .type = TYPE_FLYING,
@@ -12083,10 +12835,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TRICK_ROOM] =
     {
-        .name = COMPOUND_STRING("Trick Room"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Trick Room"), COMPOUND_STRING("Espacio raro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Slower Pokémon get to move\n"
-            "first for 5 turns."),
+            "first for 5 turns."), COMPOUND_STRING(
+            "Los Pokémon lentos se\n"
+            "mueven primero 5 turnos.")),
         .effect = EFFECT_TRICK_ROOM,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -12110,10 +12864,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRACO_METEOR] =
     {
-        .name = COMPOUND_STRING("Draco Meteor"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Draco Meteor"), COMPOUND_STRING("Cometa draco")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Summons comets from the sky,\n"
-            "but harshly lowers Sp. Atk."),
+            "but harshly lowers Sp. Atk."), COMPOUND_STRING(
+            "Lanza meteoritos al enemigo.\n"
+            "Baja mucho ataque especial.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 130 : 140,
         .type = TYPE_DRAGON,
@@ -12136,10 +12892,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DISCHARGE] =
     {
-        .name = COMPOUND_STRING("Discharge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Discharge"), COMPOUND_STRING("Chispazo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Zaps all others with\n"
-            "electricity. May paralyze."),
+            "electricity. May paralyze."), COMPOUND_STRING(
+            "Electrifica a todos.\n"
+            "Puede paralizarlos.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_ELECTRIC,
@@ -12161,7 +12919,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LAVA_PLUME] =
     {
-        .name = COMPOUND_STRING("Lava Plume"),
+        .name = MOD_PICK(COMPOUND_STRING("Lava Plume"), COMPOUND_STRING("Humareda")),
         .description = COMPOUND_STRING(
             "Torches all others with\n"
             "scarlet flames. May burn."),
@@ -12186,10 +12944,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LEAF_STORM] =
     {
-        .name = COMPOUND_STRING("Leaf Storm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Leaf Storm"), COMPOUND_STRING("Lluevehojas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Whips up a storm of leaves,\n"
-            "but harshly lowers Sp. Atk."),
+            "but harshly lowers Sp. Atk."), COMPOUND_STRING(
+            "Tormenta de hojas. Baja\n"
+            "mucho el ataque especial.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 130 : 140,
         .type = TYPE_GRASS,
@@ -12212,10 +12972,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POWER_WHIP] =
     {
-        .name = COMPOUND_STRING("Power Whip"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Power Whip"), COMPOUND_STRING("Latigazo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Violently lashes the foe\n"
-            "with vines or tentacles."),
+            "with vines or tentacles."), COMPOUND_STRING(
+            "Azota al enemigo con\n"
+            "lianas o tentáculos.")),
         .effect = EFFECT_HIT,
         .power = 120,
         .type = TYPE_GRASS,
@@ -12234,7 +12996,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROCK_WRECKER] =
     {
-        .name = COMPOUND_STRING("Rock Wrecker"),
+        .name = MOD_PICK(COMPOUND_STRING("Rock Wrecker"), COMPOUND_STRING("Romperrocas")),
         .description = COMPOUND_STRING(
         #if B_SKIP_RECHARGE != GEN_1
             "Powerful, but leaves the\n"
@@ -12265,10 +13027,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CROSS_POISON] =
     {
-        .name = COMPOUND_STRING("Cross Poison"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Cross Poison"), COMPOUND_STRING("Veneno X")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A slash that may poison a\n"
-            "foe and do critical damage."),
+            "foe and do critical damage."), COMPOUND_STRING(
+            "Corte que puede envenenar\n"
+            "y hacer un golpe crítico.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_POISON,
@@ -12293,10 +13057,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GUNK_SHOT] =
     {
-        .name = COMPOUND_STRING("Gunk Shot"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Gunk Shot"), COMPOUND_STRING("Lanzamugre")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Shoots filthy garbage at\n"
-            "the foe. May also poison."),
+            "the foe. May also poison."), COMPOUND_STRING(
+            "Lanza basura al enemigo.\n"
+            "También puede envenenar.")),
         .effect = EFFECT_HIT,
         .power = 120,
         .type = TYPE_POISON,
@@ -12318,10 +13084,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_IRON_HEAD] =
     {
-        .name = COMPOUND_STRING("Iron Head"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Iron Head"), COMPOUND_STRING("Cabezahierro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Slams the foe with a hard\n"
-            "head. May cause flinching."),
+            "head. May cause flinching."), COMPOUND_STRING(
+            "Gran cabezazo al enemigo.\n"
+            "Puede hacer retroceder.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_STEEL,
@@ -12344,10 +13112,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAGNET_BOMB] =
     {
-        .name = COMPOUND_STRING("Magnet Bomb"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Magnet Bomb"), COMPOUND_STRING("Bomba imán")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Launches a magnet that\n"
-            "strikes without fail."),
+            "strikes without fail."), COMPOUND_STRING(
+            "Lanza un imán que golpea\n"
+            "al enemigo sin fallar.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_STEEL,
@@ -12366,10 +13136,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STONE_EDGE] =
     {
-        .name = COMPOUND_STRING("Stone Edge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Stone Edge"), COMPOUND_STRING("Roca afilada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Stabs the foe with stones.\n"
-            "High critical-hit ratio."),
+            "High critical-hit ratio."), COMPOUND_STRING(
+            "Apuñala con muchas piedras.\n"
+            "Probabilidad de crítico.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_ROCK,
@@ -12388,10 +13160,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CAPTIVATE] =
     {
-        .name = COMPOUND_STRING("Captivate"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Captivate"), COMPOUND_STRING("Seducción")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Makes the opposite gender\n"
-            "harshly lower its Sp. Atk."),
+            "harshly lower its Sp. Atk."), COMPOUND_STRING(
+            "Baja mucho ataque especial\n"
+            "del género opuesto.")),
         .effect = EFFECT_CAPTIVATE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -12415,10 +13189,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STEALTH_ROCK] =
     {
-        .name = COMPOUND_STRING("Stealth Rock"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Stealth Rock"), COMPOUND_STRING("Trampa rocas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sets floating stones that\n"
-            "hurt a foe switching in."),
+            "hurt a foe switching in."), COMPOUND_STRING(
+            "Esparce rocas que hieren\n"
+            "cuando el enemigo cambia.")),
         .effect = EFFECT_STEALTH_ROCK,
         .power = 0,
         .type = TYPE_ROCK,
@@ -12444,10 +13220,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GRASS_KNOT] =
     {
-        .name = COMPOUND_STRING("Grass Knot"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Grass Knot"), COMPOUND_STRING("Hierba lazo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A snare attack that does\n"
-            "more damage to a heavier foe."),
+            "more damage to a heavier foe."), COMPOUND_STRING(
+            "Un lazo que hace más daño\n"
+            "a enemigos más pesados.")),
         .effect = EFFECT_LOW_KICK,
         .power = 1,
         .type = TYPE_GRASS,
@@ -12467,10 +13245,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CHATTER] =
     {
-        .name = COMPOUND_STRING("Chatter"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Chatter"), COMPOUND_STRING("Cháchara")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a sound wave\n"
-            "that causes confusion."),
+            "that causes confusion."), COMPOUND_STRING(
+            "Ataca con una onda sonora\n"
+            "que puede causar confusión.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 65 : 60,
         .type = TYPE_FLYING,
@@ -12508,10 +13288,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_JUDGMENT] =
     {
-        .name = COMPOUND_STRING("Judgment"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Judgment"), COMPOUND_STRING("Sentencia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The type varies with the\n"
-            "kind of Plate held."),
+            "kind of Plate held."), COMPOUND_STRING(
+            "Su tipo varía en función de\n"
+            "la Tabla equipada.")),
         .effect = EFFECT_CHANGE_TYPE_ON_ITEM,
         .power = 100,
         .type = TYPE_NORMAL,
@@ -12530,7 +13312,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BUG_BITE] =
     {
-        .name = COMPOUND_STRING("Bug Bite"),
+        .name = MOD_PICK(COMPOUND_STRING("Bug Bite"), COMPOUND_STRING("Picadura")),
         .description = COMPOUND_STRING(
             "Eats the foe's held Berry\n"
             "and gains its effect."),
@@ -12555,10 +13337,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CHARGE_BEAM] =
     {
-        .name = COMPOUND_STRING("Charge Beam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Charge Beam"), COMPOUND_STRING("Rayo carga")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Fires a beam of electricity.\n"
-            "May raise Sp. Atk."),
+            "May raise Sp. Atk."), COMPOUND_STRING(
+            "Un rayo eléctrico que puede\n"
+            "subir el ataque especial.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_ELECTRIC,
@@ -12582,10 +13366,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WOOD_HAMMER] =
     {
-        .name = COMPOUND_STRING("Wood Hammer"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Wood Hammer"), COMPOUND_STRING("Mazazo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Slams the body into a foe.\n"
-            "The user gets hurt too."),
+            "The user gets hurt too."), COMPOUND_STRING(
+            "Gran impacto con el cuerpo\n"
+            "que hiere al usuario.")),
         .effect = EFFECT_RECOIL,
         .power = 120,
         .type = TYPE_GRASS,
@@ -12605,10 +13391,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AQUA_JET] =
     {
-        .name = COMPOUND_STRING("Aqua Jet"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Aqua Jet"), COMPOUND_STRING("Acua jet")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Strikes first by dashing\n"
-            "at the foe at a high speed."),
+            "at the foe at a high speed."), COMPOUND_STRING(
+            "Golpea primero lanzándose\n"
+            "contra el enemigo.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_WATER,
@@ -12627,10 +13415,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ATTACK_ORDER] =
     {
-        .name = COMPOUND_STRING("Attack Order"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Attack Order"), COMPOUND_STRING("Al ataque")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Underlings pummel the foe.\n"
-            "High critical-hit ratio."),
+            "High critical-hit ratio."), COMPOUND_STRING(
+            "Los subordinados atacan.\n"
+            "Probabilidad de crítico.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_BUG,
@@ -12649,10 +13439,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DEFEND_ORDER] =
     {
-        .name = COMPOUND_STRING("Defend Order"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Defend Order"), COMPOUND_STRING("A defender")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Raises Defense and Sp. Def\n"
-            "with a living shield."),
+            "with a living shield."), COMPOUND_STRING(
+            "Sube defensa y defensa especial\n"
+            "con un escudo viviente.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_BUG,
@@ -12679,10 +13471,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEAL_ORDER] =
     {
-        .name = COMPOUND_STRING("Heal Order"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Heal Order"), COMPOUND_STRING("Auxilio")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user's underlings heal\n"
-            "up to half of its max HP."),
+            "up to half of its max HP."), COMPOUND_STRING(
+            "Los subordinados aparecen\n"
+            "curan la mitad de los PS.")),
         .effect = EFFECT_RESTORE_HP,
         .power = 0,
         .type = TYPE_BUG,
@@ -12709,10 +13503,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEAD_SMASH] =
     {
-        .name = COMPOUND_STRING("Head Smash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Head Smash"), COMPOUND_STRING("Testarazo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A life-risking headbutt that\n"
-            "seriously hurts the user."),
+            "seriously hurts the user."), COMPOUND_STRING(
+            "Cabezazo arriesgado que\n"
+            "hiere seriamente al usuario.")),
         .effect = EFFECT_RECOIL,
         .power = 150,
         .type = TYPE_ROCK,
@@ -12732,10 +13528,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DOUBLE_HIT] =
     {
-        .name = COMPOUND_STRING("Double Hit"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Double Hit"), COMPOUND_STRING("Doble golpe")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Slams the foe with a tail\n"
-            "etc. Strikes twice."),
+            "etc. Strikes twice."), COMPOUND_STRING(
+            "Golpea al enemigo con la\n"
+            "cola dos veces.")),
         .effect = EFFECT_HIT,
         .power = 35,
         .type = TYPE_NORMAL,
@@ -12755,7 +13553,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROAR_OF_TIME] =
     {
-        .name = COMPOUND_STRING("Roar of Time"),
+        .name = MOD_PICK(COMPOUND_STRING("Roar of Time"), COMPOUND_STRING("Distorsión")),
         .description = COMPOUND_STRING(
         #if B_SKIP_RECHARGE != GEN_1
             "Powerful, but leaves the\n"
@@ -12785,10 +13583,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPACIAL_REND] =
     {
-        .name = COMPOUND_STRING("Spacial Rend"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Spacial Rend"), COMPOUND_STRING("Corte vacío")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Tears the foe, and space.\n"
-            "High critical-hit ratio."),
+            "High critical-hit ratio."), COMPOUND_STRING(
+            "Distorsiona el espacio.\n"
+            "Probabilidad de crítico.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_DRAGON,
@@ -12807,7 +13607,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LUNAR_DANCE] =
     {
-        .name = COMPOUND_STRING("Lunar Dance"),
+        .name = MOD_PICK(COMPOUND_STRING("Lunar Dance"), COMPOUND_STRING("Danza lunar")),
         .description = COMPOUND_STRING(
             "Faints to heal the HP, PP, and\n"
             "status of the next Pokémon."),
@@ -12833,7 +13633,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CRUSH_GRIP] =
     {
-        .name = COMPOUND_STRING("Crush Grip"),
+        .name = MOD_PICK(COMPOUND_STRING("Crush Grip"), COMPOUND_STRING("Agarrón")),
         .description = COMPOUND_STRING(
             "The more HP the foe has,\n"
             "the greater the power."),
@@ -12855,10 +13655,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAGMA_STORM] =
     {
-        .name = COMPOUND_STRING("Magma Storm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Magma Storm"), COMPOUND_STRING("Lluvia ígnea")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Traps the foe in a vortex\n"
-            "of fire for "BINDING_TURNS" turns."),
+            "of fire for "BINDING_TURNS" turns."), COMPOUND_STRING(
+            "Atrapa en un vórtice de\n"
+            "llamas "BINDING_TURNS" turnos.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 100 : 120,
         .type = TYPE_FIRE,
@@ -12880,10 +13682,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DARK_VOID] =
     {
-        .name = COMPOUND_STRING("Dark Void"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dark Void"), COMPOUND_STRING("Brecha negra")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Drags the foes into total\n"
-            "darkness, inducing Sleep."),
+            "darkness, inducing Sleep."), COMPOUND_STRING(
+            "Sume al enemigo en un sueño\n"
+            "totalmente oscuro.")),
         .effect = EFFECT_DARK_VOID,
         .power = 0,
         .type = TYPE_DARK,
@@ -12908,10 +13712,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SEED_FLARE] =
     {
-        .name = COMPOUND_STRING("Seed Flare"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Seed Flare"), COMPOUND_STRING("Fogonazo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Generates a shock wave that\n"
-            "harshly lowers Sp. Def."),
+            "harshly lowers Sp. Def."), COMPOUND_STRING(
+            "Genera una onda de choque que\n"
+            "baja mucho defensa especial.")),
         .effect = EFFECT_HIT,
         .power = 120,
         .type = TYPE_GRASS,
@@ -12934,10 +13740,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_OMINOUS_WIND] =
     {
-        .name = COMPOUND_STRING("Ominous Wind"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Ominous Wind"), COMPOUND_STRING("Viento aciago")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A repulsive attack that may\n"
-            "raise all stats."),
+            "raise all stats."), COMPOUND_STRING(
+            "Ataque repulsivo que puede\n"
+            "subir las estadísticas.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_GHOST,
@@ -12966,7 +13774,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHADOW_FORCE] =
     {
-        .name = COMPOUND_STRING("Shadow Force"),
+        .name = MOD_PICK(COMPOUND_STRING("Shadow Force"), COMPOUND_STRING("Golpe umbrío")),
         .description = COMPOUND_STRING(
             "Vanishes, then strikes next\n"
             "turn. Ignores protection."),
@@ -12998,10 +13806,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HONE_CLAWS] =
     {
-        .name = COMPOUND_STRING("Hone Claws"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Hone Claws"), COMPOUND_STRING("Afilagarras")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sharpens its claws to raise\n"
-            "Attack and Accuracy."),
+            "Attack and Accuracy."), COMPOUND_STRING(
+            "Afila las garras para subir\n"
+            "ataque y precisión.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_DARK,
@@ -13028,10 +13838,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WIDE_GUARD] =
     {
-        .name = COMPOUND_STRING("Wide Guard"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Wide Guard"), COMPOUND_STRING("Vastaguardia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Evades wide-ranging attacks\n"
-            "for one turn."),
+            "for one turn."), COMPOUND_STRING(
+            "Evita ataques multiobjetivo\n"
+            "durante un turno.")),
         .effect = EFFECT_PROTECT,
         .power = 0,
         .type = TYPE_ROCK,
@@ -13058,10 +13870,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GUARD_SPLIT] =
     {
-        .name = COMPOUND_STRING("Guard Split"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Guard Split"), COMPOUND_STRING("Isoguardia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Averages changes to Defense\n"
-            "and Sp. Def with the foe."),
+            "and Sp. Def with the foe."), COMPOUND_STRING(
+            "Divide a partes iguales las\n"
+            "defensas con el enemigo.")),
         .effect = EFFECT_GUARD_SPLIT,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -13085,10 +13899,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POWER_SPLIT] =
     {
-        .name = COMPOUND_STRING("Power Split"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Power Split"), COMPOUND_STRING("Isofuerza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Averages changes to Attack\n"
-            "and Sp. Atk with the foe."),
+            "and Sp. Atk with the foe."), COMPOUND_STRING(
+            "Divide a partes iguales el\n"
+            "poder con el enemigo.")),
         .effect = EFFECT_POWER_SPLIT,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -13112,10 +13928,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WONDER_ROOM] =
     {
-        .name = COMPOUND_STRING("Wonder Room"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Wonder Room"), COMPOUND_STRING("Zona extraña")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Defense and Sp. Def stats\n"
-            "are swapped for 5 turns."),
+            "are swapped for 5 turns."), COMPOUND_STRING(
+            "Intercambia defensa y defensa\n"
+            "especial durante 5 turnos.")),
         .effect = EFFECT_WONDER_ROOM,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -13139,7 +13957,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYSHOCK] =
     {
-        .name = COMPOUND_STRING("Psyshock"),
+        .name = MOD_PICK(COMPOUND_STRING("Psyshock"), COMPOUND_STRING("Psicocarga")),
         .description = COMPOUND_STRING(
             "An odd psychic wave that\n"
             "deals physical damage."),
@@ -13160,10 +13978,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_VENOSHOCK] =
     {
-        .name = COMPOUND_STRING("Venoshock"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Venoshock"), COMPOUND_STRING("Carga tóxica")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Does double damage if the\n"
-            "foe is poisoned."),
+            "foe is poisoned."), COMPOUND_STRING(
+            "Hace el doble de daño si\n"
+            "el enemigo está envenenado.")),
         .effect = EFFECT_DOUBLE_POWER_ON_ARG_STATUS,
         .power = 65,
         .type = TYPE_POISON,
@@ -13182,10 +14002,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AUTOTOMIZE] =
     {
-        .name = COMPOUND_STRING("Autotomize"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Autotomize"), COMPOUND_STRING("Aligerar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sheds additional weight to\n"
-            "sharply raise Speed."),
+            "sharply raise Speed."), COMPOUND_STRING(
+            "Se quita peso para subir\n"
+            "mucho la velocidad.")),
         .effect = EFFECT_AUTOTOMIZE,
         .power = 0,
         .type = TYPE_STEEL,
@@ -13211,10 +14033,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RAGE_POWDER] =
     {
-        .name = COMPOUND_STRING("Rage Powder"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rage Powder"), COMPOUND_STRING("Polvo ira")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Scatters powder to make\n"
-            "foes attack only the user."),
+            "foes attack only the user."), COMPOUND_STRING(
+            "Esparce polvo para que\n"
+            "ataquen solo al usuario.")),
         .effect = EFFECT_FOLLOW_ME,
         .power = 0,
         .type = TYPE_BUG,
@@ -13242,10 +14066,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TELEKINESIS] =
     {
-        .name = COMPOUND_STRING("Telekinesis"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Telekinesis"), COMPOUND_STRING("Telequinesis")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Makes the foe float. It is\n"
-            "easier to hit for 3 turns."),
+            "easier to hit for 3 turns."), COMPOUND_STRING(
+            "El enemigo flota 3 turnos\n"
+            "y es más fácil de golpear.")),
         .effect = EFFECT_TELEKINESIS,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -13269,10 +14095,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAGIC_ROOM] =
     {
-        .name = COMPOUND_STRING("Magic Room"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Magic Room"), COMPOUND_STRING("Zona mágica")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Held items lose their\n"
-            "effects for 5 turns."),
+            "effects for 5 turns."), COMPOUND_STRING(
+            "Los objetos equipados no\n"
+            "funcionan durante 5 turnos.")),
         .effect = EFFECT_MAGIC_ROOM,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -13296,10 +14124,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SMACK_DOWN] =
     {
-        .name = COMPOUND_STRING("Smack Down"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Smack Down"), COMPOUND_STRING("Antiaéreo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Throws a rock to knock the\n"
-            "foe down to the ground."),
+            "foe down to the ground."), COMPOUND_STRING(
+            "Lanza una roca y tumba al\n"
+            "enemigo en el suelo.")),
         .effect = EFFECT_SMACK_DOWN,
         .power = 50,
         .type = TYPE_ROCK,
@@ -13319,7 +14149,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STORM_THROW] =
     {
-        .name = COMPOUND_STRING("Storm Throw"),
+        .name = MOD_PICK(COMPOUND_STRING("Storm Throw"), COMPOUND_STRING("Llave corsé")),
         .description = COMPOUND_STRING(
             "This fierce blow always\n"
             "lands a critical hit."),
@@ -13342,10 +14172,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLAME_BURST] =
     {
-        .name = COMPOUND_STRING("Flame Burst"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Flame Burst"), COMPOUND_STRING("Pirotecnia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A bursting flame that does\n"
-            "damage to all foes."),
+            "damage to all foes."), COMPOUND_STRING(
+            "Llama abrasadora que golpea\n"
+            "a todos los enemigos.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_FIRE,
@@ -13366,10 +14198,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SLUDGE_WAVE] =
     {
-        .name = COMPOUND_STRING("Sludge Wave"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sludge Wave"), COMPOUND_STRING("Onda tóxica")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Swamps all others with a wave\n"
-            "of sludge. May also poison."),
+            "of sludge. May also poison."), COMPOUND_STRING(
+            "Inunda al enemigo con una\n"
+            "ola que puede envenenar.")),
         .effect = EFFECT_HIT,
         .power = 95,
         .type = TYPE_POISON,
@@ -13391,10 +14225,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_QUIVER_DANCE] =
     {
-        .name = COMPOUND_STRING("Quiver Dance"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Quiver Dance"), COMPOUND_STRING("Danza aleteo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Dances to raise Sp. Atk\n"
-            "Sp. Def and Speed."),
+            "Sp. Def and Speed."), COMPOUND_STRING(
+            "Baila para subir ataque especial,\n"
+            "defensa especial y velocidad.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_BUG,
@@ -13423,7 +14259,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEAVY_SLAM] =
     {
-        .name = COMPOUND_STRING("Heavy Slam"),
+        .name = MOD_PICK(COMPOUND_STRING("Heavy Slam"), COMPOUND_STRING("Cuerpo pesado")),
         .description = COMPOUND_STRING(
             "Greater power the more the\n"
             "user outweighs the foe."),
@@ -13447,10 +14283,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SYNCHRONOISE] =
     {
-        .name = COMPOUND_STRING("Synchronoise"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Synchronoise"), COMPOUND_STRING("Sincrorruido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A shock wave that hurts all\n"
-            "Pokémon of the user's type."),
+            "Pokémon of the user's type."), COMPOUND_STRING(
+            "Extraña onda que solo golpea\n"
+            "a Pokémon del mismo tipo.")),
         .effect = EFFECT_SYNCHRONOISE,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 120 : 70,
         .type = TYPE_PSYCHIC,
@@ -13468,10 +14306,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ELECTRO_BALL] =
     {
-        .name = COMPOUND_STRING("Electro Ball"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Electro Ball"), COMPOUND_STRING("Bola voltio")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hurls an orb that does more\n"
-            "damage to a slower foe."),
+            "damage to a slower foe."), COMPOUND_STRING(
+            "Daña con un orbe a enemigos\n"
+            "que son más lentos.")),
         .effect = EFFECT_ELECTRO_BALL,
         .power = 1,
         .type = TYPE_ELECTRIC,
@@ -13490,10 +14330,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SOAK] =
     {
-        .name = COMPOUND_STRING("Soak"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Soak"), COMPOUND_STRING("Anegar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sprays water at the foe,\n"
-            "changing it to a Water-type."),
+            "changing it to a Water-type."), COMPOUND_STRING(
+            "Moja al enemigo y lo\n"
+            "convierte en tipo Agua.")),
         .effect = EFFECT_OVERWRITE_TYPE,
         .power = 0,
         .type = TYPE_WATER,
@@ -13518,10 +14360,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLAME_CHARGE] =
     {
-        .name = COMPOUND_STRING("Flame Charge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Flame Charge"), COMPOUND_STRING("Nitrocarga")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks in a cloak of\n"
-            "flames. Raises Speed."),
+            "flames. Raises Speed."), COMPOUND_STRING(
+            "Ataca envuelto en llamas.\n"
+            "Sube la velocidad.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_FIRE,
@@ -13546,10 +14390,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_COIL] =
     {
-        .name = COMPOUND_STRING("Coil"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Coil"), COMPOUND_STRING("Enrosque")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Coils up to raise Attack,\n"
-            "Defense and Accuracy."),
+            "Defense and Accuracy."), COMPOUND_STRING(
+            "Se enrrolla para subir\n"
+            "ataque, defensa y precisión.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_POISON,
@@ -13577,10 +14423,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LOW_SWEEP] =
     {
-        .name = COMPOUND_STRING("Low Sweep"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Low Sweep"), COMPOUND_STRING("Puntapié")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks the foe's legs\n"
-            "lowering its Speed."),
+            "lowering its Speed."), COMPOUND_STRING(
+            "Golpea las piernas para\n"
+            "bajar la velocidad.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 65 : 60,
         .type = TYPE_FIGHTING,
@@ -13604,10 +14452,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ACID_SPRAY] =
     {
-        .name = COMPOUND_STRING("Acid Spray"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Acid Spray"), COMPOUND_STRING("Bomba ácida")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sprays a hide-melting acid.\n"
-            "Harshly lowers Sp. Def."),
+            "Harshly lowers Sp. Def."), COMPOUND_STRING(
+            "Esparce un ácido derretido.\n"
+            "Baja mucho defensa especial.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_POISON,
@@ -13631,10 +14481,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FOUL_PLAY] =
     {
-        .name = COMPOUND_STRING("Foul Play"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Foul Play"), COMPOUND_STRING("Juego sucio")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The higher the foe's Attack\n"
-            "the more damage caused."),
+            "the more damage caused."), COMPOUND_STRING(
+            "Causa más daño cuanto más\n"
+            "ataque tenga el enemigo.")),
         .effect = EFFECT_FOUL_PLAY,
         .power = 95,
         .type = TYPE_DARK,
@@ -13653,10 +14505,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SIMPLE_BEAM] =
     {
-        .name = COMPOUND_STRING("Simple Beam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Simple Beam"), COMPOUND_STRING("Onda simple")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A beam that changes the\n"
-            "foe's Ability to Simple."),
+            "foe's Ability to Simple."), COMPOUND_STRING(
+            "Un rayo que cambia la\n"
+            "habilidad rival en Simple.")),
         .effect = EFFECT_OVERWRITE_ABILITY,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -13681,10 +14535,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ENTRAINMENT] =
     {
-        .name = COMPOUND_STRING("Entrainment"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Entrainment"), COMPOUND_STRING("Danza amiga")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Makes the foe mimic the\n"
-            "user, gaining its Ability."),
+            "user, gaining its Ability."), COMPOUND_STRING(
+            "El enemigo imita al usario,\n"
+            "obteniendo su habilidad.")),
         .effect = EFFECT_ENTRAINMENT,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -13707,10 +14563,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AFTER_YOU] =
     {
-        .name = COMPOUND_STRING("After You"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("After You"), COMPOUND_STRING("Cede paso")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Helps out the target, letting\n"
-            "it move next."),
+            "it move next."), COMPOUND_STRING(
+            "Ayuda al objetivo, haciendo\n"
+            "que se mueva a continuación.")),
         .effect = EFFECT_AFTER_YOU,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -13736,10 +14594,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROUND] =
     {
-        .name = COMPOUND_STRING("Round"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Round"), COMPOUND_STRING("Canon")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A song that inflicts damage.\n"
-            "Others can join in too."),
+            "Others can join in too."), COMPOUND_STRING(
+            "Una canción que causa daño.\n"
+            "Los demás pueden unirse.")),
         .effect = EFFECT_ROUND,
         .power = 60,
         .type = TYPE_NORMAL,
@@ -13762,10 +14622,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ECHOED_VOICE] =
     {
-        .name = COMPOUND_STRING("Echoed Voice"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Echoed Voice"), COMPOUND_STRING("Eco voz")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Does more damage every turn\n"
-            "it is used."),
+            "it is used."), COMPOUND_STRING(
+            "A cada turno que se use,\n"
+            "hará más daño.")),
         .effect = EFFECT_ECHOED_VOICE,
         .power = 40,
         .type = TYPE_NORMAL,
@@ -13785,7 +14647,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CHIP_AWAY] =
     {
-        .name = COMPOUND_STRING("Chip Away"),
+        .name = MOD_PICK(COMPOUND_STRING("Chip Away"), COMPOUND_STRING("Guardia baja")),
         .description = COMPOUND_STRING(
             "The foe's stat changes don't\n"
             "affect this attack's damage."),
@@ -13808,10 +14670,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CLEAR_SMOG] =
     {
-        .name = COMPOUND_STRING("Clear Smog"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Clear Smog"), COMPOUND_STRING("Niebla clara")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with white haze that\n"
-            "eliminates all stat changes."),
+            "eliminates all stat changes."), COMPOUND_STRING(
+            "Haz de luz que elimina los\n"
+            "cambios de estadísticas.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_POISON,
@@ -13832,10 +14696,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STORED_POWER] =
     {
-        .name = COMPOUND_STRING("Stored Power"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Stored Power"), COMPOUND_STRING("Poder reserva")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Greater power the more the\n"
-            "user's stats are raised."),
+            "user's stats are raised."), COMPOUND_STRING(
+            "Más daño si el usuario\n"
+            "se ha subido estadísticas.")),
         .effect = EFFECT_STORED_POWER,
         .power = 20,
         .type = TYPE_PSYCHIC,
@@ -13853,10 +14719,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_QUICK_GUARD] =
     {
-        .name = COMPOUND_STRING("Quick Guard"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Quick Guard"), COMPOUND_STRING("Anticipo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Evades priority attacks\n"
-            "for one turn."),
+            "for one turn."), COMPOUND_STRING(
+            "Evita ataques de prioridad\n"
+            "durante 1 turno.")),
         .effect = EFFECT_PROTECT,
         .power = 0,
         .type = TYPE_FIGHTING,
@@ -13883,10 +14751,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ALLY_SWITCH] =
     {
-        .name = COMPOUND_STRING("Ally Switch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Ally Switch"), COMPOUND_STRING("Cambio banda")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user switches places\n"
-            "with its partner."),
+            "with its partner."), COMPOUND_STRING(
+            "El usuario cambia de lugar\n"
+            "con su compañero.")),
         .effect = EFFECT_ALLY_SWITCH,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -13907,10 +14777,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SCALD] =
     {
-        .name = COMPOUND_STRING("Scald"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Scald"), COMPOUND_STRING("Escaldar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Shoots boiling water at the\n"
-            "foe. May inflict a burn."),
+            "foe. May inflict a burn."), COMPOUND_STRING(
+            "Lanza agua hirviendo al\n"
+            "enemigo. Puede quemar.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_WATER,
@@ -13933,10 +14805,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHELL_SMASH] =
     {
-        .name = COMPOUND_STRING("Shell Smash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Shell Smash"), COMPOUND_STRING("Rompecoraza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sharply raises offenses and\n"
-            "Speed, but lowers defenses."),
+            "Speed, but lowers defenses."), COMPOUND_STRING(
+            "Sube mucho ataques y velocidad,\n"
+            "pero baja ambas defensas.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -13969,10 +14843,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEAL_PULSE] =
     {
-        .name = COMPOUND_STRING("Heal Pulse"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Heal Pulse"), COMPOUND_STRING("Pulso cura")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Restores the target by up\n"
-            "to half their max HP."),
+            "to half their max HP."), COMPOUND_STRING(
+            "Restaura la mitad de los PS\n"
+            "máximos del objetivo.")),
         .effect = EFFECT_HEAL_PULSE,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -13999,10 +14875,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEX] =
     {
-        .name = COMPOUND_STRING("Hex"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Hex"), COMPOUND_STRING("Infortunio")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Does double damage if the\n"
-            "foe has a status problem."),
+            "foe has a status problem."), COMPOUND_STRING(
+            "Doble de daño si el enemigo\n"
+            "tiene un problema de estado.")),
         .effect = EFFECT_DOUBLE_POWER_ON_ARG_STATUS,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 65 : 50,
         .type = TYPE_GHOST,
@@ -14022,10 +14900,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SKY_DROP] =
     {
-        .name = COMPOUND_STRING("Sky Drop"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sky Drop"), COMPOUND_STRING("Caída libre")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Takes the foe into the sky\n"
-            "then drops it the next turn."),
+            "then drops it the next turn."), COMPOUND_STRING(
+            "Se lleva al enemigo en el\n"
+            "aire hasta el próximo turno.")),
         .effect = EFFECT_SKY_DROP,
         .power = 60,
         .type = TYPE_FLYING,
@@ -14049,10 +14929,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHIFT_GEAR] =
     {
-        .name = COMPOUND_STRING("Shift Gear"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Shift Gear"), COMPOUND_STRING("Cambiomarcha")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Rotates its gears to raise\n"
-            "Attack and Speed."),
+            "Attack and Speed."), COMPOUND_STRING(
+            "Gira sus mecanismos para\n"
+            "subir ataque y velocidad.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_STEEL,
@@ -14079,7 +14961,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CIRCLE_THROW] =
     {
-        .name = COMPOUND_STRING("Circle Throw"),
+        .name = MOD_PICK(COMPOUND_STRING("Circle Throw"), COMPOUND_STRING("Llave giro")),
         .description = COMPOUND_STRING(
             "The foe is thrown to switch\n"
             "it out or end wild battles."),
@@ -14103,7 +14985,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_INCINERATE] =
     {
-        .name = COMPOUND_STRING("Incinerate"),
+        .name = MOD_PICK(COMPOUND_STRING("Incinerate"), COMPOUND_STRING("Calcinación")),
         .description = COMPOUND_STRING(
         #if B_INCINERATE_GEMS >= GEN_6
             "Burns up certain items,\n"
@@ -14131,10 +15013,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_QUASH] =
     {
-        .name = COMPOUND_STRING("Quash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Quash"), COMPOUND_STRING("Último lugar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Suppresses the foe, making\n"
-            "it move last."),
+            "it move last."), COMPOUND_STRING(
+            "Presiona al enemigo y hace\n"
+            "que se mueva el último.")),
         .effect = EFFECT_QUASH,
         .power = 0,
         .type = TYPE_DARK,
@@ -14157,10 +15041,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ACROBATICS] =
     {
-        .name = COMPOUND_STRING("Acrobatics"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Acrobatics"), COMPOUND_STRING("Acróbata")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Does double damage if the\n"
-            "user has no item."),
+            "user has no item."), COMPOUND_STRING(
+            "Doble de daño si el usuario\n"
+            "no lleva ningún objeto.")),
         .effect = EFFECT_ACROBATICS,
         .power = 55,
         .type = TYPE_FLYING,
@@ -14179,10 +15065,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_REFLECT_TYPE] =
     {
-        .name = COMPOUND_STRING("Reflect Type"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Reflect Type"), COMPOUND_STRING("Clonatipo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user reflects the foe's\n"
-            "type, copying it."),
+            "type, copying it."), COMPOUND_STRING(
+            "El usuario refleja el tipo\n"
+            "del enemigo y lo copia.")),
         .effect = EFFECT_REFLECT_TYPE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -14206,10 +15094,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RETALIATE] =
     {
-        .name = COMPOUND_STRING("Retaliate"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Retaliate"), COMPOUND_STRING("Represalia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack that does more\n"
-            "damage if an ally fainted."),
+            "damage if an ally fainted."), COMPOUND_STRING(
+            "Hace más daño si hay un\n"
+            "aliado caído en combate.")),
         .effect = EFFECT_RETALIATE,
         .power = 70,
         .type = TYPE_NORMAL,
@@ -14228,10 +15118,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FINAL_GAMBIT] =
     {
-        .name = COMPOUND_STRING("Final Gambit"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Final Gambit"), COMPOUND_STRING("Sacrificio")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user faints to damage\n"
-            "the foe equal to its HP."),
+            "the foe equal to its HP."), COMPOUND_STRING(
+            "Se sacrifica para hacer el\n"
+            "mismo daño que PS restantes.")),
         .effect = EFFECT_FINAL_GAMBIT,
         .power = 1,
         .type = TYPE_FIGHTING,
@@ -14252,10 +15144,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BESTOW] =
     {
-        .name = COMPOUND_STRING("Bestow"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bestow"), COMPOUND_STRING("Ofrenda")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user gives its held\n"
-            "item to the foe."),
+            "item to the foe."), COMPOUND_STRING(
+            "El usuario le da su objeto\n"
+            "equipado al enemigo.")),
         .effect = EFFECT_BESTOW,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -14282,10 +15176,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_INFERNO] =
     {
-        .name = COMPOUND_STRING("Inferno"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Inferno"), COMPOUND_STRING("Infierno")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Powerful and sure to inflict\n"
-            "a burn, but inaccurate."),
+            "a burn, but inaccurate."), COMPOUND_STRING(
+            "Poderoso y seguro para\n"
+            "quemar, pero impreciso.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_FIRE,
@@ -14307,10 +15203,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WATER_PLEDGE] =
     {
-        .name = COMPOUND_STRING("Water Pledge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Water Pledge"), COMPOUND_STRING("Voto agua")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a column of\n"
-            "water. May make a rainbow."),
+            "water. May make a rainbow."), COMPOUND_STRING(
+            "Ataca con una columna de\n"
+            "agua. Puede formar arcoíris.")),
         .effect = EFFECT_PLEDGE,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 80 : 50,
         .type = TYPE_WATER,
@@ -14338,10 +15236,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FIRE_PLEDGE] =
     {
-        .name = COMPOUND_STRING("Fire Pledge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fire Pledge"), COMPOUND_STRING("Voto fuego")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a column of\n"
-            "fire. May burn the grass."),
+            "fire. May burn the grass."), COMPOUND_STRING(
+            "Ataca con una columna de\n"
+            "fuego. Puede quemar hierba.")),
         .effect = EFFECT_PLEDGE,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 80 : 50,
         .type = TYPE_FIRE,
@@ -14368,10 +15268,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GRASS_PLEDGE] =
     {
-        .name = COMPOUND_STRING("Grass Pledge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Grass Pledge"), COMPOUND_STRING("Voto planta")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a column of\n"
-            "grass. May create a swamp."),
+            "grass. May create a swamp."), COMPOUND_STRING(
+            "Ataca con una columna de\n"
+            "hierba. Puede crear pantano.")),
         .effect = EFFECT_PLEDGE,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 80 : 50,
         .type = TYPE_GRASS,
@@ -14398,7 +15300,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_VOLT_SWITCH] =
     {
-        .name = COMPOUND_STRING("Volt Switch"),
+        .name = MOD_PICK(COMPOUND_STRING("Volt Switch"), COMPOUND_STRING("Voltiocambio")),
         .description = COMPOUND_STRING(
             "Attacks and rushes back to\n"
             "switch with a party Pokémon."),
@@ -14419,10 +15321,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STRUGGLE_BUG] =
     {
-        .name = COMPOUND_STRING("Struggle Bug"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Struggle Bug"), COMPOUND_STRING("Estoicismo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Resisting, the user attacks\n"
-            "the foes. Lowers Sp. Atk."),
+            "the foes. Lowers Sp. Atk."), COMPOUND_STRING(
+            "Ataca resistiendo al enemigo\n"
+            "y baja ataque especial.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 50 : 30,
         .type = TYPE_BUG,
@@ -14445,10 +15349,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BULLDOZE] =
     {
-        .name = COMPOUND_STRING("Bulldoze"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bulldoze"), COMPOUND_STRING("Terratemblor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Stomps down on the ground.\n"
-            "Hits all and lowers Speed."),
+            "Hits all and lowers Speed."), COMPOUND_STRING(
+            "Pisotea con fuerza y golpea\n"
+            "a todos. Baja la velocidad.")),
         .effect = EFFECT_EARTHQUAKE,
         .power = 60,
         .type = TYPE_GROUND,
@@ -14472,7 +15378,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FROST_BREATH] =
     {
-        .name = COMPOUND_STRING("Frost Breath"),
+        .name = MOD_PICK(COMPOUND_STRING("Frost Breath"), COMPOUND_STRING("Vaho gélido")),
         .description = COMPOUND_STRING(
             "This cold breath always\n"
             "lands a critical hit."),
@@ -14494,7 +15400,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRAGON_TAIL] =
     {
-        .name = COMPOUND_STRING("Dragon Tail"),
+        .name = MOD_PICK(COMPOUND_STRING("Dragon Tail"), COMPOUND_STRING("Cola dragón")),
         .description = COMPOUND_STRING(
             "Knocks away foe to switch\n"
             "it out or end wild battles."),
@@ -14518,10 +15424,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WORK_UP] =
     {
-        .name = COMPOUND_STRING("Work Up"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Work Up"), COMPOUND_STRING("Avivar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user is roused.\n"
-            "Ups Attack and Sp. Atk."),
+            "Ups Attack and Sp. Atk."), COMPOUND_STRING(
+            "Se espabila para subir\n"
+            "ataque y ataque especial.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -14548,10 +15456,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ELECTROWEB] =
     {
-        .name = COMPOUND_STRING("Electroweb"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Electroweb"), COMPOUND_STRING("Electrotela")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Snares the foes with an\n"
-            "electric net. Lowers Speed."),
+            "electric net. Lowers Speed."), COMPOUND_STRING(
+            "Atrapa al enemigo en una red\n"
+            "eléctrica y baja velocidad.")),
         .effect = EFFECT_HIT,
         .power = 55,
         .type = TYPE_ELECTRIC,
@@ -14574,10 +15484,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WILD_CHARGE] =
     {
-        .name = COMPOUND_STRING("Wild Charge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Wild Charge"), COMPOUND_STRING("Voltio cruel")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An electrical tackle that\n"
-            "also hurts the user."),
+            "also hurts the user."), COMPOUND_STRING(
+            "Embestida eléctrica que\n"
+            "también hiere al agresor.")),
         .effect = EFFECT_RECOIL,
         .power = 90,
         .type = TYPE_ELECTRIC,
@@ -14597,10 +15509,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRILL_RUN] =
     {
-        .name = COMPOUND_STRING("Drill Run"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Drill Run"), COMPOUND_STRING("Taladradora")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Spins its body like a drill.\n"
-            "High critical-hit ratio."),
+            "High critical-hit ratio."), COMPOUND_STRING(
+            "Gira como un gran taladro.\n"
+            "Probabilidad de crítico.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_GROUND,
@@ -14620,10 +15534,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DUAL_CHOP] =
     {
-        .name = COMPOUND_STRING("Dual Chop"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dual Chop"), COMPOUND_STRING("Golpe bis")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with brutal hits\n"
-            "that strike twice."),
+            "that strike twice."), COMPOUND_STRING(
+           "Ataca brutalmente y golpea\n"
+            "dos veces.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_DRAGON,
@@ -14643,10 +15559,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEART_STAMP] =
     {
-        .name = COMPOUND_STRING("Heart Stamp"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Heart Stamp"), COMPOUND_STRING("Arrumaco")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A sudden blow after a cute\n"
-            "act. May cause flinching."),
+            "act. May cause flinching."), COMPOUND_STRING(
+            "Golpe por sorpresa que\n"
+            "puede hacer retroceder.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_PSYCHIC,
@@ -14669,7 +15587,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HORN_LEECH] =
     {
-        .name = COMPOUND_STRING("Horn Leech"),
+        .name = MOD_PICK(COMPOUND_STRING("Horn Leech"), COMPOUND_STRING("Asta drenaje")),
         .description = COMPOUND_STRING(
             "Uses horns to drain\n"
             "half the damage inflicted."),
@@ -14696,7 +15614,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SACRED_SWORD] =
     {
-        .name = COMPOUND_STRING("Sacred Sword"),
+        .name = MOD_PICK(COMPOUND_STRING("Sacred Sword"), COMPOUND_STRING("Espada santa")),
         .description = COMPOUND_STRING(
             "The foe's stat changes don't\n"
             "affect this attack's damage."),
@@ -14720,10 +15638,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RAZOR_SHELL] =
     {
-        .name = COMPOUND_STRING("Razor Shell"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Razor Shell"), COMPOUND_STRING("Concha filo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Tears at the foe with sharp\n"
-            "shells. May lower Defense."),
+            "shells. May lower Defense."), COMPOUND_STRING(
+            "Lanza conchas afiladas\n"
+            "y puede bajar defensa.")),
         .effect = EFFECT_HIT,
         .power = 75,
         .type = TYPE_WATER,
@@ -14748,7 +15668,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEAT_CRASH] =
     {
-        .name = COMPOUND_STRING("Heat Crash"),
+        .name = MOD_PICK(COMPOUND_STRING("Heat Crash"), COMPOUND_STRING("Golpe calor")),
         .description = COMPOUND_STRING(
             "Greater power the more the\n"
             "user outweighs the foe."),
@@ -14771,10 +15691,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LEAF_TORNADO] =
     {
-        .name = COMPOUND_STRING("Leaf Tornado"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Leaf Tornado"), COMPOUND_STRING("Ciclón hojas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Circles the foe with leaves\n"
-            "to damage and cut accuracy."),
+            "to damage and cut accuracy."), COMPOUND_STRING(
+            "Envuelve en hojas al enemigo\n"
+            "y le baja la precisión.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_GRASS,
@@ -14797,10 +15719,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STEAMROLLER] =
     {
-        .name = COMPOUND_STRING("Steamroller"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Steamroller"), COMPOUND_STRING("Rodillo púas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Crushes the foe with its\n"
-            "body. May cause flinching."),
+            "body. May cause flinching."), COMPOUND_STRING(
+            "Embiste al enemigo con todo.\n"
+            "Puede hacer retroceder.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_BUG,
@@ -14824,10 +15748,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_COTTON_GUARD] =
     {
-        .name = COMPOUND_STRING("Cotton Guard"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Cotton Guard"), COMPOUND_STRING("Rizo algodón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Wraps its body in cotton.\n"
-            "Drastically raises Defense."),
+            "Drastically raises Defense."), COMPOUND_STRING(
+            "Se envuelve en algodón\n"
+            "y sube mucho defensa.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_GRASS,
@@ -14853,10 +15779,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_NIGHT_DAZE] =
     {
-        .name = COMPOUND_STRING("Night Daze"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Night Daze"), COMPOUND_STRING("Pulso noche")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Looses a pitch-black shock\n"
-            "wave. May lower accuracy."),
+            "wave. May lower accuracy."), COMPOUND_STRING(
+            "Lanza una onda oscura.\n"
+            "Puede bajar la precisión.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 90 : 85,
         .type = TYPE_DARK,
@@ -14879,7 +15807,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYSTRIKE] =
     {
-        .name = COMPOUND_STRING("Psystrike"),
+        .name = MOD_PICK(COMPOUND_STRING("Psystrike"), COMPOUND_STRING("Onda mental")),
         .description = COMPOUND_STRING(
             "An odd psychic wave that\n"
             "deals physical damage."),
@@ -14900,10 +15828,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TAIL_SLAP] =
     {
-        .name = COMPOUND_STRING("Tail Slap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Tail Slap"), COMPOUND_STRING("Plumerazo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Strikes the foe with its\n"
-            "tail 2 to 5 times."),
+            "tail 2 to 5 times."), COMPOUND_STRING(
+            "Golpea al enemigo con la\n"
+            "cola de 2 a 5 veces.")),
         .effect = EFFECT_HIT,
         .power = 25,
         .type = TYPE_NORMAL,
@@ -14923,10 +15853,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HURRICANE] =
     {
-        .name = COMPOUND_STRING("Hurricane"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Hurricane"), COMPOUND_STRING("Vendaval")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Traps the foe in a fierce\n"
-            "wind. May cause confusion."),
+            "wind. May cause confusion."), COMPOUND_STRING(
+            "Atrapa en un viento feroz\n"
+            "que puede confundir.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 110 : 120,
         .type = TYPE_FLYING,
@@ -14952,10 +15884,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEAD_CHARGE] =
     {
-        .name = COMPOUND_STRING("Head Charge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Head Charge"), COMPOUND_STRING("Ariete")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A charge using guard hair.\n"
-            "It hurts the user a little."),
+            "It hurts the user a little."), COMPOUND_STRING(
+            "Carga con toda la cabeza.\n"
+            "También hiere al usuario.")),
         .effect = EFFECT_RECOIL,
         .power = 120,
         .type = TYPE_NORMAL,
@@ -14975,10 +15909,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GEAR_GRIND] =
     {
-        .name = COMPOUND_STRING("Gear Grind"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Gear Grind"), COMPOUND_STRING("Rueda doble")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Throws two steel gears\n"
-            "that strike twice."),
+            "that strike twice."), COMPOUND_STRING(
+            "Lanza dos engranajes que\n"
+            "golpean 2 veces.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 60 : 50,
         .type = TYPE_STEEL,
@@ -14999,7 +15935,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SEARING_SHOT] =
     {
-        .name = COMPOUND_STRING("Searing Shot"),
+        .name = MOD_PICK(COMPOUND_STRING("Searing Shot"), COMPOUND_STRING("Bomba ígnea")),
         .description = COMPOUND_STRING(
             "Torches all others with\n"
             "scarlet flames. May burn."),
@@ -15025,10 +15961,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TECHNO_BLAST] =
     {
-        .name = COMPOUND_STRING("Techno Blast"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Techno Blast"), COMPOUND_STRING("Tecno shock")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The type varies with the\n"
-            "kind of Drive held."),
+            "kind of Drive held."), COMPOUND_STRING(
+            "Su tipo varía en función\n"
+            "de la ROM equipada.")),
         .effect = EFFECT_CHANGE_TYPE_ON_ITEM,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 120 : 85,
         .type = TYPE_NORMAL,
@@ -15048,10 +15986,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RELIC_SONG] =
     {
-        .name = COMPOUND_STRING("Relic Song"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Relic Song"), COMPOUND_STRING("Canto arcaico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with an ancient\n"
-            "song. May induce sleep."),
+            "song. May induce sleep."), COMPOUND_STRING(
+            "Ataca con una canción\n"
+            "antigua que puede dormir.")),
         .effect = EFFECT_HIT,
         .power = 75,
         .type = TYPE_NORMAL,
@@ -15077,10 +16017,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SECRET_SWORD] =
     {
-        .name = COMPOUND_STRING("Secret Sword"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Secret Sword"), COMPOUND_STRING("Sable místico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Cuts with a long horn that\n"
-            "does physical damage."),
+            "does physical damage."), COMPOUND_STRING(
+            "Corta con un cuerno que daña\n"
+            "físicamente al enemigo.")),
         .effect = EFFECT_PSYSHOCK,
         .power = 85,
         .type = TYPE_FIGHTING,
@@ -15100,10 +16042,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GLACIATE] =
     {
-        .name = COMPOUND_STRING("Glaciate"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Glaciate"), COMPOUND_STRING("Mundo gélido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Blows very cold air at the\n"
-            "foes. It lowers their Speed."),
+            "foes. It lowers their Speed."), COMPOUND_STRING(
+            "Sopla aire frío a rivales\n"
+            "y baja su velocidad.")),
         .effect = EFFECT_HIT,
         .power = 65,
         .type = TYPE_ICE,
@@ -15126,10 +16070,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BOLT_STRIKE] =
     {
-        .name = COMPOUND_STRING("Bolt Strike"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bolt Strike"), COMPOUND_STRING("Ataque fulgor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Strikes with a great amount\n"
-            "of lightning. May paralyze."),
+            "of lightning. May paralyze."), COMPOUND_STRING(
+            "Golpea con una gran cantidad\n"
+            "de rayos. Puede paralizar.")),
         .effect = EFFECT_HIT,
         .power = 130,
         .type = TYPE_ELECTRIC,
@@ -15152,10 +16098,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BLUE_FLARE] =
     {
-        .name = COMPOUND_STRING("Blue Flare"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Blue Flare"), COMPOUND_STRING("Llama azul")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Engulfs the foe in a blue\n"
-            "flame. May inflict a burn."),
+            "flame. May inflict a burn."), COMPOUND_STRING(
+            "Envuelve al enemigo en una\n"
+            "llama azul. Puede quemar.")),
         .effect = EFFECT_HIT,
         .power = 130,
         .type = TYPE_FIRE,
@@ -15177,10 +16125,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FIERY_DANCE] =
     {
-        .name = COMPOUND_STRING("Fiery Dance"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fiery Dance"), COMPOUND_STRING("Danza llama")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Dances cloaked in flames.\n"
-            "May raise Sp. Atk."),
+            "May raise Sp. Atk."), COMPOUND_STRING(
+            "Baila envuelto en llamas.\n"
+            "Puede subir ataque especial.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_FIRE,
@@ -15205,10 +16155,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FREEZE_SHOCK] =
     {
-        .name = COMPOUND_STRING("Freeze Shock"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Freeze Shock"), COMPOUND_STRING("Rayo gélido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A powerful 2-turn move that\n"
-            "may paralyze the foe."),
+            "may paralyze the foe."), COMPOUND_STRING(
+            "Poderoso ataque de 2 turnos\n"
+            "que puede paralizar.")),
         .effect = EFFECT_TWO_TURNS_ATTACK,
         .power = 140,
         .type = TYPE_ICE,
@@ -15234,10 +16186,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ICE_BURN] =
     {
-        .name = COMPOUND_STRING("Ice Burn"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Ice Burn"), COMPOUND_STRING("Llama gélida")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A powerful 2-turn move that\n"
-            "may inflict a burn."),
+            "may inflict a burn."), COMPOUND_STRING(
+            "Poderoso ataque de 2 turnos\n"
+            "que puede quemar.")),
         .effect = EFFECT_TWO_TURNS_ATTACK,
         .power = 140,
         .type = TYPE_ICE,
@@ -15263,10 +16217,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SNARL] =
     {
-        .name = COMPOUND_STRING("Snarl"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Snarl"), COMPOUND_STRING("Alarido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Yells and rants at the foe\n"
-            "lowering its Sp. Atk."),
+            "lowering its Sp. Atk."), COMPOUND_STRING(
+            "Grita al enemigo y baja\n"
+            "su ataque especial.")),
         .effect = EFFECT_HIT,
         .power = 55,
         .type = TYPE_DARK,
@@ -15292,10 +16248,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ICICLE_CRASH] =
     {
-        .name = COMPOUND_STRING("Icicle Crash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Icicle Crash"), COMPOUND_STRING("Chuzos")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Drops large icicles on the\n"
-            "foe. May cause flinching."),
+            "foe. May cause flinching."), COMPOUND_STRING(
+            "Lanza carámbanos al enemigo\n"
+            "y puede hacerlo retroceder.")),
         .effect = EFFECT_HIT,
         .power = 85,
         .type = TYPE_ICE,
@@ -15317,10 +16275,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_V_CREATE] =
     {
-        .name = COMPOUND_STRING("V-create"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("V-create"), COMPOUND_STRING("V de fuego")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Very powerful, but lowers\n"
-            "Defense, Sp. Def and Speed."),
+            "Defense, Sp. Def and Speed."), COMPOUND_STRING(
+            "Poderoso, pero baja defensa,\n"
+            "defensa especial y velocidad.")),
         .effect = EFFECT_HIT,
         .power = 180,
         .type = TYPE_FIRE,
@@ -15348,10 +16308,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FUSION_FLARE] =
     {
-        .name = COMPOUND_STRING("Fusion Flare"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fusion Flare"), COMPOUND_STRING("Llama fusión")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Summons a fireball. Works\n"
-            "well with a thunderbolt."),
+            "well with a thunderbolt."), COMPOUND_STRING(
+            "Invoca una bola de fuego.\n"
+            "Combina bien con un rayo.")),
         .effect = EFFECT_FUSION_COMBO,
         .power = 100,
         .type = TYPE_FIRE,
@@ -15370,10 +16332,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FUSION_BOLT] =
     {
-        .name = COMPOUND_STRING("Fusion Bolt"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fusion Bolt"), COMPOUND_STRING("Rayo fusión")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Summons a thunderbolt.\n"
-            "Works well with a fireball."),
+            "Works well with a fireball."), COMPOUND_STRING(
+            "Invoca un rayo. Combina\n"
+            "bien con una bola de fuego.")),
         .effect = EFFECT_FUSION_COMBO,
         .power = 100,
         .type = TYPE_ELECTRIC,
@@ -15391,10 +16355,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLYING_PRESS] =
     {
-        .name = COMPOUND_STRING("Flying Press"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Flying Press"), COMPOUND_STRING("Plancha voladora")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "This attack does Fighting-\n"
-            "and Flying-type damage."),
+            "and Flying-type damage."), COMPOUND_STRING(
+            "Ataque con daño de tipo\n"
+            "Lucha y tipo Volador.")),
         .effect = EFFECT_TWO_TYPED_MOVE,
         .power = B_UPDATED_MOVE_DATA >= GEN_7 ? 100 : 80,
         .type = TYPE_FIGHTING,
@@ -15418,10 +16384,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAT_BLOCK] =
     {
-        .name = COMPOUND_STRING("Mat Block"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mat Block"), COMPOUND_STRING("Escudo tatami")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Evades damaging moves.\n"
-            "Only works on 1st turn."),
+            "Only works on 1st turn."), COMPOUND_STRING(
+            "Evita movimientos ofensivos\n"
+            "durante 1 turno.")),
         .effect = EFFECT_MAT_BLOCK,
         .power = 0,
         .type = TYPE_FIGHTING,
@@ -15451,10 +16419,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BELCH] =
     {
-        .name = COMPOUND_STRING("Belch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Belch"), COMPOUND_STRING("Eructo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lets out a loud belch.\n"
-            "Must eat a Berry to use it."),
+            "Must eat a Berry to use it."), COMPOUND_STRING(
+            "Suelta un gran eructo.\n"
+            "Debe comerse una baya.")),
         .effect = EFFECT_BELCH,
         .power = 120,
         .type = TYPE_POISON,
@@ -15480,10 +16450,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ROTOTILLER] =
     {
-        .name = COMPOUND_STRING("Rototiller"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rototiller"), COMPOUND_STRING("Fertilizante")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Ups the Attack and Sp. Atk\n"
-            "of Grass-type Pokémon."),
+            "of Grass-type Pokémon."), COMPOUND_STRING(
+            "Sube ataque y ataque especial\n"
+            "de Pokémon de tipo Planta.")),
         .effect = EFFECT_ROTOTILLER,
         .power = 0,
         .type = TYPE_GROUND,
@@ -15511,10 +16483,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STICKY_WEB] =
     {
-        .name = COMPOUND_STRING("Sticky Web"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sticky Web"), COMPOUND_STRING("Red viscosa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Weaves a sticky net that\n"
-            "slows foes switching in."),
+            "slows foes switching in."), COMPOUND_STRING(
+            "Ondea una red que ralentiza\n"
+            "a los enemigos que entran.")),
         .effect = EFFECT_STICKY_WEB,
         .power = 0,
         .type = TYPE_BUG,
@@ -15540,7 +16514,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FELL_STINGER] =
     {
-        .name = COMPOUND_STRING("Fell Stinger"),
+        .name = MOD_PICK(COMPOUND_STRING("Fell Stinger"), COMPOUND_STRING("Aguijón letal")),
         .description = COMPOUND_STRING(
             "If the foe is KO'd, Attack\n"
         #if B_FELL_STINGER_STAT_RAISE >= GEN_7
@@ -15566,7 +16540,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PHANTOM_FORCE] =
     {
-        .name = COMPOUND_STRING("Phantom Force"),
+        .name = MOD_PICK(COMPOUND_STRING("Phantom Force"), COMPOUND_STRING("Golpe fantasma")),
         .description = COMPOUND_STRING(
             "Vanishes, then strikes next\n"
             "turn. Ignores protection."),
@@ -15598,10 +16572,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TRICK_OR_TREAT] =
     {
-        .name = COMPOUND_STRING("Trick-or-Treat"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Trick-or-Treat"), COMPOUND_STRING("Halloween")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Goes trick-or-treating,\n"
-            "adding Ghost type to foe."),
+            "adding Ghost type to foe."), COMPOUND_STRING(
+            "Chantajea al Pokémon y lo\n"
+            "convierte en tipo Fantasma.")),
         .effect = EFFECT_THIRD_TYPE,
         .power = 0,
         .type = TYPE_GHOST,
@@ -15626,10 +16602,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_NOBLE_ROAR] =
     {
-        .name = COMPOUND_STRING("Noble Roar"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Noble Roar"), COMPOUND_STRING("Rugido de guerra")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Intimidates the foe, to cut\n"
-            "Attack and Sp. Atk."),
+            "Attack and Sp. Atk."), COMPOUND_STRING(
+            "Intimida para bajar ataque\n"
+            "y ataque especial.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -15656,10 +16634,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ION_DELUGE] =
     {
-        .name = COMPOUND_STRING("Ion Deluge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Ion Deluge"), COMPOUND_STRING("Cortina plasma")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Electrifies Normal-type\n"
-            "moves with charged atoms."),
+            "moves with charged atoms."), COMPOUND_STRING(
+            "Electrifica los movimientos\n"
+            "de tipo Normal con iones.")),
         .effect = EFFECT_ION_DELUGE,
         .power = 0,
         .type = TYPE_ELECTRIC,
@@ -15683,10 +16663,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PARABOLIC_CHARGE] =
     {
-        .name = COMPOUND_STRING("Parabolic Charge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Parabolic Charge"), COMPOUND_STRING("Carga parábola")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Damages all others and\n"
-            "restores by half of it."),
+            "restores by half of it."), COMPOUND_STRING(
+            "Daña a Pokémon adyacentes\n"
+            "y cura la mitad de daño.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_7 ? 65 : 50,
         .type = TYPE_ELECTRIC,
@@ -15709,10 +16691,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FORESTS_CURSE] =
     {
-        .name = COMPOUND_STRING("Forest's Curse"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Forest's Curse"), COMPOUND_STRING("Condena silvana")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Puts a curse on the foe,\n"
-            "adding the Grass type."),
+            "adding the Grass type."), COMPOUND_STRING(
+            "Maldice al enemigo y lo\n"
+            "convierte en tipo Planta.")),
         .effect = EFFECT_THIRD_TYPE,
         .power = 0,
         .type = TYPE_GRASS,
@@ -15737,10 +16721,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PETAL_BLIZZARD] =
     {
-        .name = COMPOUND_STRING("Petal Blizzard"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Petal Blizzard"), COMPOUND_STRING("Tormenta floral")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Stirs up a violent storm\n"
-            "of petals to attack all."),
+            "of petals to attack all."), COMPOUND_STRING(
+            "Tormenta violenta de pétalos\n"
+            "que ataca a todos.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_GRASS,
@@ -15759,7 +16745,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FREEZE_DRY] =
     {
-        .name = COMPOUND_STRING("Freeze-Dry"),
+        .name = MOD_PICK(COMPOUND_STRING("Freeze-Dry"), COMPOUND_STRING("Liofilización")),
         #if B_UPDATED_MOVE_DATA < GEN_CHAMPIONS
         .description = COMPOUND_STRING(
             "Super effective on Water-\n"
@@ -15797,10 +16783,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DISARMING_VOICE] =
     {
-        .name = COMPOUND_STRING("Disarming Voice"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Disarming Voice"), COMPOUND_STRING("Voz cautiva")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lets out a charming cry\n"
-            "that cannot be evaded."),
+            "that cannot be evaded."), COMPOUND_STRING(
+            "Llanto encantador que no\n"
+            "puede ser evitado.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_FAIRY,
@@ -15820,10 +16808,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PARTING_SHOT] =
     {
-        .name = COMPOUND_STRING("Parting Shot"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Parting Shot"), COMPOUND_STRING("Última palabra")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lowers the foe's Attack and\n"
-            "Sp. Atk, then switches out."),
+            "Sp. Atk, then switches out."), COMPOUND_STRING(
+            "Baja ataque y ataque especial\n"
+            "rival y luego cambia.")),
         .effect = EFFECT_PARTING_SHOT,
         .power = 0,
         .type = TYPE_DARK,
@@ -15850,10 +16840,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TOPSY_TURVY] =
     {
-        .name = COMPOUND_STRING("Topsy-Turvy"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Topsy-Turvy"), COMPOUND_STRING("Reversión")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Swaps all stat changes that\n"
-            "affect the target."),
+            "affect the target."), COMPOUND_STRING(
+            "Intercambia los cambios de\n"
+            "estadísticas del objetivo.")),
         .effect = EFFECT_TOPSY_TURVY,
         .power = 0,
         .type = TYPE_DARK,
@@ -15876,7 +16868,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRAINING_KISS] =
     {
-        .name = COMPOUND_STRING("Draining Kiss"),
+        .name = MOD_PICK(COMPOUND_STRING("Draining Kiss"), COMPOUND_STRING("Beso drenaje")),
         .description = COMPOUND_STRING(
             "A kiss that steals over\n"
             "half the damage inflicted."),
@@ -15903,10 +16895,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CRAFTY_SHIELD] =
     {
-        .name = COMPOUND_STRING("Crafty Shield"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Crafty Shield"), COMPOUND_STRING("Truco defensa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Evades status moves for\n"
-            "one turn."),
+            "one turn."), COMPOUND_STRING(
+            "Evita movimientos de estado\n"
+            "durante 1 turno.")),
         .effect = EFFECT_PROTECT,
         .power = 0,
         .type = TYPE_FAIRY,
@@ -15932,10 +16926,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLOWER_SHIELD] =
     {
-        .name = COMPOUND_STRING("Flower Shield"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Flower Shield"), COMPOUND_STRING("Defensa floral")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Raises the Defense of\n"
-            "Grass-type Pokémon."),
+            "Grass-type Pokémon."), COMPOUND_STRING(
+            "Sube defensa de los\n"
+            "Pokémon de tipo Planta.")),
         .effect = EFFECT_FLOWER_SHIELD,
         .power = 0,
         .type = TYPE_FAIRY,
@@ -15961,10 +16957,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GRASSY_TERRAIN] =
     {
-        .name = COMPOUND_STRING("Grassy Terrain"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Grassy Terrain"), COMPOUND_STRING("Campo hierba")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The ground turns to grass\n"
-            "for 5 turns. Restores HP."),
+            "for 5 turns. Restores HP."), COMPOUND_STRING(
+            "Crea un campo de hierba por\n"
+            "5 turnos. Restaura PS.")),
         .effect = EFFECT_TERRAIN,
         .power = 0,
         .type = TYPE_GRASS,
@@ -15990,10 +16988,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MISTY_TERRAIN] =
     {
-        .name = COMPOUND_STRING("Misty Terrain"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Misty Terrain"), COMPOUND_STRING("Campo niebla")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Covers the ground with mist\n"
-            "for 5 turns. Blocks status."),
+            "for 5 turns. Blocks status."), COMPOUND_STRING(
+            "Cubre campo con niebla por\n"
+            "5 turnos. Evita estados.")),
         .effect = EFFECT_TERRAIN,
         .power = 0,
         .type = TYPE_FAIRY,
@@ -16019,10 +17019,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ELECTRIFY] =
     {
-        .name = COMPOUND_STRING("Electrify"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Electrify"), COMPOUND_STRING("Electrificación")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Electrifies the foe, making\n"
-            "its next move Electric-type."),
+            "its next move Electric-type."), COMPOUND_STRING(
+            "Convierte próximo ataque\n"
+            "rival en tipo Eléctrico.")),
         .effect = EFFECT_ELECTRIFY,
         .power = 0,
         .type = TYPE_ELECTRIC,
@@ -16044,10 +17046,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PLAY_ROUGH] =
     {
-        .name = COMPOUND_STRING("Play Rough"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Play Rough"), COMPOUND_STRING("Carantoña")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Plays rough with the foe.\n"
-            "May lower Attack."),
+            "May lower Attack."), COMPOUND_STRING(
+            "Hace una jugarreta y puede\n"
+            "bajar el ataque.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_FAIRY,
@@ -16071,10 +17075,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FAIRY_WIND] =
     {
-        .name = COMPOUND_STRING("Fairy Wind"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fairy Wind"), COMPOUND_STRING("Viento feérico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Stirs up a fairy wind to\n"
-            "strike the foe."),
+            "strike the foe."), COMPOUND_STRING(
+            "Levanta polvo de hadas y\n"
+            "golpea al enemigo.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_FAIRY,
@@ -16093,10 +17099,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MOONBLAST] =
     {
-        .name = COMPOUND_STRING("Moonblast"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Moonblast"), COMPOUND_STRING("Fuerza lunar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with the power of\n"
-            "the moon. May lower Sp. Atk."),
+            "the moon. May lower Sp. Atk."), COMPOUND_STRING(
+            "Ataca con poder lunar.\n"
+            "Puede bajar ataque especial.")),
         .effect = EFFECT_HIT,
         .power = 95,
         .type = TYPE_FAIRY,
@@ -16119,10 +17127,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BOOMBURST] =
     {
-        .name = COMPOUND_STRING("Boomburst"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Boomburst"), COMPOUND_STRING("Estruendo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks everything with a\n"
-            "destructive sound wave."),
+            "destructive sound wave."), COMPOUND_STRING(
+            "Ataca a todos con una\n"
+            "onda sonora destructiva.")),
         .effect = EFFECT_HIT,
         .power = 140,
         .type = TYPE_NORMAL,
@@ -16142,10 +17152,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FAIRY_LOCK] =
     {
-        .name = COMPOUND_STRING("Fairy Lock"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fairy Lock"), COMPOUND_STRING("Cerrojo feérico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Locks down the battlefield\n"
-            "preventing escape next turn."),
+            "preventing escape next turn."), COMPOUND_STRING(
+            "Encierra a todos en el campo\n"
+            "hasta el próximo turno.")),
         .effect = EFFECT_FAIRY_LOCK,
         .power = 0,
         .type = TYPE_FAIRY,
@@ -16169,7 +17181,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_KINGS_SHIELD] =
     {
-        .name = COMPOUND_STRING("King's Shield"),
+        .name = MOD_PICK(COMPOUND_STRING("King's Shield"), COMPOUND_STRING("Escudo real")),
         .description = COMPOUND_STRING(
         #if B_KINGS_SHIELD_LOWER_ATK >= GEN_8
             "Evades damage and\n"
@@ -16205,10 +17217,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PLAY_NICE] =
     {
-        .name = COMPOUND_STRING("Play Nice"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Play Nice"), COMPOUND_STRING("Camaradería")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Befriend the foe, lowering\n"
-            "its Attack without fail."),
+            "its Attack without fail."), COMPOUND_STRING(
+            "Engaña al enemigo, bajando\n"
+            "su ataque sin fallar.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -16234,10 +17248,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CONFIDE] =
     {
-        .name = COMPOUND_STRING("Confide"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Confide"), COMPOUND_STRING("Confidencia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Shares a secret with the\n"
-            "foe, lowering Sp. Atk."),
+            "foe, lowering Sp. Atk."), COMPOUND_STRING(
+            "Comparte un secreto y baja\n"
+            "ataque especial rival.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -16264,10 +17280,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DIAMOND_STORM] =
     {
-        .name = COMPOUND_STRING("Diamond Storm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Diamond Storm"), COMPOUND_STRING("Lluevediamantes")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Whips up a storm of\n"
-            "diamonds. May up Defense."),
+            "diamonds. May up Defense."), COMPOUND_STRING(
+            "Desata tormenta de diamantes\n"
+            "que puede subir defensa.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_ROCK,
@@ -16292,10 +17310,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STEAM_ERUPTION] =
     {
-        .name = COMPOUND_STRING("Steam Eruption"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Steam Eruption"), COMPOUND_STRING("Chorro vapor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Immerses the foe in heated\n"
-            "steam. May inflict a burn."),
+            "steam. May inflict a burn."), COMPOUND_STRING(
+            "Cubre al enemigo con vapor\n"
+            "ardiente que puede quemar.")),
         .effect = EFFECT_HIT,
         .power = 110,
         .type = TYPE_WATER,
@@ -16319,7 +17339,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HYPERSPACE_HOLE] =
     {
-        .name = COMPOUND_STRING("Hyperspace Hole"),
+        .name = MOD_PICK(COMPOUND_STRING("Hyperspace Hole"), COMPOUND_STRING("Paso dimensional")),
         .description = COMPOUND_STRING(
             "Uses a hyperspace hole to\n"
             "attack. Ignores protection."),
@@ -16347,10 +17367,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WATER_SHURIKEN] =
     {
-        .name = COMPOUND_STRING("Water Shuriken"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Water Shuriken"), COMPOUND_STRING("Shuriken de agua")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits 2-5 times with throwing\n"
-            "stars. Always goes first."),
+            "stars. Always goes first."), COMPOUND_STRING(
+            "Lanza de 2 a 5 estrellas que\n"
+            "siempre golpean primero.")),
         .effect = EFFECT_SPECIES_POWER_OVERRIDE,
         .power = 15,
         .type = TYPE_WATER,
@@ -16374,10 +17396,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MYSTICAL_FIRE] =
     {
-        .name = COMPOUND_STRING("Mystical Fire"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mystical Fire"), COMPOUND_STRING("Llama embrujada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Breathes a special, hot\n"
-            "fire. Lowers Sp. Atk."),
+            "fire. Lowers Sp. Atk."), COMPOUND_STRING(
+            "Aliento de fuego que puede\n"
+            "bajar ataque especial.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_7 ? 75 : 65,
         .type = TYPE_FIRE,
@@ -16400,10 +17424,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPIKY_SHIELD] =
     {
-        .name = COMPOUND_STRING("Spiky Shield"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Spiky Shield"), COMPOUND_STRING("Barrera espinosa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Evades attack, and damages\n"
-            "the foe if struck."),
+            "the foe if struck."), COMPOUND_STRING(
+            "Evita el ataque y hiere al\n"
+            "agresor si es físico.")),
         .effect = EFFECT_PROTECT,
         .power = 0,
         .type = TYPE_GRASS,
@@ -16431,10 +17457,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AROMATIC_MIST] =
     {
-        .name = COMPOUND_STRING("Aromatic Mist"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Aromatic Mist"), COMPOUND_STRING("Niebla aroma")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Raises the Sp. Def of a\n"
-            "partner Pokémon."),
+            "partner Pokémon."), COMPOUND_STRING(
+            "Sube defensa especial del\n"
+            "Pokémon aliado.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_FAIRY,
@@ -16460,10 +17488,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_EERIE_IMPULSE] =
     {
-        .name = COMPOUND_STRING("Eerie Impulse"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Eerie Impulse"), COMPOUND_STRING("Onda anómala")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Exposes the foe to a pulse\n"
-            "that harshly cuts Sp. Atk."),
+            "that harshly cuts Sp. Atk."), COMPOUND_STRING(
+            "Expone al enemigo a ondas\n"
+            "y baja mucho su ataque especial.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_ELECTRIC,
@@ -16487,10 +17517,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_VENOM_DRENCH] =
     {
-        .name = COMPOUND_STRING("Venom Drench"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Venom Drench"), COMPOUND_STRING("Trampa venenosa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lowers the Attack, Sp. Atk\n"
-            "and Speed of poisoned foes."),
+            "and Speed of poisoned foes."), COMPOUND_STRING(
+            "Baja ataque, ataque especial y\n"
+            "velocidad de envenenados.")),
         .effect = EFFECT_STAT_CHANGE_ON_STATUS,
         .power = 0,
         .type = TYPE_POISON,
@@ -16517,10 +17549,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POWDER] =
     {
-        .name = COMPOUND_STRING("Powder"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Powder"), COMPOUND_STRING("Polvo explosivo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Damages the foe if it uses\n"
-            "a Fire-type move."),
+            "a Fire-type move."), COMPOUND_STRING(
+            "Daña con prioridad si va\n"
+            "a usar un ataque de Fuego.")),
         .effect = EFFECT_POWDER,
         .power = 0,
         .type = TYPE_BUG,
@@ -16544,10 +17578,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GEOMANCY] =
     {
-        .name = COMPOUND_STRING("Geomancy"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Geomancy"), COMPOUND_STRING("Geocontrol")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Raises Sp. Atk, Sp. Def and\n"
-            "Speed on the 2nd turn."),
+            "Speed on the 2nd turn."), COMPOUND_STRING(
+            "Sube ataque especial, defensa especial\n"
+            "y velocidad en 2 turnos.")),
         .effect = EFFECT_GEOMANCY,
         .power = 0,
         .type = TYPE_FAIRY,
@@ -16576,10 +17612,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAGNETIC_FLUX] =
     {
-        .name = COMPOUND_STRING("Magnetic Flux"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Magnetic Flux"), COMPOUND_STRING("Aura magnética")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Raises the defenses of\n"
-            "those with Plus or Minus."),
+            "those with Plus or Minus."), COMPOUND_STRING(
+            "Sube las defensas a los que\n"
+            "tengan Más y Menos.")),
         .effect = EFFECT_STAT_CHANGE_MAGNETIC,
         .power = 0,
         .type = TYPE_ELECTRIC,
@@ -16607,10 +17645,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HAPPY_HOUR] =
     {
-        .name = COMPOUND_STRING("Happy Hour"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Happy Hour"), COMPOUND_STRING("Paga extra")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Doubles the amount of\n"
-            "Prize Money received."),
+            "Prize Money received."), COMPOUND_STRING(
+            "Dobla la cantidad de\n"
+            "dinero recibido.")),
         .effect = EFFECT_HAPPY_HOUR,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -16634,10 +17674,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ELECTRIC_TERRAIN] =
     {
-        .name = COMPOUND_STRING("Electric Terrain"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Electric Terrain"), COMPOUND_STRING("Campo eléctrico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Electrifies the ground for\n"
-            "5 turns. Prevents sleep."),
+            "5 turns. Prevents sleep."), COMPOUND_STRING(
+            "Electrifica el campo por\n"
+            "5 turnos. Evita dormirse.")),
         .effect = EFFECT_TERRAIN,
         .power = 0,
         .type = TYPE_ELECTRIC,
@@ -16663,10 +17705,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DAZZLING_GLEAM] =
     {
-        .name = COMPOUND_STRING("Dazzling Gleam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dazzling Gleam"), COMPOUND_STRING("Brillo mágico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Damages foes by emitting\n"
-            "a bright flash."),
+            "a bright flash."), COMPOUND_STRING(
+            "Daña a los enemigos con\n"
+            "una haz de luz brillante.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_FAIRY,
@@ -16684,10 +17728,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CELEBRATE] =
     {
-        .name = COMPOUND_STRING("Celebrate"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Celebrate"), COMPOUND_STRING("Celebración")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Congratulates you on your\n"
-            "special day."),
+            "special day."), COMPOUND_STRING(
+            "Te felicita en tu\n"
+            "cumpleaños.")),
         .effect = EFFECT_CELEBRATE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -16717,10 +17763,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HOLD_HANDS] =
     {
-        .name = COMPOUND_STRING("Hold Hands"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Hold Hands"), COMPOUND_STRING("Manos juntas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user and ally hold hands\n"
-            "making them happy."),
+            "making them happy."), COMPOUND_STRING(
+            "Junta las manos con los\n"
+            "aliados felizmente.")),
         .effect = EFFECT_HOLD_HANDS,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -16747,10 +17795,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BABY_DOLL_EYES] =
     {
-        .name = COMPOUND_STRING("Baby-Doll Eyes"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Baby-Doll Eyes"), COMPOUND_STRING("Ojitos tiernos")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lowers the foe's Attack\n"
-            "before it can move."),
+            "before it can move."), COMPOUND_STRING(
+            "Baja el ataque del enemigo\n"
+            "antes de que se mueva.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_FAIRY,
@@ -16774,10 +17824,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_NUZZLE] =
     {
-        .name = COMPOUND_STRING("Nuzzle"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Nuzzle"), COMPOUND_STRING("Moflete estático")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Rubs its cheeks against\n"
-            "the foe, paralyzing it."),
+            "the foe, paralyzing it."), COMPOUND_STRING(
+            "Frota las mejillas contra\n"
+            "enemigo, paralizándolo.")),
         .effect = EFFECT_HIT,
         .power = 20,
         .type = TYPE_ELECTRIC,
@@ -16800,7 +17852,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HOLD_BACK] =
     {
-        .name = COMPOUND_STRING("Hold Back"),
+        .name = MOD_PICK(COMPOUND_STRING("Hold Back"), COMPOUND_STRING("Clemencia")),
         .description = COMPOUND_STRING(
             "An attack that leaves the\n"
             "foe with at least 1 HP."),
@@ -16822,10 +17874,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_INFESTATION] =
     {
-        .name = COMPOUND_STRING("Infestation"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Infestation"), COMPOUND_STRING("Acoso")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The foe is infested and\n"
-            "attacked for "BINDING_TURNS" turns."),
+            "attacked for "BINDING_TURNS" turns."), COMPOUND_STRING(
+            "Acosa al enemigo y lo ataca\n"
+            ""BINDING_TURNS" turnos.")),
         .effect = EFFECT_HIT,
         .power = 20,
         .type = TYPE_BUG,
@@ -16848,10 +17902,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POWER_UP_PUNCH] =
     {
-        .name = COMPOUND_STRING("Power-Up Punch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Power-Up Punch"), COMPOUND_STRING("Puño incremento")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A hard punch that raises\n"
-            "the user's Attack."),
+            "the user's Attack."), COMPOUND_STRING(
+            "Fuerte puñetazo que sube\n"
+            "el ataque del usuario.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_FIGHTING,
@@ -16877,7 +17933,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_OBLIVION_WING] =
     {
-        .name = COMPOUND_STRING("Oblivion Wing"),
+        .name = MOD_PICK(COMPOUND_STRING("Oblivion Wing"), COMPOUND_STRING("Ala mortífera")),
         .description = COMPOUND_STRING(
             "A wave that absorbs over\n"
             "half the damage inflicted."),
@@ -16903,10 +17959,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_THOUSAND_ARROWS] =
     {
-        .name = COMPOUND_STRING("Thousand Arrows"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Thousand Arrows"), COMPOUND_STRING("Mil flechas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Can hit a Flying foe, then\n"
-            "knocks it to the ground."),
+            "knocks it to the ground."), COMPOUND_STRING(
+            "Puede golpear en el aire\n"
+            "y lanzar contra el suelo.")),
         .effect = EFFECT_SMACK_DOWN,
         .power = 90,
         .type = TYPE_GROUND,
@@ -16928,10 +17986,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_THOUSAND_WAVES] =
     {
-        .name = COMPOUND_STRING("Thousand Waves"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Thousand Waves"), COMPOUND_STRING("Mil temblores")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Those hit by the wave can\n"
-            "no longer escape."),
+            "no longer escape."), COMPOUND_STRING(
+            "No deja escapar a los que\n"
+            "han sido heridos.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_GROUND,
@@ -16954,10 +18014,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LANDS_WRATH] =
     {
-        .name = COMPOUND_STRING("Land's Wrath"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Land's Wrath"), COMPOUND_STRING("Fuerza telúrica")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Gathers the energy of the\n"
-            "land to attack every foe."),
+            "land to attack every foe."), COMPOUND_STRING(
+            "Libera la energía terrestre\n"
+            "para atacar a los enemigos.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_GROUND,
@@ -16976,10 +18038,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LIGHT_OF_RUIN] =
     {
-        .name = COMPOUND_STRING("Light Of Ruin"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Light Of Ruin"), COMPOUND_STRING("Luz aniquiladora")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Fires a great beam of light\n"
-            "that also hurts the user."),
+            "that also hurts the user."), COMPOUND_STRING(
+            "Potente rayo de luz que\n"
+            "también hiere al agresor.")),
         .effect = EFFECT_RECOIL,
         .power = 140,
         .type = TYPE_FAIRY,
@@ -16999,10 +18063,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ORIGIN_PULSE] =
     {
-        .name = COMPOUND_STRING("Origin Pulse"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Origin Pulse"), COMPOUND_STRING("Pulso primigenio")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Beams of glowing blue light\n"
-            "blast both foes."),
+            "blast both foes."), COMPOUND_STRING(
+            "Gran rayo de luz azul que\n"
+            "golpea a ambos enemigos.")),
         .effect = EFFECT_HIT,
         .power = 110,
         .type = TYPE_WATER,
@@ -17022,10 +18088,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PRECIPICE_BLADES] =
     {
-        .name = COMPOUND_STRING("Precipice Blades"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Precipice Blades"), COMPOUND_STRING("Filo del abismo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Fearsome blades of stone\n"
-            "attack both foes."),
+            "attack both foes."), COMPOUND_STRING(
+            "Hojas de piedra que golpean\n"
+            "a ambos enemigos.")),
         .effect = EFFECT_HIT,
         .power = 120,
         .type = TYPE_GROUND,
@@ -17045,7 +18113,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRAGON_ASCENT] =
     {
-        .name = COMPOUND_STRING("Dragon Ascent"),
+        .name = MOD_PICK(COMPOUND_STRING("Dragon Ascent"), COMPOUND_STRING("Ascenso draco")),
         .description = COMPOUND_STRING(
             "Drops out of the sky. This\n"
             "lowers the user's defenses."),
@@ -17074,7 +18142,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HYPERSPACE_FURY] =
     {
-        .name = COMPOUND_STRING("Hyperspace Fury"),
+        .name = MOD_PICK(COMPOUND_STRING("Hyperspace Fury"), COMPOUND_STRING("Cerco dimensión")),
         .description = COMPOUND_STRING(
             "Ignores protection, but\n"
             "lowers the user's Defense."),
@@ -17108,10 +18176,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHORE_UP] =
     {
-        .name = COMPOUND_STRING("Shore Up"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Shore Up"), COMPOUND_STRING("Recogearena")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Restores the user's HP.\n"
-            "More HP in a sandstorm."),
+            "More HP in a sandstorm."), COMPOUND_STRING(
+            "Restaura PS, más si\n"
+            "hay tormenta de arena.")),
         .effect = EFFECT_SHORE_UP,
         .power = 0,
         .type = TYPE_GROUND,
@@ -17138,10 +18208,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FIRST_IMPRESSION] =
     {
-        .name = COMPOUND_STRING("First Impression"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("First Impression"), COMPOUND_STRING("Escaramuza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits hard and first.\n"
-            "Only works first turn."),
+            "Only works first turn."), COMPOUND_STRING(
+            "Golpea primero y fuerte.\n"
+            "Solo para 1{SUPER_ER} turno.")),
         .effect = EFFECT_FIRST_TURN_ONLY,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 100 : 90,
         .type = TYPE_BUG,
@@ -17161,10 +18233,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BANEFUL_BUNKER] =
     {
-        .name = COMPOUND_STRING("Baneful Bunker"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Baneful Bunker"), COMPOUND_STRING("Búnker")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Protects user and poisons\n"
-            "foes on contact."),
+            "foes on contact."), COMPOUND_STRING(
+            "Protege al usuario y\n"
+            "envenena al contacto.")),
         .effect = EFFECT_PROTECT,
         .power = 0,
         .type = TYPE_POISON,
@@ -17192,10 +18266,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPIRIT_SHACKLE] =
     {
-        .name = COMPOUND_STRING("Spirit Shackle"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Spirit Shackle"), COMPOUND_STRING("Puntada sombría")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "After being hit, a foe can\n"
-            "no longer escape."),
+            "no longer escape."), COMPOUND_STRING(
+            "No deja escapar enemigos\n"
+            "que te hayan golpeado.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 90 : 80,
         .type = TYPE_GHOST,
@@ -17217,10 +18293,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DARKEST_LARIAT] =
     {
-        .name = COMPOUND_STRING("Darkest Lariat"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Darkest Lariat"), COMPOUND_STRING("Lariat oscuro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Swings the arms to strike\n"
-            "It ignores stat changes."),
+            "It ignores stat changes."), COMPOUND_STRING(
+            "Golpea e ignora cambios\n"
+            "de estadísticas.")),
         .effect = EFFECT_HIT,
         .power = 85,
         .type = TYPE_DARK,
@@ -17240,10 +18318,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPARKLING_ARIA] =
     {
-        .name = COMPOUND_STRING("Sparkling Aria"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sparkling Aria"), COMPOUND_STRING("Aria burbuja")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sings with bubbles. Cures\n"
-            "burns on contact."),
+            "burns on contact."), COMPOUND_STRING(
+            "Canta con burbujas. Cura\n"
+            "quemaduras al contacto.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_WATER,
@@ -17268,10 +18348,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ICE_HAMMER] =
     {
-        .name = COMPOUND_STRING("Ice Hammer"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Ice Hammer"), COMPOUND_STRING("Martillo hielo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Swings with a heavy fist.\n"
-            "Lowers the user's Speed."),
+            "Lowers the user's Speed."), COMPOUND_STRING(
+            "Golpea con un puñetazo.\n"
+            "Baja velocidad del usuario.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_ICE,
@@ -17296,10 +18378,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLORAL_HEALING] =
     {
-        .name = COMPOUND_STRING("Floral Healing"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Floral Healing"), COMPOUND_STRING("Cura floral")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Restores the target's HP.\n"
-            "More HP on Grassy Terrain."),
+            "More HP on Grassy Terrain."), COMPOUND_STRING(
+            "Restaura PS del objetivo.\n"
+            "Más efectivo sobre hierba.")),
         .effect = EFFECT_HEAL_PULSE,
         .power = 0,
         .type = TYPE_FAIRY,
@@ -17325,10 +18409,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HIGH_HORSEPOWER] =
     {
-        .name = COMPOUND_STRING("High Horsepower"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("High Horsepower"), COMPOUND_STRING("Fuerza equina")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Slams hard into the foe with\n"
-            "its entire body."),
+            "its entire body."), COMPOUND_STRING(
+            "Embiste al enemigo con\n"
+            "todo el cuerpo.")),
         .effect = EFFECT_HIT,
         .power = 95,
         .type = TYPE_GROUND,
@@ -17347,10 +18433,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STRENGTH_SAP] =
     {
-        .name = COMPOUND_STRING("Strength Sap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Strength Sap"), COMPOUND_STRING("Absorbefuerza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Restores HP equal to the\n"
-            "foe's Attack and lowers it."),
+            "foe's Attack and lowers it."), COMPOUND_STRING(
+            "Restaura PS en función del\n"
+            "Ataque enemigo y lo baja.")),
         .effect = EFFECT_STRENGTH_SAP,
         .power = 0,
         .type = TYPE_GRASS,
@@ -17375,10 +18463,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SOLAR_BLADE] =
     {
-        .name = COMPOUND_STRING("Solar Blade"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Solar Blade"), COMPOUND_STRING("Cuchilla solar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Charges first turn, then\n"
-            "chops with a blade of light."),
+            "chops with a blade of light."), COMPOUND_STRING(
+            "Carga 1{SUPER_ER} turno y\n"
+            "corta en el 2º con una hoja.")),
         .effect = EFFECT_SOLAR_BEAM,
         .power = 125,
         .type = TYPE_GRASS,
@@ -17401,10 +18491,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LEAFAGE] =
     {
-        .name = COMPOUND_STRING("Leafage"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Leafage"), COMPOUND_STRING("Follaje")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a flurry of\n"
-            "small leaves."),
+            "small leaves."), COMPOUND_STRING(
+            "Ataca con una ráfaga de\n"
+            "hojas pequeñas.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_GRASS,
@@ -17422,10 +18514,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPOTLIGHT] =
     {
-        .name = COMPOUND_STRING("Spotlight"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Spotlight"), COMPOUND_STRING("Foco")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Makes the foe attack the\n"
-            "spotlighted Pokémon."),
+            "spotlighted Pokémon."), COMPOUND_STRING(
+            "Hace atacar al enemigo\n"
+            "el Pokémon bajo el foco.")),
         .effect = EFFECT_FOLLOW_ME,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -17452,10 +18546,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TOXIC_THREAD] =
     {
-        .name = COMPOUND_STRING("Toxic Thread"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Toxic Thread"), COMPOUND_STRING("Hilo venenoso")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a thread that\n"
-            "poisons and lowers Speed."),
+            "poisons and lowers Speed."), COMPOUND_STRING(
+            "Ataca con un hilo que\n"
+            "envenena y baja velocidad.")),
         .effect = EFFECT_TOXIC_THREAD,
         .power = 0,
         .type = TYPE_POISON,
@@ -17479,10 +18575,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LASER_FOCUS] =
     {
-        .name = COMPOUND_STRING("Laser Focus"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Laser Focus"), COMPOUND_STRING("Aguzar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Guarantees the next move\n"
-            "will be a critical hit."),
+            "will be a critical hit."), COMPOUND_STRING(
+            "Garantiza que el próximo\n"
+            "golpe sea crítico.")),
         .effect = EFFECT_LASER_FOCUS,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -17507,10 +18605,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GEAR_UP] =
     {
-        .name = COMPOUND_STRING("Gear Up"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Gear Up"), COMPOUND_STRING("Piñón auxiliar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Raises the offenses of\n"
-            "those with Plus or Minus."),
+            "those with Plus or Minus."), COMPOUND_STRING(
+            "Sube el poder a los que\n"
+            "tengan Más y Menos.")),
         .effect = EFFECT_STAT_CHANGE_MAGNETIC,
         .power = 0,
         .type = TYPE_STEEL,
@@ -17538,10 +18638,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_THROAT_CHOP] =
     {
-        .name = COMPOUND_STRING("Throat Chop"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Throat Chop"), COMPOUND_STRING("Golpe mordaza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Chops the throat to disable\n"
-            "sound moves for 2 turns."),
+            "sound moves for 2 turns."), COMPOUND_STRING(
+            "Golpea y anula ataques de\n"
+            "sonido por 2 turnos.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_DARK,
@@ -17564,10 +18666,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POLLEN_PUFF] =
     {
-        .name = COMPOUND_STRING("Pollen Puff"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Pollen Puff"), COMPOUND_STRING("Bola de polen")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Explodes on a foe, but\n"
-            "restores ally's HP."),
+            "restores ally's HP."), COMPOUND_STRING(
+            "Causa daño a enemigos.\n"
+            "Restaura PS de aliados.")),
         .effect = EFFECT_HIT_ENEMY_HEAL_ALLY,
         .power = 90,
         .type = TYPE_BUG,
@@ -17590,10 +18694,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ANCHOR_SHOT] =
     {
-        .name = COMPOUND_STRING("Anchor Shot"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Anchor Shot"), COMPOUND_STRING("Anclaje")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Strangles the foe with a\n"
-            "chain. The foe can't escape."),
+            "chain. The foe can't escape."), COMPOUND_STRING(
+            "Estrangula al enemigo con\n"
+            "cadenas. No deja retroceder.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 90 : 80,
         .type = TYPE_STEEL,
@@ -17616,10 +18722,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYCHIC_TERRAIN] =
     {
-        .name = COMPOUND_STRING("Psychic Terrain"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Psychic Terrain"), COMPOUND_STRING("Campo psíquico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The ground turns weird for\n"
-            "5 turns. Blocks priority."),
+            "5 turns. Blocks priority."), COMPOUND_STRING(
+            "Invoca un campo extraño por\n"
+            "5 turnos. Evita prioridad.")),
         .effect = EFFECT_TERRAIN,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -17645,10 +18753,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LUNGE] =
     {
-        .name = COMPOUND_STRING("Lunge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Lunge"), COMPOUND_STRING("Plancha")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lunges at the foe to lower\n"
-            "its Attack stat."),
+            "its Attack stat."), COMPOUND_STRING(
+            "Se lanza contra el enemigo\n"
+            "y baja su ataque.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_BUG,
@@ -17672,10 +18782,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FIRE_LASH] =
     {
-        .name = COMPOUND_STRING("Fire Lash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fire Lash"), COMPOUND_STRING("Látigo ígneo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Whips the foe with fire\n"
-            "lowering its Defense."),
+            "lowering its Defense."), COMPOUND_STRING(
+            "Envuelve al enemigo en\n"
+            "llamas y baja su defensa.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 90 : 80,
         .type = TYPE_FIRE,
@@ -17699,10 +18811,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POWER_TRIP] =
     {
-        .name = COMPOUND_STRING("Power Trip"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Power Trip"), COMPOUND_STRING("Chulería")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Greater power the more the\n"
-            "user's stats are raised."),
+            "user's stats are raised."), COMPOUND_STRING(
+            "A más subida de estadíst.,\n"
+            "del enemigo, más poder.")),
         .effect = EFFECT_STORED_POWER,
         .power = 20,
         .type = TYPE_DARK,
@@ -17721,10 +18835,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BURN_UP] =
     {
-        .name = COMPOUND_STRING("Burn Up"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Burn Up"), COMPOUND_STRING("Llama final")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Burns out the user fully\n"
-            "removing the Fire type."),
+            "removing the Fire type."), COMPOUND_STRING(
+            "Quema por completo al\n"
+            "usaurio. Pierde tipo Fuego.")),
         .effect = EFFECT_FAIL_IF_NOT_ARG_TYPE,
         .power = 130,
         .type = TYPE_FIRE,
@@ -17748,10 +18864,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPEED_SWAP] =
     {
-        .name = COMPOUND_STRING("Speed Swap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Speed Swap"), COMPOUND_STRING("Cambiavelocidad")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Swaps user's Speed with\n"
-            "the target's."),
+            "the target's."), COMPOUND_STRING(
+            "Intercambia la velocidad\n"
+            "con la del objetivo.")),
         .effect = EFFECT_SPEED_SWAP,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -17774,10 +18892,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SMART_STRIKE] =
     {
-        .name = COMPOUND_STRING("Smart Strike"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Smart Strike"), COMPOUND_STRING("Cuerno certero")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits with an accurate\n"
-            "horn that never misses."),
+            "horn that never misses."), COMPOUND_STRING(
+            "Golpea con un cuerno\n"
+            "preciso que nunca falla.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_STEEL,
@@ -17796,10 +18916,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PURIFY] =
     {
-        .name = COMPOUND_STRING("Purify"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Purify"), COMPOUND_STRING("Purificación")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Cures the foe's status\n"
-            "to restore HP."),
+            "to restore HP."), COMPOUND_STRING(
+            "Cura el estado del enemigo\n"
+            "y restaura PS del usuario.")),
         .effect = EFFECT_PURIFY,
         .power = 0,
         .type = TYPE_POISON,
@@ -17825,10 +18947,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_REVELATION_DANCE] =
     {
-        .name = COMPOUND_STRING("Revelation Dance"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Revelation Dance"), COMPOUND_STRING("Danza despertar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Dances with mystical power.\n"
-            "Matches user's first type."),
+            "Matches user's first type."), COMPOUND_STRING(
+            "Baile místico que usa el\n"
+            "1.{SUPER_ER} tipo del usuario.")),
         .effect = EFFECT_REVELATION_DANCE,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 100 : 90,
         .type = TYPE_NORMAL,
@@ -17847,10 +18971,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CORE_ENFORCER] =
     {
-        .name = COMPOUND_STRING("Core Enforcer"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Core Enforcer"), COMPOUND_STRING("Núcleo castigo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits with a ray that\n"
-            "nullifies the foe's Ability."),
+            "nullifies the foe's Ability."), COMPOUND_STRING(
+            "Rayo fulminante que anula\n"
+            "la habilidad del enemigo.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_DRAGON,
@@ -17872,10 +18998,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TROP_KICK] =
     {
-        .name = COMPOUND_STRING("Trop Kick"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Trop Kick"), COMPOUND_STRING("Patada tropical")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An intense kick from the\n"
-            "tropics. Lowers Attack."),
+            "tropics. Lowers Attack."), COMPOUND_STRING(
+            "Patada tropical intensa.\n"
+            "Baja el ataque.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 85 : 70,
         .type = TYPE_GRASS,
@@ -17899,10 +19027,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_INSTRUCT] =
     {
-        .name = COMPOUND_STRING("Instruct"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Instruct"), COMPOUND_STRING("Mandato")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Orders the target to use\n"
-            "its last move again."),
+            "its last move again."), COMPOUND_STRING(
+            "Ordena usar último ataque\n"
+            "de objetivo de nuevo.")),
         .effect = EFFECT_INSTRUCT,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -17928,10 +19058,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BEAK_BLAST] =
     {
-        .name = COMPOUND_STRING("Beak Blast"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Beak Blast"), COMPOUND_STRING("Pico cañón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Heats beak to attack last.\n"
-            "Burns foe on contact."),
+            "Burns foe on contact."), COMPOUND_STRING(
+            "Pico ardiente que ataca último.\n"
+            "Quema si contacta.")),
         .effect = EFFECT_BEAK_BLAST,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 120 : 100,
         .type = TYPE_FLYING,
@@ -17957,10 +19089,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CLANGING_SCALES] =
     {
-        .name = COMPOUND_STRING("Clanging Scales"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Clanging Scales"), COMPOUND_STRING("Fragor escamas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Makes a huge noise to\n"
-            "attack, but lowers Defense."),
+            "attack, but lowers Defense."), COMPOUND_STRING(
+            "Fuerte ruido escamoso que\n"
+            "baja la defensa.")),
         .effect = EFFECT_HIT,
         .power = 110,
         .type = TYPE_DRAGON,
@@ -17985,10 +19119,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRAGON_HAMMER] =
     {
-        .name = COMPOUND_STRING("Dragon Hammer"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dragon Hammer"), COMPOUND_STRING("Martillo dragón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Swings its whole body\n"
-            "like a hammer to damage."),
+            "like a hammer to damage."), COMPOUND_STRING(
+            "Mueve todo el cuerpo para\n"
+            "golpear como un martillo.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 100 : 90,
         .type = TYPE_DRAGON,
@@ -18007,10 +19143,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BRUTAL_SWING] =
     {
-        .name = COMPOUND_STRING("Brutal Swing"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Brutal Swing"), COMPOUND_STRING("Giro vil")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Violently swings around\n"
-            "to hurt everyone nearby."),
+            "to hurt everyone nearby."), COMPOUND_STRING(
+            "Movimiento violento que\n"
+            "golpea todo el alrededor.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_DARK,
@@ -18029,7 +19167,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AURORA_VEIL] =
     {
-        .name = COMPOUND_STRING("Aurora Veil"),
+        .name = MOD_PICK(COMPOUND_STRING("Aurora Veil"), COMPOUND_STRING("Velo aurora")),
         .description = COMPOUND_STRING(
         #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
             "Weakens all attacks, but\n"
@@ -18065,10 +19203,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHELL_TRAP] =
     {
-        .name = COMPOUND_STRING("Shell Trap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Shell Trap"), COMPOUND_STRING("Coraza trampa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sets a shell trap that\n"
-            "damages on contact."),
+            "damages on contact."), COMPOUND_STRING(
+            "Pone una trampa de conchas\n"
+            "que daña al contacto.")),
         .effect = EFFECT_SHELL_TRAP,
         .power = 150,
         .type = TYPE_FIRE,
@@ -18093,10 +19233,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLEUR_CANNON] =
     {
-        .name = COMPOUND_STRING("Fleur Cannon"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fleur Cannon"), COMPOUND_STRING("Cañón floral")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Unleashes a strong beam,\n"
-            "but harshly lowers Sp. Atk."),
+            "but harshly lowers Sp. Atk."), COMPOUND_STRING(
+            "Fuerte rayo que baja\n"
+            "muchísimo ataque especial.")),
         .effect = EFFECT_HIT,
         .power = 130,
         .type = TYPE_FAIRY,
@@ -18120,10 +19262,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYCHIC_FANGS] =
     {
-        .name = COMPOUND_STRING("Psychic Fangs"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Psychic Fangs"), COMPOUND_STRING("Psicocolmillo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Chomps with psychic fangs.\n"
-            "Destroys any barriers."),
+            "Destroys any barriers."), COMPOUND_STRING(
+            "Muerde con colmillos\n"
+            "psíquicos. Destruye barreas.")),
         .effect = EFFECT_HIT,
         .power = 85,
         .type = TYPE_PSYCHIC,
@@ -18147,10 +19291,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STOMPING_TANTRUM] =
     {
-        .name = COMPOUND_STRING("Stomping Tantrum"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Stomping Tantrum"), COMPOUND_STRING("Pataleta")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Power is doubled if the\n"
-            "user's previous move failed."),
+            "user's previous move failed."), COMPOUND_STRING(
+            "Pisa alrededor con furia.\n"
+            "Más poderoso si falló antes.")),
         .effect = EFFECT_STOMPING_TANTRUM,
         .power = 75,
         .type = TYPE_GROUND,
@@ -18170,10 +19316,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHADOW_BONE] =
     {
-        .name = COMPOUND_STRING("Shadow Bone"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Shadow Bone"), COMPOUND_STRING("Hueso sombrío")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Strikes with a haunted\n"
-            "bone. May lower Defense."),
+            "bone. May lower Defense."), COMPOUND_STRING(
+            "Golpea con un hueso maldito.\n"
+            "Puede bajar la defensa.")),
         .effect = EFFECT_HIT,
         .power = 85,
         .type = TYPE_GHOST,
@@ -18196,10 +19344,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ACCELEROCK] =
     {
-        .name = COMPOUND_STRING("Accelerock"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Accelerock"), COMPOUND_STRING("Roca veloz")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits with a high-speed\n"
-            "rock that always goes first."),
+            "rock that always goes first."), COMPOUND_STRING(
+            "Golpea con una roca veloz\n"
+            "que siempre da primero.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_ROCK,
@@ -18218,10 +19368,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LIQUIDATION] =
     {
-        .name = COMPOUND_STRING("Liquidation"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Liquidation"), COMPOUND_STRING("Hidroariete")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Slams the foe with water.\n"
-            "Can lower Defense."),
+            "Can lower Defense."), COMPOUND_STRING(
+            "Golpea al enemigo con agua.\n"
+            "Puede bajar la defensa.")),
         .effect = EFFECT_HIT,
         .power = 85,
         .type = TYPE_WATER,
@@ -18245,10 +19397,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PRISMATIC_LASER] =
     {
-        .name = COMPOUND_STRING("Prismatic Laser"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Prismatic Laser"), COMPOUND_STRING("Láser prisma")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A high power laser that\n"
-            "forces recharge next turn."),
+            "forces recharge next turn."), COMPOUND_STRING(
+            "Poderoso rayo de luz que\n"
+            "te inmoviliza 1 turno.")),
         .effect = EFFECT_HIT,
         .power = 160,
         .type = TYPE_PSYCHIC,
@@ -18270,10 +19424,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPECTRAL_THIEF] =
     {
-        .name = COMPOUND_STRING("Spectral Thief"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Spectral Thief"), COMPOUND_STRING("Robasombra")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Steals the target's stat\n"
-            "boosts, then attacks."),
+            "boosts, then attacks."), COMPOUND_STRING(
+            "Roba cambio de estadística\n"
+            "y luego ataca.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_GHOST,
@@ -18298,10 +19454,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SUNSTEEL_STRIKE] =
     {
-        .name = COMPOUND_STRING("Sunsteel Strike"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sunsteel Strike"), COMPOUND_STRING("Meteoimpacto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A sun-fueled strike that\n"
-            "ignores Abilities."),
+            "ignores Abilities."), COMPOUND_STRING(
+            "Golpe solar que ignora\n"
+            "las habilidades.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_STEEL,
@@ -18322,10 +19480,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MOONGEIST_BEAM] =
     {
-        .name = COMPOUND_STRING("Moongeist Beam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Moongeist Beam"), COMPOUND_STRING("Rayo umbrío")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A moon-powered beam that\n"
-            "ignores Abilities."),
+            "ignores Abilities."), COMPOUND_STRING(
+            "Golpe lunar que ignora\n"
+            "las habilidades.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_GHOST,
@@ -18345,10 +19505,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TEARFUL_LOOK] =
     {
-        .name = COMPOUND_STRING("Tearful Look"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Tearful Look"), COMPOUND_STRING("Ojos llorosos")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user tears up, lowering\n"
-            "Attack and Sp. Atk."),
+            "Attack and Sp. Atk."), COMPOUND_STRING(
+            "El usuario da pena. Baja ataque\n"
+            "y ataque especial del rival.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -18374,10 +19536,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ZING_ZAP] =
     {
-        .name = COMPOUND_STRING("Zing Zap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Zing Zap"), COMPOUND_STRING("Electropunzada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An electrified impact that\n"
-            "can cause flinching."),
+            "can cause flinching."), COMPOUND_STRING(
+            "Impacto eléctrico que puede\n"
+            "hacer retroceder.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_ELECTRIC,
@@ -18400,10 +19564,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_NATURES_MADNESS] =
     {
-        .name = COMPOUND_STRING("Nature's Madness"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Nature's Madness"), COMPOUND_STRING("Furia natural")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Halves the foe's HP with\n"
-            "the power of nature."),
+            "the power of nature."), COMPOUND_STRING(
+            "Reduce a la mitad los PS\n"
+            "del enemigo.")),
         .effect = EFFECT_FIXED_PERCENT_DAMAGE,
         .power = 1,
         .type = TYPE_FAIRY,
@@ -18423,10 +19589,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MULTI_ATTACK] =
     {
-        .name = COMPOUND_STRING("Multi-Attack"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Multi-Attack"), COMPOUND_STRING("Multiataque")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack that changes\n"
-            "with Memories."),
+            "with Memories."), COMPOUND_STRING(
+            "Ataque que varía en función\n"
+            "del disco equipado.")),
         .effect = EFFECT_CHANGE_TYPE_ON_ITEM,
         .power = B_UPDATED_MOVE_DATA >= GEN_8 ? 120 : 90,
         .type = TYPE_NORMAL,
@@ -18446,10 +19614,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MIND_BLOWN] =
     {
-        .name = COMPOUND_STRING("Mind Blown"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mind Blown"), COMPOUND_STRING("Cabeza sorpresa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "It explodes the user's head\n"
-            "to damage everything around."),
+            "to damage everything around."), COMPOUND_STRING(
+            "El usuario explota su cabeza\n"
+            "para dañar todo alrededor.")),
         .effect = EFFECT_MAX_HP_50_RECOIL,
         .power = 150,
         .type = TYPE_FIRE,
@@ -18469,10 +19639,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PLASMA_FISTS] =
     {
-        .name = COMPOUND_STRING("Plasma Fists"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Plasma Fists"), COMPOUND_STRING("Puños plasma")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits with electrical fists.\n"
-            "Normal moves turn Electric."),
+            "Normal moves turn Electric."), COMPOUND_STRING(
+            "Convierte el Tipo Normal\n"
+            "a Elécrico.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_ELECTRIC,
@@ -18496,10 +19668,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PHOTON_GEYSER] =
     {
-        .name = COMPOUND_STRING("Photon Geyser"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Photon Geyser"), COMPOUND_STRING("Géiser fotónico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "User's highest attack stat\n"
-            "determines its category."),
+            "determines its category."), COMPOUND_STRING(
+            "Categoría en función de si ataque\n"
+            "o ataque especial es más alto.")),
         .effect = EFFECT_PHOTON_GEYSER,
         .power = 100,
         .type = TYPE_PSYCHIC,
@@ -18519,7 +19693,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ZIPPY_ZAP] =
     {
-        .name = COMPOUND_STRING("Zippy Zap"),
+        .name = MOD_PICK(COMPOUND_STRING("Zippy Zap"), COMPOUND_STRING("Pikaturbo")),
         .description = COMPOUND_STRING(
         #if B_UPDATED_MOVE_DATA >= GEN_8
             "Electric bursts always go\n"
@@ -18552,10 +19726,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPLISHY_SPLASH] =
     {
-        .name = COMPOUND_STRING("Splishy Splash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Splishy Splash"), COMPOUND_STRING("Salpikasurf")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A huge electrified wave that\n"
-            "may paralyze the foes."),
+            "may paralyze the foes."), COMPOUND_STRING(
+            "Gran onda eléctrica que\n"
+            "puede paralizar al enemigo.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_WATER,
@@ -18575,10 +19751,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLOATY_FALL] =
     {
-        .name = COMPOUND_STRING("Floaty Fall"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Floaty Fall"), COMPOUND_STRING("Pikapicado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Floats in air and dives at\n"
-            "angle. May cause flinching."),
+            "angle. May cause flinching."), COMPOUND_STRING(
+            "Flota y cae en picado.\n"
+            "Puede hacer retroceder.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_FLYING,
@@ -18601,10 +19779,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PIKA_PAPOW] =
     {
-        .name = COMPOUND_STRING("Pika Papow"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Pika Papow"), COMPOUND_STRING("Pikatormenta")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Pikachu's love increases its\n"
-            "power. It never misses."),
+            "power. It never misses."), COMPOUND_STRING(
+            "El amor de Pikachu sube su\n"
+            "poder. Nunca falla.")),
         .effect = EFFECT_RETURN,
         .power = 1,
         .type = TYPE_ELECTRIC,
@@ -18620,7 +19800,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BOUNCY_BUBBLE] =
     {
-        .name = COMPOUND_STRING("Bouncy Bubble"),
+        .name = MOD_PICK(COMPOUND_STRING("Bouncy Bubble"), COMPOUND_STRING("Vapodrenaje")),
         .description = COMPOUND_STRING(
             "Shoots bubbles that absorb\n"
         #if B_UPDATED_MOVE_DATA >= GEN_8
@@ -18648,10 +19828,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BUZZY_BUZZ] =
     {
-        .name = COMPOUND_STRING("Buzzy Buzz"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Buzzy Buzz"), COMPOUND_STRING("Joltioparálisis")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Shoots a jolt of electricity.\n"
-            "This always paralyzes."),
+            "This always paralyzes."), COMPOUND_STRING(
+            "Suelta un chispa eléctrica\n"
+            "que siempre paraliza.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_8 ? 60 : 90,
         .type = TYPE_ELECTRIC,
@@ -18670,10 +19852,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SIZZLY_SLIDE] =
     {
-        .name = COMPOUND_STRING("Sizzly Slide"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sizzly Slide"), COMPOUND_STRING("Flarembestida")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Cloaks in fire and charges.\n"
-            "This always inflicts a burn."),
+            "This always inflicts a burn."), COMPOUND_STRING(
+            "El usuario se envuelve en.\n"
+            "llamas y quema al enemigo.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_8 ? 60 : 90,
         .type = TYPE_FIRE,
@@ -18694,10 +19878,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GLITZY_GLOW] =
     {
-        .name = COMPOUND_STRING("Glitzy Glow"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Glitzy Glow"), COMPOUND_STRING("Espeaura")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Force puts up a wall of light\n"
-            "to weaken special moves."),
+            "to weaken special moves."), COMPOUND_STRING(
+            "Fuerza telequinética que\n"
+            "baja el ataque especial.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_8 ? 80 : 90,
         .type = TYPE_PSYCHIC,
@@ -18717,10 +19903,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BADDY_BAD] =
     {
-        .name = COMPOUND_STRING("Baddy Bad"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Baddy Bad"), COMPOUND_STRING("Umbreozona")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Acts bad and puts up a wall\n"
-            "to weaken physical moves."),
+            "to weaken physical moves."), COMPOUND_STRING(
+            "Ataque maléfico que\n"
+            "baja el ataque.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_8 ? 80 : 90,
         .type = TYPE_DARK,
@@ -18740,10 +19928,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SAPPY_SEED] =
     {
-        .name = COMPOUND_STRING("Sappy Seed"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sappy Seed"), COMPOUND_STRING("Leafitobomba")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A stalk scatters seeds\n"
-            "that drain HP every turn."),
+            "that drain HP every turn."), COMPOUND_STRING(
+            "Esparce semillas que drenan\n"
+            "PS cada turno.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_8 ? 100 : 90,
         .type = TYPE_GRASS,
@@ -18763,10 +19953,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FREEZY_FROST] =
     {
-        .name = COMPOUND_STRING("Freezy Frost"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Freezy Frost"), COMPOUND_STRING("Glaceoprisma")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a crystal.\n"
-            "Eliminates all stat changes."),
+            "Eliminates all stat changes."), COMPOUND_STRING(
+            "Cristal brumoso. Elimina los\n"
+            "cambios de estadísticas.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_8 ? 100 : 90,
         .type = TYPE_ICE,
@@ -18785,10 +19977,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPARKLY_SWIRL] =
     {
-        .name = COMPOUND_STRING("Sparkly Swirl"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sparkly Swirl"), COMPOUND_STRING("Sylveotornado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Wraps foe with a whirlwind of\n"
-            "scent. Heals party's status."),
+            "scent. Heals party's status."), COMPOUND_STRING(
+            "Torbellino aromático. Cura\n"
+            "los estados del equipo.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_8 ? 120 : 90,
         .type = TYPE_FAIRY,
@@ -18808,10 +20002,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_VEEVEE_VOLLEY] =
     {
-        .name = COMPOUND_STRING("Veevee Volley"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Veevee Volley"), COMPOUND_STRING("Eevimpacto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Eevee's love increases its\n"
-            "power. It never misses."),
+            "power. It never misses."), COMPOUND_STRING(
+            "El amor de Eevee sube su\n"
+            "poder. Nunca falla.")),
         .effect = EFFECT_RETURN,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -18828,10 +20024,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DOUBLE_IRON_BASH] =
     {
-        .name = COMPOUND_STRING("Double Iron Bash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Double Iron Bash"), COMPOUND_STRING("Ferropuño doble")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user spins and hits with\n"
-            "its arms. May cause flinch."),
+            "its arms. May cause flinch."), COMPOUND_STRING(
+            "Gira y golpea con brazos.\n"
+            "Puede hacer retroceder.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_STEEL,
@@ -18858,10 +20056,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DYNAMAX_CANNON] =
     {
-        .name = COMPOUND_STRING("Dynamax Cannon"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dynamax Cannon"), COMPOUND_STRING("Cañón Dinamax")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Unleashes core energy.\n"
-            "2x against a Dynamaxed foe."),
+            "2x against a Dynamaxed foe."), COMPOUND_STRING(
+            "Dispara un gran rayo. Daña\n"
+            "el doble a enemigos Dinamax.")),
         .effect = EFFECT_DYNAMAX_DOUBLE_DMG,
         .power = 100,
         .type = TYPE_DRAGON,
@@ -18888,10 +20088,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SNIPE_SHOT] =
     {
-        .name = COMPOUND_STRING("Snipe Shot"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Snipe Shot"), COMPOUND_STRING("Disparo certero")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user ignores effects\n"
-            "that draw in moves."),
+            "that draw in moves."), COMPOUND_STRING(
+            "Ignora los efectos que\n"
+            "atraen movimientos.")),
         .effect = EFFECT_SNIPE_SHOT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 85 : 80,
         .type = TYPE_WATER,
@@ -18910,10 +20112,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_JAW_LOCK] =
     {
-        .name = COMPOUND_STRING("Jaw Lock"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Jaw Lock"), COMPOUND_STRING("Presa maxilar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Prevents the user and\n"
-            "the target from escaping."),
+            "the target from escaping."), COMPOUND_STRING(
+            "Evita escapar al enemigo\n"
+            "y al usuario.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_DARK,
@@ -18936,10 +20140,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STUFF_CHEEKS] =
     {
-        .name = COMPOUND_STRING("Stuff Cheeks"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Stuff Cheeks"), COMPOUND_STRING("Atiborrar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Consumes the user's Berry,\n"
-            "then sharply raises Defense."),
+            "then sharply raises Defense."), COMPOUND_STRING(
+            "El usuario se come la Baya\n"
+            "y sube mucho la defensa.")),
         .effect = EFFECT_STUFF_CHEEKS,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -18964,10 +20170,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_NO_RETREAT] =
     {
-        .name = COMPOUND_STRING("No Retreat"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("No Retreat"), COMPOUND_STRING("Bastión final")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Raises all of the user's\n"
-            "stats but prevents escape."),
+            "stats but prevents escape."), COMPOUND_STRING(
+            "Sube todas las estadísticas\n"
+            "pero no deja escapar.")),
         .effect = EFFECT_NO_RETREAT,
         .power = 0,
         .type = TYPE_FIGHTING,
@@ -18996,10 +20204,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TAR_SHOT] =
     {
-        .name = COMPOUND_STRING("Tar Shot"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Tar Shot"), COMPOUND_STRING("Alquitranazo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lowers the foe's Speed and\n"
-            "makes it weak to Fire."),
+            "makes it weak to Fire."), COMPOUND_STRING(
+            "Baja velocidad del enemigo\n"
+            "y lo hace débil al Fuego.")),
         .effect = EFFECT_TAR_SHOT,
         .power = 0,
         .type = TYPE_ROCK,
@@ -19022,10 +20232,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAGIC_POWDER] =
     {
-        .name = COMPOUND_STRING("Magic Powder"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Magic Powder"), COMPOUND_STRING("Polvo mágico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Magic powder changes the\n"
-            "target into a Psychic-type."),
+            "target into a Psychic-type."), COMPOUND_STRING(
+            "Polvo mágico que cambia el\n"
+            "objetivo a tipo Psíquico.")),
         .effect = EFFECT_OVERWRITE_TYPE,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -19050,10 +20262,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRAGON_DARTS] =
     {
-        .name = COMPOUND_STRING("Dragon Darts"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dragon Darts"), COMPOUND_STRING("Dracoflechas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user attacks twice. Two\n"
-            "targets are hit once each."),
+            "targets are hit once each."), COMPOUND_STRING(
+            "Ataca dos veces. 2 enemigos\n"
+            "son golpeados por separado.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_DRAGON,
@@ -19073,10 +20287,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TEATIME] =
     {
-        .name = COMPOUND_STRING("Teatime"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Teatime"), COMPOUND_STRING("Hora del té")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "All Pokémon have teatime\n"
-            "and eat their Berries."),
+            "and eat their Berries."), COMPOUND_STRING(
+            "Todos los Pokémon se comen\n"
+            "sus Bayas en la hora del té.")),
         .effect = EFFECT_TEATIME,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -19100,10 +20316,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_OCTOLOCK] =
     {
-        .name = COMPOUND_STRING("Octolock"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Octolock"), COMPOUND_STRING("Octopresa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Prevents the foe's escape.\n"
-            "Lowers defenses every turn."),
+            "Lowers defenses every turn."), COMPOUND_STRING(
+            "Atrapa al enemigo. Baja defensa\n"
+            "y defensa especial cada turno.")),
         .effect = EFFECT_OCTOLOCK,
         .power = 0,
         .type = TYPE_FIGHTING,
@@ -19124,10 +20342,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BOLT_BEAK] =
     {
-        .name = COMPOUND_STRING("Bolt Beak"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bolt Beak"), COMPOUND_STRING("Electropico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Power is doubled if the\n"
-            "user moves before the foe."),
+            "user moves before the foe."), COMPOUND_STRING(
+            "Dobla su poder si el usuario\n"
+            "se mueve primero.")),
         .effect = EFFECT_BOLT_BEAK,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 80 : 85,
         .type = TYPE_ELECTRIC,
@@ -19146,10 +20366,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FISHIOUS_REND] =
     {
-        .name = COMPOUND_STRING("Fishious Rend"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fishious Rend"), COMPOUND_STRING("Branquibocado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Power is doubled if the\n"
-            "user moves before the foe."),
+            "user moves before the foe."), COMPOUND_STRING(
+            "Dobla su poder si el usuario\n"
+            "se mueve primero.")),
         .effect = EFFECT_BOLT_BEAK,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 80 : 85,
         .type = TYPE_WATER,
@@ -19169,10 +20391,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_COURT_CHANGE] =
     {
-        .name = COMPOUND_STRING("Court Change"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Court Change"), COMPOUND_STRING("Cambio de cancha")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user swaps effects on\n"
-            "either side of the field."),
+            "either side of the field."), COMPOUND_STRING(
+            "Intercambia los efectos\n"
+            "en cada lado del campo.")),
         .effect = EFFECT_COURT_CHANGE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -19194,10 +20418,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CLANGOROUS_SOUL] =
     {
-        .name = COMPOUND_STRING("Clangorous Soul"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Clangorous Soul"), COMPOUND_STRING("Estruendo escama")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user uses some of its\n"
-            "HP to raise all its stats."),
+            "HP to raise all its stats."), COMPOUND_STRING(
+            "Usa algunos PS para subir\n"
+            "todas las estadísticas.")),
         .effect = EFFECT_CLANGOROUS_SOUL,
         .power = 0,
         .type = TYPE_DRAGON,
@@ -19229,10 +20455,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BODY_PRESS] =
     {
-        .name = COMPOUND_STRING("Body Press"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Body Press"), COMPOUND_STRING("Plancha corporal")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Does more damage the\n"
-            "higher the user's Defense."),
+            "higher the user's Defense."), COMPOUND_STRING(
+            "Hace más daño en función\n"
+            "de la defensa rival.")),
         .effect = EFFECT_BODY_PRESS,
         .power = 80,
         .type = TYPE_FIGHTING,
@@ -19253,10 +20481,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DECORATE] =
     {
-        .name = COMPOUND_STRING("Decorate"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Decorate"), COMPOUND_STRING("Decoración")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user sharply raises the\n"
-            "target's Attack and Sp. Atk."),
+            "target's Attack and Sp. Atk."), COMPOUND_STRING(
+            "Sube muchísimo ataque y\n"
+            "ataque especial del objetivo.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_FAIRY,
@@ -19282,10 +20512,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRUM_BEATING] =
     {
-        .name = COMPOUND_STRING("Drum Beating"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Drum Beating"), COMPOUND_STRING("Batería asalto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Plays a drum to attack.\n"
-            "The foe's Speed is lowered."),
+            "The foe's Speed is lowered."), COMPOUND_STRING(
+            "Toca la batería y ataca.\n"
+            "Baja velocidad del enemigo.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_GRASS,
@@ -19309,10 +20541,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SNAP_TRAP] =
     {
-        .name = COMPOUND_STRING("Snap Trap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Snap Trap"), COMPOUND_STRING("Cepo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Snares the target in a snap\n"
-            "trap for four to five turns."),
+            "trap for four to five turns."), COMPOUND_STRING(
+            "Atrapa al objetivo en una\n"
+            "trampa durante 4 o 5 turnos.")),
         .effect = EFFECT_HIT,
         .power = 35,
         .type = B_UPDATED_MOVE_TYPES >= GEN_CHAMPIONS ? TYPE_STEEL : TYPE_GRASS,
@@ -19337,10 +20571,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PYRO_BALL] =
     {
-        .name = COMPOUND_STRING("Pyro Ball"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Pyro Ball"), COMPOUND_STRING("Balón ígneo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Launches a fiery ball at the\n"
-            "target. It may cause a burn."),
+            "target. It may cause a burn."), COMPOUND_STRING(
+            "Lanza un balón ardiente al\n"
+            "objetivo. Puede quemar.")),
         .effect = EFFECT_HIT,
         .power = 120,
         .type = TYPE_FIRE,
@@ -19365,10 +20601,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BEHEMOTH_BLADE] =
     {
-        .name = COMPOUND_STRING("Behemoth Blade"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Behemoth Blade"), COMPOUND_STRING("Tajo supremo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Strikes as a sword. Deals 2x\n"
-            "damage to a Dynamaxed foe."),
+            "damage to a Dynamaxed foe."), COMPOUND_STRING(
+            "Un gran espadazo. Daña\n"
+            "el doble a enemigos Dinamax.")),
         .effect = EFFECT_DYNAMAX_DOUBLE_DMG,
         .power = 100,
         .type = TYPE_STEEL,
@@ -19392,10 +20630,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BEHEMOTH_BASH] =
     {
-        .name = COMPOUND_STRING("Behemoth Bash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Behemoth Bash"), COMPOUND_STRING("Embate supremo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks as a shield. Deals 2x\n"
-            "damage to a Dynamaxed foe."),
+            "damage to a Dynamaxed foe."), COMPOUND_STRING(
+            "Golpe de escudo. Daña\n"
+            "el doble a enemigos Dinamax.")),
         .effect = EFFECT_DYNAMAX_DOUBLE_DMG,
         .power = 100,
         .type = TYPE_STEEL,
@@ -19418,10 +20658,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AURA_WHEEL] =
     {
-        .name = COMPOUND_STRING("Aura Wheel"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Aura Wheel"), COMPOUND_STRING("Rueda aural")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Raises Speed to attack. The\n"
-            "Type is based on its form."),
+            "Type is based on its form."), COMPOUND_STRING(
+            "Sube la velocidad si golpea.\n"
+            "Su tipo varía según la forma.")),
         .effect = EFFECT_AURA_WHEEL,
         .power = 110,
         .type = TYPE_ELECTRIC,
@@ -19446,10 +20688,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BREAKING_SWIPE] =
     {
-        .name = COMPOUND_STRING("Breaking Swipe"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Breaking Swipe"), COMPOUND_STRING("Vastoimpacto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Swings its tail and attacks.\n"
-            "This lowers Attack stats."),
+            "This lowers Attack stats."), COMPOUND_STRING(
+            "Agita la cola para atacar.\n"
+            "Baja ataque de los heridos.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_DRAGON,
@@ -19474,10 +20718,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BRANCH_POKE] =
     {
-        .name = COMPOUND_STRING("Branch Poke"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Branch Poke"), COMPOUND_STRING("Punzada rama")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user pokes the target\n"
-            "with a pointed branch."),
+            "with a pointed branch."), COMPOUND_STRING(
+            "Golpea con una rama\n"
+            "puntiaguda.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_GRASS,
@@ -19497,10 +20743,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_OVERDRIVE] =
     {
-        .name = COMPOUND_STRING("Overdrive"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Overdrive"), COMPOUND_STRING("Amplificador")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user twangs its guitar,\n"
-            "causing strong vibrations."),
+            "causing strong vibrations."), COMPOUND_STRING(
+            "Toca la guitarra causando\n"
+            "fuertes vibraciones.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_ELECTRIC,
@@ -19521,10 +20769,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_APPLE_ACID] =
     {
-        .name = COMPOUND_STRING("Apple Acid"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Apple Acid"), COMPOUND_STRING("Ácido málico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with tart apple acid\n"
-            "to lower the foe's Sp. Def."),
+            "to lower the foe's Sp. Def."), COMPOUND_STRING(
+            "Ácido de manzana que baja defensa\n"
+            "especial del enemigo.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 90 : 80,
         .type = TYPE_GRASS,
@@ -19548,10 +20798,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GRAV_APPLE] =
     {
-        .name = COMPOUND_STRING("Grav Apple"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Grav Apple"), COMPOUND_STRING("Fuerza G")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Drops an apple from above.\n"
-            "Lowers the foe's Defense."),
+            "Lowers the foe's Defense."), COMPOUND_STRING(
+            "Deja caer una manzana que\n"
+            "la defensa del enemigo.")),
         .effect = EFFECT_GRAV_APPLE,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 90 : 80,
         .type = TYPE_GRASS,
@@ -19575,10 +20827,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPIRIT_BREAK] =
     {
-        .name = COMPOUND_STRING("Spirit Break"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Spirit Break"), COMPOUND_STRING("Choque anímico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with spirit-breaking\n"
-            "force. Lowers Sp. Atk."),
+            "force. Lowers Sp. Atk."), COMPOUND_STRING(
+            "Fuerza rompeespíritus. Baja\n"
+            "ataque especial rival.")),
         .effect = EFFECT_HIT,
         .power = 75,
         .type = TYPE_FAIRY,
@@ -19603,10 +20857,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STRANGE_STEAM] =
     {
-        .name = COMPOUND_STRING("Strange Steam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Strange Steam"), COMPOUND_STRING("Cautivapor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Emits a strange steam to\n"
-            "potentially confuse the foe."),
+            "potentially confuse the foe."), COMPOUND_STRING(
+            "Emite un vapor extraño\n"
+            "que confunde al enemigo.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_FAIRY,
@@ -19629,10 +20885,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LIFE_DEW] =
     {
-        .name = COMPOUND_STRING("Life Dew"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Life Dew"), COMPOUND_STRING("Gota vital")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Scatters water to restore\n"
-            "the HP of itself and allies."),
+            "the HP of itself and allies."), COMPOUND_STRING(
+            "Esparce agua para restaurar\n"
+            "PS propios y de aliados.")),
         .effect = EFFECT_LIFE_DEW,
         .power = 0,
         .type = TYPE_WATER,
@@ -19660,10 +20918,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_OBSTRUCT] =
     {
-        .name = COMPOUND_STRING("Obstruct"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Obstruct"), COMPOUND_STRING("Obstrucción")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Protects itself, harshly\n"
-            "lowering Defense on contact."),
+            "lowering Defense on contact."), COMPOUND_STRING(
+            "Protege y baja muchísimo la\n"
+            "defensa al contacto.")),
         .effect = EFFECT_PROTECT,
         .power = 0,
         .type = TYPE_DARK,
@@ -19689,10 +20949,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FALSE_SURRENDER] =
     {
-        .name = COMPOUND_STRING("False Surrender"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("False Surrender"), COMPOUND_STRING("Irreverencia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Bows to stab the foe\n"
-            "with hair. It never misses."),
+            "with hair. It never misses."), COMPOUND_STRING(
+            "Se inclina y apuñala al\n"
+            "enemigo. Nunca falla.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_DARK,
@@ -19712,10 +20974,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_METEOR_ASSAULT] =
     {
-        .name = COMPOUND_STRING("Meteor Assault"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Meteor Assault"), COMPOUND_STRING("Asalto estelar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with a thick leek.\n"
-            "The user must then rest."),
+            "The user must then rest."), COMPOUND_STRING(
+            "Ataca con un puerro grueso.\n"
+            "Te inmoviliza 1 turno.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 170 : 150,
         .type = TYPE_FIGHTING,
@@ -19739,10 +21003,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ETERNABEAM] =
     {
-        .name = COMPOUND_STRING("Eternabeam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Eternabeam"), COMPOUND_STRING("Rayo infinito")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Eternatus' strongest move.\n"
-            "The user rests next turn."),
+            "The user rests next turn."), COMPOUND_STRING(
+            "Ataque muy poderoso.\n"
+            "Te inmoviliza 1 turno.")),
         .effect = EFFECT_HIT,
         .power = 160,
         .type = TYPE_DRAGON,
@@ -19765,10 +21031,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STEEL_BEAM] =
     {
-        .name = COMPOUND_STRING("Steel Beam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Steel Beam"), COMPOUND_STRING("Metaláser")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Fires a beam of steel from\n"
-            "its body. It hurts the user."),
+            "its body. It hurts the user."), COMPOUND_STRING(
+            "Lanza un rayo ardiente que\n"
+            "también hiere al agresor.")),
         .effect = EFFECT_MAX_HP_50_RECOIL,
         .power = 140,
         .type = TYPE_STEEL,
@@ -19787,10 +21055,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_EXPANDING_FORCE] =
     {
-        .name = COMPOUND_STRING("Expanding Force"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Expanding Force"), COMPOUND_STRING("Vasta fuerza")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Power goes up and damages\n"
-            "all foes on Psychic Terrain."),
+            "all foes on Psychic Terrain."), COMPOUND_STRING(
+            "En Campo Psíquico golpea\n"
+            "más fuerte y a todos.")),
         .effect = EFFECT_TERRAIN_BOOST,
         .power = 80,
         .type = TYPE_PSYCHIC,
@@ -19814,10 +21084,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STEEL_ROLLER] =
     {
-        .name = COMPOUND_STRING("Steel Roller"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Steel Roller"), COMPOUND_STRING("Allanador férreo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Destroys terrain. Fails if\n"
-            "ground isn't terrain."),
+            "ground isn't terrain."), COMPOUND_STRING(
+            "Destruye el campo. Falla si\n"
+            "no hay un campo activo.")),
         .effect = EFFECT_STEEL_ROLLER,
         .power = 130,
         .type = TYPE_STEEL,
@@ -19837,10 +21109,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SCALE_SHOT] =
     {
-        .name = COMPOUND_STRING("Scale Shot"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Scale Shot"), COMPOUND_STRING("Ráfaga escamas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Shoots scales 2 to 5 times.\n"
-            "Ups Speed, lowers Defense."),
+            "Ups Speed, lowers Defense."), COMPOUND_STRING(
+            "Lanza escamas para subir\n"
+            "velocidad, pero baja defensa.")),
         .effect = EFFECT_SCALE_SHOT,
         .power = 25,
         .type = TYPE_DRAGON,
@@ -19859,10 +21133,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_METEOR_BEAM] =
     {
-        .name = COMPOUND_STRING("Meteor Beam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Meteor Beam"), COMPOUND_STRING("Rayo meteórico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A 2-turn move that raises\n"
-            "Sp. Atk before attacking."),
+            "Sp. Atk before attacking."), COMPOUND_STRING(
+            "Ataque de 2 turnos que sube\n"
+            "ataque especial antes de atacar.")),
         .effect = EFFECT_TWO_TURNS_ATTACK,
         .power = 120,
         .type = TYPE_ROCK,
@@ -19889,10 +21165,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHELL_SIDE_ARM] =
     {
-        .name = COMPOUND_STRING("Shell Side Arm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Shell Side Arm"), COMPOUND_STRING("Moluscañón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Deals better of physical and\n"
-            "special damage. May poison."),
+            "special damage. May poison."), COMPOUND_STRING(
+            "Usa el poder ofensivo más\n"
+            "grande. Puede envenenar.")),
         .effect = EFFECT_SHELL_SIDE_ARM,
         .power = 90,
         .type = TYPE_POISON,
@@ -19914,10 +21192,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MISTY_EXPLOSION] =
     {
-        .name = COMPOUND_STRING("Misty Explosion"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Misty Explosion"), COMPOUND_STRING("Bruma explosiva")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hit everything and faint.\n"
-            "Powers up on Misty Terrain."),
+            "Powers up on Misty Terrain."), COMPOUND_STRING(
+            "Golpea a todo y se debilita.\n"
+            "Más fuerte en Campo Niebla.")),
         .effect = EFFECT_TERRAIN_BOOST,
         .power = 100,
         .type = TYPE_FAIRY,
@@ -19942,10 +21222,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GRASSY_GLIDE] =
     {
-        .name = COMPOUND_STRING("Grassy Glide"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Grassy Glide"), COMPOUND_STRING("Fitoimpulso")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Gliding on ground, hits. Goes\n"
-            "first on Grassy Terrain."),
+            "first on Grassy Terrain."), COMPOUND_STRING(
+            "Se desliza y golpea. Va\n"
+            "primero en Campo de Hierba.")),
         .effect = EFFECT_GRASSY_GLIDE,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 55 : 70,
         .type = TYPE_GRASS,
@@ -19965,10 +21247,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RISING_VOLTAGE] =
     {
-        .name = COMPOUND_STRING("Rising Voltage"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rising Voltage"), COMPOUND_STRING("Alto voltaje")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "This move's power doubles\n"
-            "when on Electric Terrain."),
+            "when on Electric Terrain."), COMPOUND_STRING(
+            "En Campo eléctrico su\n"
+            "potencia se duplica.")),
         .effect = EFFECT_TERRAIN_BOOST,
         .power = 70,
         .type = TYPE_ELECTRIC,
@@ -19991,10 +21275,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TERRAIN_PULSE] =
     {
-        .name = COMPOUND_STRING("Terrain Pulse"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Terrain Pulse"), COMPOUND_STRING("Pulso campo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Type and power changes\n"
-            "depending on the terrain."),
+            "depending on the terrain."), COMPOUND_STRING(
+            "Su poder y tipo varía en\n"
+            "función del campo activo.")),
         .effect = EFFECT_TERRAIN_PULSE,
         .power = 50,
         .type = TYPE_NORMAL,
@@ -20013,10 +21299,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SKITTER_SMACK] =
     {
-        .name = COMPOUND_STRING("Skitter Smack"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Skitter Smack"), COMPOUND_STRING("Golpe rastrero")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "User skitters behind foe to\n"
-            "attack. Lowers foe's Sp. Atk."),
+            "attack. Lowers foe's Sp. Atk."), COMPOUND_STRING(
+            "Se desliza por detrás.\n"
+            "Baja ataque especial rival.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_BUG,
@@ -20040,10 +21328,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BURNING_JEALOUSY] =
     {
-        .name = COMPOUND_STRING("Burning Jealousy"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Burning Jealousy"), COMPOUND_STRING("Envidia ardiente")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Foes that have stats upped\n"
-            "during the turn get burned."),
+            "during the turn get burned."), COMPOUND_STRING(
+            "Quema a los enemigos con\n"
+            "estadísticas potenciadas.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_FIRE,
@@ -20066,10 +21356,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LASH_OUT] =
     {
-        .name = COMPOUND_STRING("Lash Out"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Lash Out"), COMPOUND_STRING("Desahogo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "If user's stats were lowered\n"
-            "this turn, power is doubled."),
+            "this turn, power is doubled."), COMPOUND_STRING(
+            "Su poder se duplica si bajan\n"
+            "estadísticas ese turno.")),
         .effect = EFFECT_LASH_OUT,
         .power = 75,
         .type = TYPE_DARK,
@@ -20089,9 +21381,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_POLTERGEIST] =
     {
         .name = COMPOUND_STRING("Poltergeist"),
-        .description = COMPOUND_STRING(
+        .description = MOD_PICK(COMPOUND_STRING(
             "Control foe's item to attack.\n"
-            "Fails if foe has no item."),
+            "Fails if foe has no item."), COMPOUND_STRING(
+            "Controla el objeto del\n"
+            "enemigo y lo ataca con él.")),
         .effect = EFFECT_POLTERGEIST,
         .power = 110,
         .type = TYPE_GHOST,
@@ -20113,10 +21407,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CORROSIVE_GAS] =
     {
-        .name = COMPOUND_STRING("Corrosive Gas"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Corrosive Gas"), COMPOUND_STRING("Gas corrosivo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Highly acidic gas melts items\n"
-            "held by surrounding Pokémon."),
+            "held by surrounding Pokémon."), COMPOUND_STRING(
+            "Gas corrosivo que derrite\n"
+            "todos los objetos equipados.")),
         .effect = EFFECT_CORROSIVE_GAS,
         .power = 0,
         .type = TYPE_POISON,
@@ -20138,10 +21434,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_COACHING] =
     {
-        .name = COMPOUND_STRING("Coaching"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Coaching"), COMPOUND_STRING("Motivación")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Properly coaches allies to\n"
-            "up their Attack and Defense."),
+            "up their Attack and Defense."), COMPOUND_STRING(
+            "Aconseja a los aliados para\n"
+            "subir su ataque y defensa.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_FIGHTING,
@@ -20167,10 +21465,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLIP_TURN] =
     {
-        .name = COMPOUND_STRING("Flip Turn"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Flip Turn"), COMPOUND_STRING("Viraje")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks and rushes back to\n"
-            "switch with a party Pokémon."),
+            "switch with a party Pokémon."), COMPOUND_STRING(
+            "Ataca y corre para cambiarse\n"
+            "con otro Pokémon del equipo.")),
         .effect = EFFECT_HIT_ESCAPE,
         .power = 60,
         .type = TYPE_WATER,
@@ -20189,10 +21489,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TRIPLE_AXEL] =
     {
-        .name = COMPOUND_STRING("Triple Axel"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Triple Axel"), COMPOUND_STRING("Hacha triple")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A 3-kick attack that gets\n"
-            "more powerful with each hit."),
+            "more powerful with each hit."), COMPOUND_STRING(
+            "3 patadas que se vuelven\n"
+            "más poderosas en cada golpe.")),
         .effect = EFFECT_TRIPLE_KICK,
         .power = 20,
         .type = TYPE_ICE,
@@ -20212,10 +21514,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DUAL_WINGBEAT] =
     {
-        .name = COMPOUND_STRING("Dual Wingbeat"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dual Wingbeat"), COMPOUND_STRING("Ala bis")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "User slams the target with\n"
-            "wings and hits twice in a row."),
+            "wings and hits twice in a row."), COMPOUND_STRING(
+            "Golpea con las alas dos\n"
+            "veces seguidas.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_FLYING,
@@ -20235,10 +21539,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SCORCHING_SANDS] =
     {
-        .name = COMPOUND_STRING("Scorching Sands"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Scorching Sands"), COMPOUND_STRING("Arenas ardientes")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Throws scorching sand at\n"
-            "the target. May leave a burn."),
+            "the target. May leave a burn."), COMPOUND_STRING(
+            "Lanza arena ardiente al\n"
+            "objetivo. Puede quemar.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_GROUND,
@@ -20261,10 +21567,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_JUNGLE_HEALING] =
     {
-        .name = COMPOUND_STRING("Jungle Healing"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Jungle Healing"), COMPOUND_STRING("Cura selvática")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Heals HP and status of\n"
-            "itself and allies in battle."),
+            "itself and allies in battle."), COMPOUND_STRING(
+            "Restaura PS y estados de sí\n"
+            "mismo y de los aliados.")),
         .effect = EFFECT_JUNGLE_HEALING,
         .power = 0,
         .type = TYPE_GRASS,
@@ -20294,10 +21602,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WICKED_BLOW] =
     {
-        .name = COMPOUND_STRING("Wicked Blow"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Wicked Blow"), COMPOUND_STRING("Golpe oscuro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Mastering the Dark style,\n"
-            "strikes with a critical hit."),
+            "strikes with a critical hit."), COMPOUND_STRING(
+            "Golpe oscuro que siempre\n"
+            "causa un golpe crítico.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 75 : 80,
         .type = TYPE_DARK,
@@ -20319,10 +21629,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SURGING_STRIKES] =
     {
-        .name = COMPOUND_STRING("Surging Strikes"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Surging Strikes"), COMPOUND_STRING("Azote torrencial")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Mastering the Water style,\n"
-            "strikes with 3 critical hits."),
+            "strikes with 3 critical hits."), COMPOUND_STRING(
+            "3 azotes torrenciales que\n"
+            "siempre son golpes críticos.")),
         .effect = EFFECT_HIT,
         .power = 25,
         .type = TYPE_WATER,
@@ -20345,10 +21657,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_THUNDER_CAGE] =
     {
-        .name = COMPOUND_STRING("Thunder Cage"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Thunder Cage"), COMPOUND_STRING("Electrojaula")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Traps the foe in a cage of\n"
-            "electricity for "BINDING_TURNS" turns."),
+            "electricity for "BINDING_TURNS" turns."), COMPOUND_STRING(
+            "Encierra en una jaula\n"
+            "eléctrica "BINDING_TURNS" turnos.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_ELECTRIC,
@@ -20371,10 +21685,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRAGON_ENERGY] =
     {
-        .name = COMPOUND_STRING("Dragon Energy"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dragon Energy"), COMPOUND_STRING("Dracoenergía")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The higher the user's HP,\n"
-            "the more damage caused."),
+            "the more damage caused."), COMPOUND_STRING(
+            "Causa más daño si el\n"
+            "usuario tiene más PS.")),
         .effect = EFFECT_POWER_BASED_ON_USER_HP,
         .power = 150,
         .type = TYPE_DRAGON,
@@ -20393,7 +21709,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FREEZING_GLARE] =
     {
-        .name = COMPOUND_STRING("Freezing Glare"),
+        .name = MOD_PICK(COMPOUND_STRING("Freezing Glare"), COMPOUND_STRING("Mirada heladora")),
         .description = COMPOUND_STRING(
             "Shoots psychic power from\n"
         #if B_USE_FROSTBITE
@@ -20423,10 +21739,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FIERY_WRATH] =
     {
-        .name = COMPOUND_STRING("Fiery Wrath"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fiery Wrath"), COMPOUND_STRING("Furia candente")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An attack fueled by your\n"
-            "wrath. May cause flinching."),
+            "wrath. May cause flinching."), COMPOUND_STRING(
+            "Ataque lleno de furia que\n"
+            "puede hacer retroceder.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_DARK,
@@ -20449,10 +21767,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_THUNDEROUS_KICK] =
     {
-        .name = COMPOUND_STRING("Thunderous Kick"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Thunderous Kick"), COMPOUND_STRING("Patada relámpago")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Uses a lightning-like kick\n"
-            "to hit. Lowers foe's Defense."),
+            "to hit. Lowers foe's Defense."), COMPOUND_STRING(
+            "Patada imbuida en rayos.\n"
+            "Baja defensa del enemigo.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_FIGHTING,
@@ -20477,10 +21797,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GLACIAL_LANCE] =
     {
-        .name = COMPOUND_STRING("Glacial Lance"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Glacial Lance"), COMPOUND_STRING("Lanza glacial")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hurls a blizzard-cloaked\n"
-            "icicle lance at foes."),
+            "icicle lance at foes."), COMPOUND_STRING(
+            "Ensarta con una lanza llena\n"
+            "de carámbanos al enemigo.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 120 : 130,
         .type = TYPE_ICE,
@@ -20499,10 +21821,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ASTRAL_BARRAGE] =
     {
-        .name = COMPOUND_STRING("Astral Barrage"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Astral Barrage"), COMPOUND_STRING("Orbes espectro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sends a frightful amount\n"
-            "of small ghosts at foes."),
+            "of small ghosts at foes."), COMPOUND_STRING(
+            "Envía espíritus para\n"
+            "golpear al enemigo.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 110 : 120,
         .type = TYPE_GHOST,
@@ -20521,10 +21845,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_EERIE_SPELL] =
     {
-        .name = COMPOUND_STRING("Eerie Spell"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Eerie Spell"), COMPOUND_STRING("Conjuro funesto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Attacks with psychic power.\n"
-            "Foe's last move has 3 PP cut."),
+            "Foe's last move has 3 PP cut."), COMPOUND_STRING(
+            "Ataque psíquico que quita\n"
+            "3 PP del último movimiento.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_PSYCHIC,
@@ -20548,10 +21874,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DIRE_CLAW] =
     {
-        .name = COMPOUND_STRING("Dire Claw"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dire Claw"), COMPOUND_STRING("Garra nociva")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "High critical-hit ratio. May\n"
-            "paralyze, poison or sleep."),
+            "paralyze, poison or sleep."), COMPOUND_STRING(
+            "Alta probabilidad crítica.\n"
+            "Paraliza, envenena o duerme.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 80 : 60,
         .type = TYPE_POISON,
@@ -20572,10 +21900,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYSHIELD_BASH] =
     {
-        .name = COMPOUND_STRING("Psyshield Bash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Psyshield Bash"), COMPOUND_STRING("Asalto barrera")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits a foe with psychic\n"
-            "energy. May raise Defense."),
+            "energy. May raise Defense."), COMPOUND_STRING(
+            "Golpea con fuerza psíquica.\n"
+            "Puede subir la defensa.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 90 : 70,
         .type = TYPE_PSYCHIC,
@@ -20596,10 +21926,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POWER_SHIFT] =
     {
-        .name = COMPOUND_STRING("Power Shift"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Power Shift"), COMPOUND_STRING("Cambiapoder")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user swaps its Attack\n"
-            "and Defense stats."),
+            "and Defense stats."), COMPOUND_STRING(
+            "Intercambia tus estadísticas\n"
+            "de ataque y defensa.")),
         .effect = EFFECT_POWER_TRICK,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -20620,9 +21952,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_STONE_AXE] =
     {
-        .name = COMPOUND_STRING("Stone Axe"),
-        .description = COMPOUND_STRING(
-            "Leaves stones under the foe."),
+        .name = MOD_PICK(COMPOUND_STRING("Stone Axe"), COMPOUND_STRING("Hachazo pétreo")),
+        .description = MOD_PICK(COMPOUND_STRING(
+            "Leaves stones under the foe."), COMPOUND_STRING(
+            "Alta probabilidad crítico.\n"
+            "Pone Trampa rocas.")),
         .effect = EFFECT_STONE_AXE,
         .power = 65,
         .type = TYPE_ROCK,
@@ -20641,10 +21975,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPRINGTIDE_STORM] =
     {
-        .name = COMPOUND_STRING("Springtide Storm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Springtide Storm"), COMPOUND_STRING("Ciclón primavera")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Wraps a foe in fierce winds.\n"
-            "Varies with the user's form."),
+            "Varies with the user's form."), COMPOUND_STRING(
+            "Envuelve a rival en viento feroz.\n"
+            "Varía según forma de usuario.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 100 : 95,
         .type = TYPE_FAIRY,
@@ -20665,10 +22001,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MYSTICAL_POWER] =
     {
-        .name = COMPOUND_STRING("Mystical Power"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mystical Power"), COMPOUND_STRING("Poder místico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A mysterious power strikes,\n"
-            "raising the user's Sp. Atk."),
+            "raising the user's Sp. Atk."), COMPOUND_STRING(
+            "Poder misterioso golpea,\n"
+            "aumentando ataque especial.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_PSYCHIC,
@@ -20688,10 +22026,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RAGING_FURY] =
     {
-        .name = COMPOUND_STRING("Raging Fury"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Raging Fury"), COMPOUND_STRING("Erupción de ira")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A rampage of 2 to 3 turns\n"
-            "that confuses the user."),
+            "that confuses the user."), COMPOUND_STRING(
+            "Alboroto de 2 a 3 turnos que\n"
+            "confunde al usuario.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 120 : 90,
         .type = TYPE_FIRE,
@@ -20713,10 +22053,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WAVE_CRASH] =
     {
-        .name = COMPOUND_STRING("Wave Crash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Wave Crash"), COMPOUND_STRING("Envite acuático")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A slam shrouded in water.\n"
-            "It also hurts the user."),
+            "It also hurts the user."), COMPOUND_STRING(
+            "Golpe envuelto en agua que\n"
+            "también perjudica a usuario.")),
         .effect = EFFECT_RECOIL,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 120 : 75,
         .type = TYPE_WATER,
@@ -20736,10 +22078,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CHLOROBLAST] =
     {
-        .name = COMPOUND_STRING("Chloroblast"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Chloroblast"), COMPOUND_STRING("Clorofiláser")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A user-hurting blast of\n"
-            "amassed chlorophyll."),
+            "amassed chlorophyll."), COMPOUND_STRING(
+            "Explosión de clorofila acumulada.\n"
+            "que daña al usuario.")),
         .effect = EFFECT_CHLOROBLAST,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 150 : 120,
         .type = TYPE_GRASS,
@@ -20753,10 +22097,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MOUNTAIN_GALE] =
     {
-        .name = COMPOUND_STRING("Mountain Gale"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mountain Gale"), COMPOUND_STRING("Viento carámbano")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Giant chunks of ice damage\n"
-            "the foe. It may flinch."),
+            "the foe. It may flinch."), COMPOUND_STRING(
+            "Trozos gigantes de hielo dañan.\n"
+            "al enemigo y pueden retroceder.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 120 : 100,
         .type = TYPE_ICE,
@@ -20774,10 +22120,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_VICTORY_DANCE] =
     {
-        .name = COMPOUND_STRING("Victory Dance"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Victory Dance"), COMPOUND_STRING("Danza triunfal")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Dances to raise Attack,\n"
-            "Defense and Speed."),
+            "Defense and Speed."), COMPOUND_STRING(
+            "Baile para subir ataque, defensa.\n"
+            "y velocidad.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_FIGHTING,
@@ -20804,10 +22152,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HEADLONG_RUSH] =
     {
-        .name = COMPOUND_STRING("Headlong Rush"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Headlong Rush"), COMPOUND_STRING("Arremetida")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A full-body tackle. Lowers\n"
-            "the user's defensive stats."),
+            "the user's defensive stats."), COMPOUND_STRING(
+            "Golpe con un placaje de cuerpo.\n"
+            "completo que reduce defensa.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 120 : 100,
         .type = TYPE_GROUND,
@@ -20832,10 +22182,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BARB_BARRAGE] =
     {
-        .name = COMPOUND_STRING("Barb Barrage"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Barb Barrage"), COMPOUND_STRING("Mil púas tóxicas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Can poison on impact. Powers\n"
-            "up against a poisoned foe."),
+            "up against a poisoned foe."), COMPOUND_STRING(
+            "Puede envenenar, y aumenta su\n"
+            "potencia contra envenenados.")),
         .effect = EFFECT_DOUBLE_POWER_ON_ARG_STATUS,
         .power = 60,
         .type = TYPE_POISON,
@@ -20854,10 +22206,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ESPER_WING] =
     {
-        .name = COMPOUND_STRING("Esper Wing"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Esper Wing"), COMPOUND_STRING("Ala aural")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "High critical-hit ratio.\n"
-            "Raises the user's Speed."),
+            "Raises the user's Speed."), COMPOUND_STRING(
+            "Alta probabilidad de crítico.\n"
+            "Sube velocidad de usuario.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 80 : 75,
         .type = TYPE_PSYCHIC,
@@ -20878,10 +22232,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BITTER_MALICE] =
     {
-        .name = COMPOUND_STRING("Bitter Malice"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bitter Malice"), COMPOUND_STRING("Rencor reprimido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A spine-chilling resentment.\n"
-            "Lowers the foe's Attack."),
+            "Lowers the foe's Attack."), COMPOUND_STRING(
+            "Resentimiento horrible que\n"
+            "puede reducir ataque rival.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 75 : 60,
         .type = TYPE_GHOST,
@@ -20900,10 +22256,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHELTER] =
     {
-        .name = COMPOUND_STRING("Shelter"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Shelter"), COMPOUND_STRING("Retracción")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user hardens their skin,\n"
-            "sharply raising its Defense."),
+            "sharply raising its Defense."), COMPOUND_STRING(
+            "Usuario endurece su piel,\n"
+            "aumentando drásticamente defensa.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_STEEL,
@@ -20924,10 +22282,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TRIPLE_ARROWS] =
     {
-        .name = COMPOUND_STRING("Triple Arrows"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Triple Arrows"), COMPOUND_STRING("Triple flecha")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "High critical-hit ratio.\n"
-            "May lower Defense or flinch."),
+            "May lower Defense or flinch."), COMPOUND_STRING(
+            "Alta probabilidad de crítico.\n"
+            "Puede bajar defensa o retroceder.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 90 : 50,
         .type = TYPE_FIGHTING,
@@ -20951,10 +22311,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_INFERNAL_PARADE] =
     {
-        .name = COMPOUND_STRING("Infernal Parade"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Infernal Parade"), COMPOUND_STRING("Marcha espectral")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hurts a foe harder if it has\n"
-            "an ailment. May leave a burn."),
+            "an ailment. May leave a burn."), COMPOUND_STRING(
+            "Daña más al enemigo si sufre.\n"
+            "Puede quemar.")),
         .effect = EFFECT_DOUBLE_POWER_ON_ARG_STATUS,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 65 : 60,
         .type = TYPE_GHOST,
@@ -20973,9 +22335,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CEASELESS_EDGE] =
     {
-        .name = COMPOUND_STRING("Ceaseless Edge"),
-        .description = COMPOUND_STRING(
-            "Leaves spikes under the foe."),
+        .name = MOD_PICK(COMPOUND_STRING("Ceaseless Edge"), COMPOUND_STRING("Tajo metralla")),
+        .description = MOD_PICK(COMPOUND_STRING(
+            "Leaves spikes under the foe."), COMPOUND_STRING(
+            "Alta probabilidad de crítico.\n"
+            "Pone Púas.")),
         .effect = EFFECT_CEASELESS_EDGE,
         .power = 65,
         .type = TYPE_DARK,
@@ -20994,10 +22358,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BLEAKWIND_STORM] =
     {
-        .name = COMPOUND_STRING("Bleakwind Storm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bleakwind Storm"), COMPOUND_STRING("Vendaval gélido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits with brutal, cold winds.\n"
-            "May lower foes' Speed."),
+            "May lower foes' Speed."), COMPOUND_STRING(
+            "Golpea con viento gélido.\n"
+            "Puede bajar velocidad.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 100 : 95,
         .type = TYPE_FLYING,
@@ -21018,10 +22384,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WILDBOLT_STORM] =
     {
-        .name = COMPOUND_STRING("Wildbolt Storm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Wildbolt Storm"), COMPOUND_STRING("Electormenta")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits with a brutal tempest.\n"
-            "May inflict paralysis."),
+            "May inflict paralysis."), COMPOUND_STRING(
+            "Golpea con tempestad brutal.\n"
+            "Puede causar parálisis.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 100 : 95,
         .type = TYPE_ELECTRIC,
@@ -21041,10 +22409,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SANDSEAR_STORM] =
     {
-        .name = COMPOUND_STRING("Sandsear Storm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sandsear Storm"), COMPOUND_STRING("Simún de arena")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits with brutally hot sand.\n"
-            "May inflict a burn."),
+            "May inflict a burn."), COMPOUND_STRING(
+            "Golpea con arena ardiendo.\n"
+            "Puede provocar quemaduras.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 100 : 95,
         .type = TYPE_GROUND,
@@ -21064,10 +22434,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LUNAR_BLESSING] =
     {
-        .name = COMPOUND_STRING("Lunar Blessing"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Lunar Blessing"), COMPOUND_STRING("Plegaria lunar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user heals and cures\n"
-            "itself and its ally."),
+            "itself and its ally."), COMPOUND_STRING(
+            "El usuario se cura a sí\n"
+            "mismo y a su aliado.")),
         .effect = EFFECT_JUNGLE_HEALING,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -21092,10 +22464,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TAKE_HEART] =
     {
-        .name = COMPOUND_STRING("Take Heart"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Take Heart"), COMPOUND_STRING("Bálsamo osado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Cures status problems and\n"
-            "raises offensive stats."),
+            "raises offensive stats."), COMPOUND_STRING(
+            "Usuario levanta su espíritu para\n"
+            "sanarse y fortalecerse.")),
         .effect = EFFECT_TAKE_HEART,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -21117,10 +22491,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TERA_BLAST] =
     {
-        .name = COMPOUND_STRING("Tera Blast"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Tera Blast"), COMPOUND_STRING("Teraexplosión")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "If the user's Terastallized,\n"
-            "it hits with its Tera type."),
+            "it hits with its Tera type."), COMPOUND_STRING(
+            "Si el usuario está Terastalizado,\n"
+            "golpea con su Teratipo.")),
         .effect = EFFECT_TERA_BLAST,
         .power = 80,
         .type = TYPE_NORMAL,
@@ -21139,10 +22515,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SILK_TRAP] =
     {
-        .name = COMPOUND_STRING("Silk Trap"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Silk Trap"), COMPOUND_STRING("Telatrampa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Protects itself, lowering\n"
-            "Speed on contact."),
+            "Speed on contact."), COMPOUND_STRING(
+            "Se protege y reduce la velocidad\n"
+            "si hace contacto.")),
         .effect = EFFECT_PROTECT,
         .power = 0,
         .type = TYPE_BUG,
@@ -21163,10 +22541,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AXE_KICK] =
     {
-        .name = COMPOUND_STRING("Axe Kick"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Axe Kick"), COMPOUND_STRING("Patada hacha")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "May miss and hurt the kicker.\n"
-            "May cause confusion."),
+            "May cause confusion."), COMPOUND_STRING(
+            "Puede fallar y autoherirse,\n"
+            "pero puede confundir.")),
         .effect = EFFECT_RECOIL_IF_MISS,
         .power = 120,
         .type = TYPE_FIGHTING,
@@ -21185,10 +22565,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LAST_RESPECTS] =
     {
-        .name = COMPOUND_STRING("Last Respects"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Last Respects"), COMPOUND_STRING("Homenaje póstumo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "This move deals more damage\n"
-            "for each defeated ally."),
+            "for each defeated ally."), COMPOUND_STRING(
+            "Causa más daño por cada aliado\n"
+            "que haya caído derrotado.")),
         .effect = EFFECT_LAST_RESPECTS,
         .power = 50,
         .type = TYPE_GHOST,
@@ -21202,10 +22584,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_LUMINA_CRASH] =
     {
-        .name = COMPOUND_STRING("Lumina Crash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Lumina Crash"), COMPOUND_STRING("Fotocolisión")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A mind-affecting light\n"
-            "harshly lowers Sp. Def."),
+            "harshly lowers Sp. Def."), COMPOUND_STRING(
+            "Luz enajenadora que reduce\n"
+            "drásticamente defensa especial.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_PSYCHIC,
@@ -21224,10 +22608,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ORDER_UP] =
     {
-        .name = COMPOUND_STRING("Order Up"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Order Up"), COMPOUND_STRING("Oído cocina")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Raises the user's stats\n"
-            "depending on Tatsugiri."),
+            "depending on Tatsugiri."), COMPOUND_STRING(
+            "Aumenta stats de usuario según\n"
+            "el tipo de Tatsugiri.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_DRAGON,
@@ -21248,10 +22634,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_JET_PUNCH] =
     {
-        .name = COMPOUND_STRING("Jet Punch"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Jet Punch"), COMPOUND_STRING("Puño jet")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A punch is thrown at blinding\n"
-            "speed to strike first."),
+            "speed to strike first."), COMPOUND_STRING(
+            "Puño a la velocidad de la luz\n"
+            "que tiene alta prioridad.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_WATER,
@@ -21271,10 +22659,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPICY_EXTRACT] =
     {
-        .name = COMPOUND_STRING("Spicy Extract"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Spicy Extract"), COMPOUND_STRING("Extracto picante")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sharply ups target's Attack,\n"
-            "harshly lowers its Defense."),
+            "harshly lowers its Defense."), COMPOUND_STRING(
+            "Sube mucho ataque rival, pero\n"
+            "baja severamente su defensa.")),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
         .type = TYPE_GRASS,
@@ -21298,10 +22688,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SPIN_OUT] =
     {
-        .name = COMPOUND_STRING("Spin Out"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Spin Out"), COMPOUND_STRING("Quemarrueda")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Furiously strains its legs.\n"
-            "Harshly lowers user's Speed."),
+            "Harshly lowers user's Speed."), COMPOUND_STRING(
+            "Fuerza mucho al usuario,\n"
+            "reduciendo su velocidad.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_STEEL,
@@ -21322,10 +22714,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POPULATION_BOMB] =
     {
-        .name = COMPOUND_STRING("Population Bomb"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Population Bomb"), COMPOUND_STRING("Proliferación")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user's fellows hit one\n"
-            "to ten times in a row."),
+            "to ten times in a row."), COMPOUND_STRING(
+            "Golpea de 1 a 10\n"
+            "veces consecutivas.")),
         .effect = EFFECT_POPULATION_BOMB,
         .power = 20,
         .type = TYPE_NORMAL,
@@ -21343,10 +22737,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ICE_SPINNER] =
     {
-        .name = COMPOUND_STRING("Ice Spinner"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Ice Spinner"), COMPOUND_STRING("Pirueta helada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Ice-covered feet hit a foe\n"
-            "and destroy the terrain."),
+            "and destroy the terrain."), COMPOUND_STRING(
+            "Golpea al rival y\n"
+            "rompe el terreno.")),
         .effect = EFFECT_ICE_SPINNER,
         .power = 80,
         .type = TYPE_ICE,
@@ -21362,10 +22758,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GLAIVE_RUSH] =
     {
-        .name = COMPOUND_STRING("Glaive Rush"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Glaive Rush"), COMPOUND_STRING("Asalto espadón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Foe attacks next turn can't\n"
-            "miss and do double damage."),
+            "miss and do double damage."), COMPOUND_STRING(
+            "Ataque rival de siguiente turno\n"
+            "no falla y hace doble de daño.")),
         .effect = EFFECT_HIT,
         .power = 120,
         .type = TYPE_DRAGON,
@@ -21384,10 +22782,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_REVIVAL_BLESSING] =
     {
-        .name = COMPOUND_STRING("Revival Blessing"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Revival Blessing"), COMPOUND_STRING("Plegaria vital")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Revives a fainted party\n"
-            "member and heals half its HP."),
+            "member and heals half its HP."), COMPOUND_STRING(
+            "Revive a aliado, restaurando\n"
+            "la mitad de sus PS.")),
         .effect = EFFECT_REVIVAL_BLESSING,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -21409,10 +22809,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SALT_CURE] =
     {
-        .name = COMPOUND_STRING("Salt Cure"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Salt Cure"), COMPOUND_STRING("Salazón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hurts foe every turn. Double\n"
-            "damage to Steel and Water."),
+            "damage to Steel and Water."), COMPOUND_STRING(
+            "Daña al enemigo cada turno, doble\n"
+            "daño si tipo Acero o Agua.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_ROCK,
@@ -21431,10 +22833,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TRIPLE_DIVE] =
     {
-        .name = COMPOUND_STRING("Triple Dive"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Triple Dive"), COMPOUND_STRING("Triple inmersión")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits target with splashes\n"
-            "of water 3 times in a row."),
+            "of water 3 times in a row."), COMPOUND_STRING(
+            "Golpea al rival salpicándole\n"
+            "3 veces consecutivas.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 35 : 30,
         .type = TYPE_WATER,
@@ -21450,10 +22854,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MORTAL_SPIN] =
     {
-        .name = COMPOUND_STRING("Mortal Spin"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Mortal Spin"), COMPOUND_STRING("Giro mortífero")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Erases trap moves and Leech\n"
-            "Seed. Poisons all foes."),
+            "Seed. Poisons all foes."), COMPOUND_STRING(
+            "Quita trampas y drenadoras,\n"
+            "y envenena al objetivo.")),
         .effect = EFFECT_RAPID_SPIN,
         .power = 30,
         .type = TYPE_POISON,
@@ -21472,10 +22878,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DOODLE] =
     {
-        .name = COMPOUND_STRING("Doodle"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Doodle"), COMPOUND_STRING("Decalcomanía")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Changes user's and ally's\n"
-            "Ability into the target's."),
+            "Ability into the target's."), COMPOUND_STRING(
+            "Cambia habilidad de equipo\n"
+            "por la del objetivo.")),
         .effect = EFFECT_DOODLE,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -21497,10 +22905,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FILLET_AWAY] =
     {
-        .name = COMPOUND_STRING("Fillet Away"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fillet Away"), COMPOUND_STRING("Deslome")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sharply raises offenses and\n"
-            "Speed by using its own HP."),
+            "Speed by using its own HP."), COMPOUND_STRING(
+            "Aumenta mucho ataque y velocidad\n"
+            "a cambio de PS.")),
         .effect = EFFECT_STAT_CHANGE_HALF_HP,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -21525,10 +22935,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_KOWTOW_CLEAVE] =
     {
-        .name = COMPOUND_STRING("Kowtow Cleave"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Kowtow Cleave"), COMPOUND_STRING("Genufendiente")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "User slashes the foe after\n"
-            "kowtowing. It never misses."),
+            "kowtowing. It never misses."), COMPOUND_STRING(
+            "Corta al enemigo tras una reverencia\n"
+            "que nunca falla.")),
         .effect = EFFECT_HIT,
         .power = 85,
         .type = TYPE_DARK,
@@ -21544,10 +22956,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FLOWER_TRICK] =
     {
-        .name = COMPOUND_STRING("Flower Trick"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Flower Trick"), COMPOUND_STRING("Truco floral")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Rigged bouquet. Always gets\n"
-            "a critical hit, never missing."),
+            "a critical hit, never missing."), COMPOUND_STRING(
+            "Siempre golpea con un ramo\n"
+            "amañado, y con crítico.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_GRASS,
@@ -21562,10 +22976,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TORCH_SONG] =
     {
-        .name = COMPOUND_STRING("Torch Song"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Torch Song"), COMPOUND_STRING("Canto ardiente")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Flames scorch the target.\n"
-            "Raises the user's Sp. Atk."),
+            "Raises the user's Sp. Atk."), COMPOUND_STRING(
+            "Sube el ataque especial\n"
+            "del usuario.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_FIRE,
@@ -21587,10 +23003,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AQUA_STEP] =
     {
-        .name = COMPOUND_STRING("Aqua Step"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Aqua Step"), COMPOUND_STRING("Danza acuática")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits with light, fluid dance\n"
-            "steps. Ups the user's Speed."),
+            "steps. Ups the user's Speed."), COMPOUND_STRING(
+            "Golpea con pasos de baile\n"
+            "que suben la velocidad.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_WATER,
@@ -21612,10 +23030,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RAGING_BULL] =
     {
-        .name = COMPOUND_STRING("Raging Bull"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Raging Bull"), COMPOUND_STRING("Furia taurina")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Tackle that breaks barriers.\n"
-            "User's form determines type."),
+            "User's form determines type."), COMPOUND_STRING(
+            "Rompe barreras, y golpea con\n"
+            "tipo que depende de usuario.")),
         .effect = EFFECT_RAGING_BULL,
         .power = 90,
         .type = TYPE_NORMAL,
@@ -21635,10 +23055,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAKE_IT_RAIN] =
     {
-        .name = COMPOUND_STRING("Make It Rain"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Make It Rain"), COMPOUND_STRING("Fiebre dorada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lowers the user's Sp. Atk.\n"
-            "Money is recovered after."),
+            "Money is recovered after."), COMPOUND_STRING(
+            "Reduce el ataque especial,\n"
+            "y aumenta ganancias.")),
         .effect = EFFECT_HIT,
         .power = 120,
         .type = TYPE_STEEL,
@@ -21661,10 +23083,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RUINATION] =
     {
-        .name = COMPOUND_STRING("Ruination"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Ruination"), COMPOUND_STRING("Calamidad")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Summons a ruinous disaster\n"
-            "and cuts half the foe's HP."),
+            "and cuts half the foe's HP."), COMPOUND_STRING(
+            "Reduce a la mitad PS\n"
+            "del oponente.")),
         .effect = EFFECT_FIXED_PERCENT_DAMAGE,
         .power = 1,
         .type = TYPE_DARK,
@@ -21683,10 +23107,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_COLLISION_COURSE] =
     {
-        .name = COMPOUND_STRING("Collision Course"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Collision Course"), COMPOUND_STRING("Nitrochoque")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Prehistoric explosion that's\n"
-            "stronger if super effective."),
+            "stronger if super effective."), COMPOUND_STRING(
+            "Es más fuerte si golpea\n"
+            "supereficaz al objetivo.")),
         .effect = EFFECT_COLLISION_COURSE,
         .power = 100,
         .type = TYPE_FIGHTING,
@@ -21702,10 +23128,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ELECTRO_DRIFT] =
     {
-        .name = COMPOUND_STRING("Electro Drift"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Electro Drift"), COMPOUND_STRING("Electroderrape")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Futuristic electricity. It's\n"
-            "stronger if super effective."),
+            "stronger if super effective."), COMPOUND_STRING(
+            "Es más fuerte si golpea\n"
+            "supereficaz al objetivo.")),
         .effect = EFFECT_COLLISION_COURSE,
         .power = 100,
         .type = TYPE_ELECTRIC,
@@ -21721,10 +23149,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SHED_TAIL] =
     {
-        .name = COMPOUND_STRING("Shed Tail"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Shed Tail"), COMPOUND_STRING("Autotomía")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Creates a Substitute for\n"
-            "itself before switching out."),
+            "itself before switching out."), COMPOUND_STRING(
+            "Crea un sustituto y cambia\n"
+            "a un compañero.")),
         .effect = EFFECT_SHED_TAIL,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -21746,7 +23176,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CHILLY_RECEPTION] =
     {
-        .name = COMPOUND_STRING("Chilly Reception"),
+        .name = MOD_PICK(COMPOUND_STRING("Chilly Reception"), COMPOUND_STRING("Fría acogida")),
         .description = COMPOUND_STRING(
         #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
             "Bad joke summons hailstorm.\n"
@@ -21776,10 +23206,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TIDY_UP] =
     {
-        .name = COMPOUND_STRING("Tidy Up"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Tidy Up"), COMPOUND_STRING("Limpieza general")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "User tidies up hazards and\n"
-            "raises its Attack and Speed."),
+            "raises its Attack and Speed."), COMPOUND_STRING(
+            "Usuario elimina peligros y\n"
+            "aumenta ataque y velocidad.")),
         .effect = EFFECT_TIDY_UP,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -21801,7 +23233,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SNOWSCAPE] =
     {
-        .name = COMPOUND_STRING("Snowscape"),
+        .name = MOD_PICK(COMPOUND_STRING("Snowscape"), COMPOUND_STRING("Paisaje nevado")),
             .description = COMPOUND_STRING(
         #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
             "Summons a hailstorm that\n"
@@ -21835,10 +23267,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_POUNCE] =
     {
-        .name = COMPOUND_STRING("Pounce"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Pounce"), COMPOUND_STRING("Brinco")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user pounces on the foe,\n"
-            "lowering its Speed."),
+            "lowering its Speed."), COMPOUND_STRING(
+            "Usuario se abalanza sobre rival,\n"
+            "y le baja velocidad.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_BUG,
@@ -21859,10 +23293,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TRAILBLAZE] =
     {
-        .name = COMPOUND_STRING("Trailblaze"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Trailblaze"), COMPOUND_STRING("Abrecaminos")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The user attacks suddenly,\n"
-            "raising its Speed."),
+            "raising its Speed."), COMPOUND_STRING(
+            "Ataque repentino que\n"
+            "aumenta velocidad.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_GRASS,
@@ -21887,10 +23323,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_CHILLING_WATER] =
     {
-        .name = COMPOUND_STRING("Chilling Water"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Chilling Water"), COMPOUND_STRING("Agua fría")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A shower with ice-cold water\n"
-            "lowers the target's Attack."),
+            "lowers the target's Attack."), COMPOUND_STRING(
+            "Reduce el ataque del\n"
+            "objetivo con agua fría.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_WATER,
@@ -21913,10 +23351,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HYPER_DRILL] =
     {
-        .name = COMPOUND_STRING("Hyper Drill"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Hyper Drill"), COMPOUND_STRING("Hipertaladro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A spinning pointed part\n"
-            "bypasses a foe's Protect."),
+            "bypasses a foe's Protect."), COMPOUND_STRING(
+            "Golpea a través de\n"
+            "protección.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 120 : 100,
         .type = TYPE_NORMAL,
@@ -21933,10 +23373,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TWIN_BEAM] =
     {
-        .name = COMPOUND_STRING("Twin Beam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Twin Beam"), COMPOUND_STRING("Láser doble")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Mystical eye-beams that hit\n"
-            "the target twice in a row."),
+            "the target twice in a row."), COMPOUND_STRING(
+            "Rayos oculares golpean\n"
+            "al rival 2 veces seguidas.")),
         .effect = EFFECT_HIT,
         .power = 40,
         .type = TYPE_PSYCHIC,
@@ -21952,10 +23394,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_RAGE_FIST] =
     {
-        .name = COMPOUND_STRING("Rage Fist"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Rage Fist"), COMPOUND_STRING("Puño furia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The more the user has been\n"
-            "hit, the stronger the move."),
+            "hit, the stronger the move."), COMPOUND_STRING(
+            "Cuantos más golpes reciba,\n"
+            "más fuerte el ataque.")),
         .effect = EFFECT_RAGE_FIST,
         .power = 50,
         .type = TYPE_GHOST,
@@ -21972,10 +23416,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ARMOR_CANNON] =
     {
-        .name = COMPOUND_STRING("Armor Cannon"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Armor Cannon"), COMPOUND_STRING("Cañón armadura")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Shoots armor. This lowers\n"
-            "the user's defensive stats."),
+            "the user's defensive stats."), COMPOUND_STRING(
+            "Ataque fuerte, pero baja\n"
+            "las defensas.")),
         .effect = EFFECT_HIT,
         .power = 120,
         .type = TYPE_FIRE,
@@ -21999,10 +23445,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BITTER_BLADE] =
     {
-        .name = COMPOUND_STRING("Bitter Blade"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bitter Blade"), COMPOUND_STRING("Espada lamento")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A slash that absorbs\n"
-            "half the damage inflicted."),
+            "half the damage inflicted."), COMPOUND_STRING(
+            "Absorbe la mitad del\n"
+            "daño causado.")),
         .effect = EFFECT_HIT,
         .power = 90,
         .type = TYPE_FIRE,
@@ -22023,10 +23471,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DOUBLE_SHOCK] =
     {
-        .name = COMPOUND_STRING("Double Shock"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Double Shock"), COMPOUND_STRING("Electropalmas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Discharges all electricity,\n"
-            "losing the Electric type."),
+            "losing the Electric type."), COMPOUND_STRING(
+            "Ataque brutal que hace\n"
+            "perder tipo Eléctrico.")),
         .effect = EFFECT_FAIL_IF_NOT_ARG_TYPE,
         .power = 120,
         .type = TYPE_ELECTRIC,
@@ -22048,10 +23498,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_GIGATON_HAMMER] =
     {
-        .name = COMPOUND_STRING("Gigaton Hammer"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Gigaton Hammer"), COMPOUND_STRING("Martillo colosal")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Swings a huge hammer. Can't\n"
-            "be used twice in a row."),
+            "be used twice in a row."), COMPOUND_STRING(
+            "Golpe brutal que no se\n"
+            "puede usar consecutivamente.")),
         .effect = EFFECT_HIT,
         .power = 160,
         .type = TYPE_STEEL,
@@ -22066,10 +23518,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_COMEUPPANCE] =
     {
-        .name = COMPOUND_STRING("Comeuppance"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Comeuppance"), COMPOUND_STRING("Resarcimiento")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Retaliates against the foe\n"
-            "that last damaged the user."),
+            "that last damaged the user."), COMPOUND_STRING(
+            "Golpea más fuerte si\n"
+            "recibió daño del objetivo.")),
         .effect = EFFECT_REFLECT_DAMAGE,
         .power = 1,
         .type = TYPE_DARK,
@@ -22093,10 +23547,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_AQUA_CUTTER] =
     {
-        .name = COMPOUND_STRING("Aqua Cutter"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Aqua Cutter"), COMPOUND_STRING("Tajo acuático")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Pressurized water cut with a\n"
-            "high critical-hit ratio."),
+            "high critical-hit ratio."), COMPOUND_STRING(
+            "Corte con agua a presión\n"
+            "con alto índice de crítico.")),
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_WATER,
@@ -22112,8 +23568,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BLAZING_TORQUE] =
     {
-        .name = COMPOUND_STRING("Blazing Torque"),
-        .description = COMPOUND_STRING("---"),
+        .name = MOD_PICK(COMPOUND_STRING("Blazing Torque"), COMPOUND_STRING("Pirochoque")),
+        .description = MOD_PICK(COMPOUND_STRING("---"), COMPOUND_STRING(
+            "Causa daño y puede quemar\n"
+            "al objetivo.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_FIRE,
@@ -22141,8 +23599,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_WICKED_TORQUE] =
     {
-        .name = COMPOUND_STRING("Wicked Torque"),
-        .description = COMPOUND_STRING("---"),
+        .name = MOD_PICK(COMPOUND_STRING("Wicked Torque"), COMPOUND_STRING("Ominochoque")),
+        .description = MOD_PICK(COMPOUND_STRING("---"), COMPOUND_STRING(
+            "Causa daño y puede dormir\n"
+            "al objetivo.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_DARK,
@@ -22170,8 +23630,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_NOXIOUS_TORQUE] =
     {
-        .name = COMPOUND_STRING("Noxious Torque"),
-        .description = COMPOUND_STRING("---"),
+        .name = MOD_PICK(COMPOUND_STRING("Noxious Torque"), COMPOUND_STRING("Ponzochoque")),
+        .description = MOD_PICK(COMPOUND_STRING("---"), COMPOUND_STRING(
+            "Causa daño y puede envenenar\n"
+            "al objetivo.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_POISON,
@@ -22199,8 +23661,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_COMBAT_TORQUE] =
     {
-        .name = COMPOUND_STRING("Combat Torque"),
-        .description = COMPOUND_STRING("---"),
+        .name = MOD_PICK(COMPOUND_STRING("Combat Torque"), COMPOUND_STRING("Pugnachoque")),
+        .description = MOD_PICK(COMPOUND_STRING("---"), COMPOUND_STRING(
+            "Causa daño y puede paralizar\n"
+            "al objetivo.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_FIGHTING,
@@ -22228,8 +23692,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAGICAL_TORQUE] =
     {
-        .name = COMPOUND_STRING("Magical Torque"),
-        .description = COMPOUND_STRING("---"),
+        .name = MOD_PICK(COMPOUND_STRING("Magical Torque"), COMPOUND_STRING("Feerichoque")),
+        .description = MOD_PICK(COMPOUND_STRING("---"), COMPOUND_STRING(
+            "Causa daño y puede confundir\n"
+            "al objetivo.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_FAIRY,
@@ -22257,10 +23723,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYBLADE] =
     {
-        .name = COMPOUND_STRING("Psyblade"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Psyblade"), COMPOUND_STRING("Psicohojas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "This move's power increases\n"
-            "when on Electric Terrain."),
+            "when on Electric Terrain."), COMPOUND_STRING(
+            "Aumenta potencia si\n"
+            "está el campo eléctrico.")),
         .effect = EFFECT_TERRAIN_BOOST,
         .power = 80,
         .type = TYPE_PSYCHIC,
@@ -22281,10 +23749,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HYDRO_STEAM] =
     {
-        .name = COMPOUND_STRING("Hydro Steam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Hydro Steam"), COMPOUND_STRING("Hidrovapor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "This move's power increases\n"
-            "under harsh sunlight."),
+            "under harsh sunlight."), COMPOUND_STRING(
+            "Aumenta potencia si\n"
+            "clima soleado.")),
         .effect = EFFECT_HYDRO_STEAM,
         .power = 80,
         .type = TYPE_WATER,
@@ -22299,10 +23769,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BLOOD_MOON] =
     {
-        .name = COMPOUND_STRING("Blood Moon"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Blood Moon"), COMPOUND_STRING("Luna roja")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Unleashes the blood moon.\n"
-            "Can't be used twice in a row."),
+            "Can't be used twice in a row."), COMPOUND_STRING(
+            "Desata luna de sangre. No\n"
+            "se puede usar consecutivamente.")),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 130 : 140,
         .type = TYPE_NORMAL,
@@ -22317,10 +23789,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MATCHA_GOTCHA] =
     {
-        .name = COMPOUND_STRING("Matcha Gotcha"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Matcha Gotcha"), COMPOUND_STRING("Cañón batidor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Absorbs half the damage\n"
-            "inflicted. May cause a burn."),
+            "inflicted. May cause a burn."), COMPOUND_STRING(
+            "Absorbe mitad de daño,\n"
+            "y puede quemar.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_GRASS,
@@ -22344,10 +23818,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SYRUP_BOMB] =
     {
-        .name = COMPOUND_STRING("Syrup Bomb"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Syrup Bomb"), COMPOUND_STRING("Bomba caramelo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lowers the foe's Speed\n"
-            "each turn for 3 turns."),
+            "each turn for 3 turns."), COMPOUND_STRING(
+            "Reduce velocidad de enemigo\n"
+            "durante 3 turnos.")),
         .effect = EFFECT_HIT,
         .power = 60,
         .type = TYPE_GRASS,
@@ -22366,10 +23842,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_IVY_CUDGEL] =
     {
-        .name = COMPOUND_STRING("Ivy Cudgel"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Ivy Cudgel"), COMPOUND_STRING("Garrote liana")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Type changes with held mask.\n"
-            "High critical-hit ratio."),
+            "High critical-hit ratio."), COMPOUND_STRING(
+            "Cambia tipo según máscara.\n"
+            "Alto índice de crítico.")),
         .effect = EFFECT_IVY_CUDGEL,
         .power = 100,
         .type = TYPE_GRASS,
@@ -22384,10 +23862,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ELECTRO_SHOT] =
     {
-        .name = COMPOUND_STRING("Electro Shot"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Electro Shot"), COMPOUND_STRING("Electrorrayo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Gathers electricity, then\n"
-            "fires a high-voltage shot."),
+            "fires a high-voltage shot."), COMPOUND_STRING(
+            "1.{SUPER_ER} turno: carga.\n"
+            "2.º: golpea.")),
         .effect = EFFECT_TWO_TURNS_ATTACK,
         .power = 130,
         .type = TYPE_ELECTRIC,
@@ -22411,10 +23891,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TERA_STARSTORM] =
     {
-        .name = COMPOUND_STRING("Tera Starstorm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Tera Starstorm"), COMPOUND_STRING("Teraclúster")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "In Terapagos's Stellar\n"
-            "Form, it hits all foes."),
+            "Form, it hits all foes."), COMPOUND_STRING(
+            "Daña a todos si está en\n"
+            "forma estelar.")),
         .effect = EFFECT_TERA_STARSTORM,
         .power = 120,
         .type = TYPE_NORMAL,
@@ -22432,10 +23914,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_FICKLE_BEAM] =
     {
-        .name = COMPOUND_STRING("Fickle Beam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Fickle Beam"), COMPOUND_STRING("Láser veleidoso")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Shoots a beam of light.\n"
-            "Sometimes twice as strong."),
+            "Sometimes twice as strong."), COMPOUND_STRING(
+            "Dispara rayo de luz,\n"
+            "a veces es más fuerte.")),
         .effect = EFFECT_FICKLE_BEAM,
         .power = 80,
         .type = TYPE_DRAGON,
@@ -22449,10 +23933,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_BURNING_BULWARK] =
     {
-        .name = COMPOUND_STRING("Burning Bulwark"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Burning Bulwark"), COMPOUND_STRING("Llama protectora")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Evades attack, and burns\n"
-            "the foe if struck."),
+            "the foe if struck."), COMPOUND_STRING(
+            "Evade el ataque y quema\n"
+            "si recibe contacto.")),
         .effect = EFFECT_PROTECT,
         .power = 0,
         .type = TYPE_FIRE,
@@ -22475,7 +23961,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_THUNDERCLAP] =
     {
-        .name = COMPOUND_STRING("Thunderclap"),
+        .name = MOD_PICK(COMPOUND_STRING("Thunderclap"), COMPOUND_STRING("Relámpago súbito")),
         .description = COMPOUND_STRING(
             "Attacks first if the foe\n"
             "is readying an attack."),
@@ -22495,7 +23981,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MIGHTY_CLEAVE] =
     {
-        .name = COMPOUND_STRING("Mighty Cleave"),
+        .name = MOD_PICK(COMPOUND_STRING("Mighty Cleave"), COMPOUND_STRING("Filo potente")),
         .description = COMPOUND_STRING(
             "Wields light to cleave the\n"
             "foe. Ignores protection."),
@@ -22515,10 +24001,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TACHYON_CUTTER] =
     {
-        .name = COMPOUND_STRING("Tachyon Cutter"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Tachyon Cutter"), COMPOUND_STRING("Tajo taquión")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Launches particle blades at\n"
-            "the target. Strikes twice."),
+            "the target. Strikes twice."), COMPOUND_STRING(
+            "Lanza cuchillas al\n"
+            "objetivo. Golpea 2 veces.")),
         .effect = EFFECT_HIT,
         .power = 50,
         .type = TYPE_STEEL,
@@ -22534,7 +24022,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_HARD_PRESS] =
     {
-        .name = COMPOUND_STRING("Hard Press"),
+        .name = MOD_PICK(COMPOUND_STRING("Hard Press"), COMPOUND_STRING("Prensa metálica")),
         .description = COMPOUND_STRING(
             "The more HP the foe has,\n"
             "the greater the power."),
@@ -22552,10 +24040,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_DRAGON_CHEER] =
     {
-        .name = COMPOUND_STRING("Dragon Cheer"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Dragon Cheer"), COMPOUND_STRING("Bramido dragón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Raises allies' critical-hit\n"
-            "ratio, sharply if Dragons."),
+            "ratio, sharply if Dragons."), COMPOUND_STRING(
+            "Aumenta índice crítico de aliado,\n"
+            "el doble si es tipo Dragón.")),
         .effect = EFFECT_DRAGON_CHEER,
         .power = 0,
         .type = TYPE_DRAGON,
@@ -22574,10 +24064,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_ALLURING_VOICE] =
     {
-        .name = COMPOUND_STRING("Alluring Voice"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Alluring Voice"), COMPOUND_STRING("Canto encantador")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Confuses foe if its stats\n"
-            "were raised this turn."),
+            "were raised this turn."), COMPOUND_STRING(
+            "Confunde si estadísticas\n"
+            "subieron este turno.")),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_FAIRY,
@@ -22598,10 +24090,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_TEMPER_FLARE] =
     {
-        .name = COMPOUND_STRING("Temper Flare"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Temper Flare"), COMPOUND_STRING("Cólera ardiente")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Power is doubled if the\n"
-            "user's previous move failed."),
+            "user's previous move failed."), COMPOUND_STRING(
+            "Ataque desesperado que duplica\n"
+            "fuerza si último ataque falló.")),
         .effect = EFFECT_STOMPING_TANTRUM,
         .power = 75,
         .type = TYPE_FIRE,
@@ -22616,10 +24110,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_SUPERCELL_SLAM] =
     {
-        .name = COMPOUND_STRING("Supercell Slam"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Supercell Slam"), COMPOUND_STRING("Plancha voltaica")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "An electrified slam. If it\n"
-            "misses, the user is hurt."),
+            "misses, the user is hurt."), COMPOUND_STRING(
+            "Si falla, el usuario recibe\n"
+            "daño eléctrico.")),
         .effect = EFFECT_RECOIL_IF_MISS,
         .power = 100,
         .type = TYPE_ELECTRIC,
@@ -22638,10 +24134,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_PSYCHIC_NOISE] =
     {
-        .name = COMPOUND_STRING("Psychic Noise"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Psychic Noise"), COMPOUND_STRING("Psicorruido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sound waves that damage and\n"
-            "prevent healing for 2 turns."),
+            "prevent healing for 2 turns."), COMPOUND_STRING(
+            "Ondas de sonido que dañan y\n"
+            "previenen curas por 2 turnos.")),
         .effect = EFFECT_HIT,
         .power = 75,
         .type = TYPE_PSYCHIC,
@@ -22662,10 +24160,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_UPPER_HAND] =
     {
         .effect = EFFECT_UPPER_HAND,
-        .name = COMPOUND_STRING("Upper Hand"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Upper Hand"), COMPOUND_STRING("Palma rauda")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Makes the target flinch if\n"
-            "readying a priority move."),
+            "readying a priority move."), COMPOUND_STRING(
+            "Hace retroceder si está\n"
+            "cargando un ataque")),
         .power = 65,
         .type = TYPE_FIGHTING,
         .accuracy = 100,
@@ -22683,10 +24183,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MALIGNANT_CHAIN] =
     {
-        .name = COMPOUND_STRING("Malignant Chain"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Malignant Chain"), COMPOUND_STRING("Cadena virulenta")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A corrosive chain attack\n"
-            "that may badly poison."),
+            "that may badly poison."), COMPOUND_STRING(
+            "Ataque corrosivo que\n"
+            "puede envenenar.")),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_POISON,
@@ -22705,10 +24207,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {
-        .name = COMPOUND_STRING("Breakneck Blitz"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Breakneck Blitz"), COMPOUND_STRING("Car. Arrollante")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Builds momentum and crashes\n"
-            "into the foe. Power varies."),
+            "into the foe. Power varies."), COMPOUND_STRING(
+            "Gana impulso y se estrella contra el\n"
+            "enemigo. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -22721,10 +24225,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_ALL_OUT_PUMMELING] =
     {
-        .name = COMPOUND_STRING("All-Out Pummeling"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("All-Out Pummeling"), COMPOUND_STRING("Ráfaga Demo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Rams an energy orb into\n"
-            "the target. Power varies."),
+            "the target. Power varies."), COMPOUND_STRING(
+            "Empuja una esfera de energía contra\n"
+            "el objetivo. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_FIGHTING,
@@ -22737,10 +24243,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_SUPERSONIC_SKYSTRIKE] =
     {
-        .name = COMPOUND_STRING("Supersonic Skystrike"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Supersonic Skystrike"), COMPOUND_STRING("Picado Sónico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Soars up and plummets toward\n"
-            "the target. Power varies."),
+            "the target. Power varies."), COMPOUND_STRING(
+            "Asciende a gran altura y se lanza sobre\n"
+            "el objetivo. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_FLYING,
@@ -22753,10 +24261,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_ACID_DOWNPOUR] =
     {
-        .name = COMPOUND_STRING("Acid Downpour"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Acid Downpour"), COMPOUND_STRING("Dil. Corrosivo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sinks the target in a poison\n"
-            "swamp. Power varies."),
+            "swamp. Power varies."), COMPOUND_STRING(
+            "Sumerge al objetivo en un pantano\n"
+            "venenoso. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_POISON,
@@ -22769,10 +24279,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_TECTONIC_RAGE] =
     {
-        .name = COMPOUND_STRING("Tectonic Rage"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Tectonic Rage"), COMPOUND_STRING("Bar. Telúrica")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Burrows deep and slams into\n"
-            "the target. Power varies."),
+            "the target. Power varies."), COMPOUND_STRING(
+            "Se entierra profundamente y embiste\n"
+            "al objetivo. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_GROUND,
@@ -22786,10 +24298,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_CONTINENTAL_CRUSH] =
     {
-        .name = COMPOUND_STRING("Continental Crush"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Continental Crush"), COMPOUND_STRING("Ap. Gigalítico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Drops a huge rock mountain\n"
-            "on the foe. Power varies."),
+            "on the foe. Power varies."), COMPOUND_STRING(
+            "Derrumba una montaña de roca enorme\n"
+            "sobre el enemigo. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_ROCK,
@@ -22802,10 +24316,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_SAVAGE_SPIN_OUT] =
     {
-        .name = COMPOUND_STRING("Savage Spin-Out"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Savage Spin-Out"), COMPOUND_STRING("Guadaña Sedosa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Spits threads of silk to\n"
-            "bind the foe. Power varies."),
+            "bind the foe. Power varies."), COMPOUND_STRING(
+            "Escupe hilos de seda para atrapar\n"
+            "al enemigo. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_BUG,
@@ -22818,10 +24334,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_NEVER_ENDING_NIGHTMARE] =
     {
-        .name = COMPOUND_STRING("Never-Ending Nightmare"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Never-Ending Nightmare"), COMPOUND_STRING("Presa Espectro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Deep-seated grudges trap\n"
-            "the target. Power varies."),
+            "the target. Power varies."), COMPOUND_STRING(
+            "Sus rencores más profundos atrapan\n"
+            "al objetivo. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_GHOST,
@@ -22834,10 +24352,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_CORKSCREW_CRASH] =
     {
-        .name = COMPOUND_STRING("Corkscrew Crash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Corkscrew Crash"), COMPOUND_STRING("Hélice Trep")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Spins very fast and rams\n"
-            "the target. Power varies."),
+            "the target. Power varies."), COMPOUND_STRING(
+            "Gira a gran velocidad y embiste al\n"
+            "objetivo. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_STEEL,
@@ -22850,10 +24370,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_INFERNO_OVERDRIVE] =
     {
-        .name = COMPOUND_STRING("Inferno Overdrive"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Inferno Overdrive"), COMPOUND_STRING("Hecat. Pírica")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Breathes intense fire at\n"
-            "the target. Power varies."),
+            "the target. Power varies."), COMPOUND_STRING(
+            "Exhala fuego intenso hacia el\n"
+            "objetivo. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_FIRE,
@@ -22866,10 +24388,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_HYDRO_VORTEX] =
     {
-        .name = COMPOUND_STRING("Hydro Vortex"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Hydro Vortex"), COMPOUND_STRING("Hidrov. Abisal")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "A huge whirlpool swallows\n"
-            "the target. Power varies."),
+            "the target. Power varies."), COMPOUND_STRING(
+            "Un enorme torbellino traga al\n"
+            "objetivo. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_WATER,
@@ -22882,10 +24406,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_BLOOM_DOOM] =
     {
-        .name = COMPOUND_STRING("Bloom Doom"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Bloom Doom"), COMPOUND_STRING("Megatón Floral")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Uses plant energy to attack\n"
-            "the target. Power varies."),
+            "the target. Power varies."), COMPOUND_STRING(
+            "Libera energía floral para\n"
+            "atacar. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_GRASS,
@@ -22898,10 +24424,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_GIGAVOLT_HAVOC] =
     {
-        .name = COMPOUND_STRING("Gigavolt Havoc"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Gigavolt Havoc"), COMPOUND_STRING("G. Destructor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Hits the foe with powerful\n"
-            "electricity. Power varies."),
+            "electricity. Power varies."), COMPOUND_STRING(
+            "Ataca con una potente descarga\n"
+            "eléctrica. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_ELECTRIC,
@@ -22914,10 +24442,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_SHATTERED_PSYCHE] =
     {
-        .name = COMPOUND_STRING("Shattered Psyche"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Shattered Psyche"), COMPOUND_STRING("Disruptor Psí")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Controls the target to\n"
-            "hurt it. Power varies."),
+            "hurt it. Power varies."), COMPOUND_STRING(
+            "Controla al objetivo para\n"
+            "dañarlo. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_PSYCHIC,
@@ -22930,10 +24460,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_SUBZERO_SLAMMER] =
     {
-        .name = COMPOUND_STRING("Subzero Slammer"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Subzero Slammer"), COMPOUND_STRING("C. Despiadado")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Drops the temperature with\n"
-            "Z-Power. Power varies."),
+            "Z-Power. Power varies."), COMPOUND_STRING(
+            "Baja la temperatura y congela al\n"
+            "objetivo. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_ICE,
@@ -22946,10 +24478,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_DEVASTATING_DRAKE] =
     {
-        .name = COMPOUND_STRING("Devastating Drake"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Devastating Drake"), COMPOUND_STRING("D. Devastador")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Develops aura and attacks\n"
-            "the target. Power varies."),
+            "the target. Power varies."), COMPOUND_STRING(
+            "Genera un aura y ataca al\n"
+            "objetivo. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_DRAGON,
@@ -22962,10 +24496,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_BLACK_HOLE_ECLIPSE] =
     {
-        .name = COMPOUND_STRING("Black Hole Eclipse"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Black Hole Eclipse"), COMPOUND_STRING("AgujeroNegro A")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Sucks the target into dark\n"
-            "energy. Power varies."),
+            "energy. Power varies."), COMPOUND_STRING(
+            "Absorbe al objetivo con energía\n"
+            "oscura. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_DARK,
@@ -22978,10 +24514,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_TWINKLE_TACKLE] =
     {
-        .name = COMPOUND_STRING("Twinkle Tackle"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Twinkle Tackle"), COMPOUND_STRING("Arrumaco Sid")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Toys with the target in a\n"
-            "charming space. Power varies."),
+            "charming space. Power varies."), COMPOUND_STRING(
+            "Juega con el objetivo en un espacio\n"
+            "encantador. El poder varía.")),
         .effect = EFFECT_HIT,
         .power = 1,
         .type = TYPE_FAIRY,
@@ -22994,10 +24532,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_CATASTROPIKA] =
     {
-        .name = COMPOUND_STRING("Catastropika"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Catastropika"), COMPOUND_STRING("PikavoltioLetal")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Pikachu uses the max amount\n"
-            "of electricity and pounces."),
+            "of electricity and pounces."), COMPOUND_STRING(
+            "Pikachu usa toda su electricidad\n"
+            "y salta sobre el enemigo.")),
         .effect = EFFECT_HIT,
         .power = 210,
         .type = TYPE_ELECTRIC,
@@ -23010,10 +24550,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_10000000_VOLT_THUNDERBOLT] =
     {
-        .name = COMPOUND_STRING("10,000,000 Volt Thunderbolt"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("10,000,000 Volt Thunderbolt"), COMPOUND_STRING("Gigarrayo Fulminante")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Pikachu in a cap unleashes\n"
-            "jolt. High critical-hit rate."),
+            "jolt. High critical-hit rate."), COMPOUND_STRING(
+            "Pikachu con gorra lanza una descarga.\n"
+            "Alta prob. de crítico.")),
         .effect = EFFECT_HIT,
         .power = 195,
         .type = TYPE_ELECTRIC,
@@ -23027,10 +24569,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_STOKED_SPARKSURFER] =
     {
-        .name = COMPOUND_STRING("Stoked Sparksurfer"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Stoked Sparksurfer"), COMPOUND_STRING("Surfeo Galvánico")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Alolan Raichu attacks with\n"
-            "full force. Causes paralysis."),
+            "full force. Causes paralysis."), COMPOUND_STRING(
+            "Raichu de Alola ataca con\n"
+            "todo. Provoca parálisis.")),
         .effect = EFFECT_HIT,
         .power = 175,
         .type = TYPE_ELECTRIC,
@@ -23047,10 +24591,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_EXTREME_EVOBOOST] =
     {
-        .name = COMPOUND_STRING("Extreme Evoboost"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Extreme Evoboost"), COMPOUND_STRING("Novena Potencia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Eevee gets energy from its\n"
-            "friends. Raises all stats."),
+            "friends. Raises all stats."), COMPOUND_STRING(
+            "Eevee recibe energía de sus amigos.\n"
+            "Sube todas sus estadísticas.")),
         .effect = EFFECT_EXTREME_EVOBOOST,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -23074,10 +24620,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_PULVERIZING_PANCAKE] =
     {
-        .name = COMPOUND_STRING("Pulverizing Pancake"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Pulverizing Pancake"), COMPOUND_STRING("Arrojo Intempestivo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Snorlax energetically moves\n"
-            "and attacks with full force."),
+            "and attacks with full force."), COMPOUND_STRING(
+        "Snorlax se mueve con energía\n"
+        "y ataca con toda su fuerza.")),
         .effect = EFFECT_HIT,
         .power = 210,
         .type = TYPE_NORMAL,
@@ -23090,10 +24638,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_GENESIS_SUPERNOVA] =
     {
-        .name = COMPOUND_STRING("Genesis Supernova"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Genesis Supernova"), COMPOUND_STRING("Supernova Original")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Mew attacks with full force.\n"
-            "Psychically charges terrain."),
+            "Psychically charges terrain."), COMPOUND_STRING(
+        "Mew ataca con fuerza total\n"
+        "y activa campo psíquico.")),
         .effect = EFFECT_HIT,
         .power = 185,
         .type = TYPE_PSYCHIC,
@@ -23110,10 +24660,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_SINISTER_ARROW_RAID] =
     {
-        .name = COMPOUND_STRING("Sinister Arrow Raid"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Sinister Arrow Raid"), COMPOUND_STRING("Aluvión Flechas Sombrías")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Decidueye shoots countless\n"
-            "arrows with full force."),
+            "arrows with full force."), COMPOUND_STRING(
+        "Decidueye lanza flechas con\n"
+        "toda su fuerza.")),
         .effect = EFFECT_HIT,
         .power = 180,
         .type = TYPE_GHOST,
@@ -23126,10 +24678,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_MALICIOUS_MOONSAULT] =
     {
-        .name = COMPOUND_STRING("Malicious Moonsault"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Malicious Moonsault"), COMPOUND_STRING("Hiperplancha Oscura")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Incineroar crashes into\n"
-            "the target with full force."),
+            "the target with full force."), COMPOUND_STRING(
+        "Incineroar se lanza contra\n"
+        "el rival con toda su fuerza.")),
         .effect = EFFECT_HIT,
         .power = 180,
         .type = TYPE_DARK,
@@ -23143,10 +24697,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_OCEANIC_OPERETTA] =
     {
-        .name = COMPOUND_STRING("Oceanic Operetta"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Oceanic Operetta"), COMPOUND_STRING("Sinfonía Diva Marina")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Primarina summons a massive\n"
-            "amount of water at the foe."),
+            "amount of water at the foe."), COMPOUND_STRING(
+        "Primarina invoca una gran\n"
+        "masa de agua al enemigo.")),
         .effect = EFFECT_HIT,
         .power = 195,
         .type = TYPE_WATER,
@@ -23159,10 +24715,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_SPLINTERED_STORMSHARDS] =
     {
-        .name = COMPOUND_STRING("Splintered Stormshards"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Splintered Stormshards"), COMPOUND_STRING("Tempestad Rocosa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lycanroc attacks with full\n"
-            "force. Removes all terrain."),
+            "force. Removes all terrain."), COMPOUND_STRING(
+        "Lycanroc ataca con fuerza y\n"
+        "elimina el campo activo.")),
         .effect = EFFECT_ICE_SPINNER,
         .power = 190,
         .type = TYPE_ROCK,
@@ -23175,10 +24733,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_LETS_SNUGGLE_FOREVER] =
     {
-        .name = COMPOUND_STRING("Let's Snuggle Forever"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Let's Snuggle Forever"), COMPOUND_STRING("Somanta Amistosa")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Mimikyu punches the target\n"
-            "with full force."),
+            "with full force."), COMPOUND_STRING(
+        "Mimikyu golpea al enemigo\n"
+        "con todo su cariño brutal.")),
         .effect = EFFECT_HIT,
         .power = 190,
         .type = TYPE_FAIRY,
@@ -23191,10 +24751,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_CLANGOROUS_SOULBLAZE] =
     {
-        .name = COMPOUND_STRING("Clangorous Soulblaze"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Clangorous Soulblaze"), COMPOUND_STRING("Estruendo Implacable")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Kommo-o attacks with full\n"
-            "force. Raises all stats."),
+            "force. Raises all stats."), COMPOUND_STRING(
+        "Kommo-o ataca con fuerza y\n"
+        "sube todas sus estadísticas.")),
         .effect = EFFECT_HIT,
         .power = 185,
         .type = TYPE_DRAGON,
@@ -23219,10 +24781,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_GUARDIAN_OF_ALOLA] =
     {
-        .name = COMPOUND_STRING("Guardian of Alola"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Guardian of Alola"), COMPOUND_STRING("Cólera del Guardián")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "The Land Spirit Pokémon\n"
-            "greatly reduces the foe's HP."),
+            "greatly reduces the foe's HP."), COMPOUND_STRING(
+        "Los Guardianes reducen gran\n"
+        "parte de los PS del enemigo.")),
         .effect = EFFECT_FIXED_PERCENT_DAMAGE,
         .power = 1,
         .type = TYPE_FAIRY,
@@ -23236,10 +24800,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_SEARING_SUNRAZE_SMASH] =
     {
-        .name = COMPOUND_STRING("Searing Sunraze Smash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Searing Sunraze Smash"), COMPOUND_STRING("Embestida Solar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Solgaleo attacks with full\n"
-            "force. Ignores Abilities."),
+            "force. Ignores Abilities."), COMPOUND_STRING(
+        "Solgaleo embiste con fuerza,\n"
+        "ignorando habilidades.")),
         .effect = EFFECT_HIT,
         .power = 200,
         .type = TYPE_STEEL,
@@ -23253,10 +24819,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_MENACING_MOONRAZE_MAELSTROM] =
     {
-        .name = COMPOUND_STRING("Menacing Moonraze Maelstrom"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Menacing Moonraze Maelstrom"), COMPOUND_STRING("Deflagración Lunar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Lunala attacks with full\n"
-            "force. Ignores Abilities."),
+            "force. Ignores Abilities."), COMPOUND_STRING(
+        "Lunala lanza un ataque total\n"
+        "que ignora habilidades.")),
         .effect = EFFECT_HIT,
         .power = 200,
         .type = TYPE_GHOST,
@@ -23270,10 +24838,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_LIGHT_THAT_BURNS_THE_SKY] =
     {
-        .name = COMPOUND_STRING("Light That Burns the Sky"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Light That Burns the Sky"), COMPOUND_STRING("Fotodestrucción Apocalíptica")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Uses Atk or Sp. Atk, whicher\n"
-            "is higher. Ignores Abilities."),
+            "is higher. Ignores Abilities."), COMPOUND_STRING(
+        "Necrozma usa su mayor estad. de\n"
+        "ataque. Ignora habilidades.")),
         .effect = EFFECT_PHOTON_GEYSER,
         .power = 200,
         .type = TYPE_PSYCHIC,
@@ -23287,10 +24857,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     },
     [MOVE_SOUL_STEALING_7_STAR_STRIKE] =
     {
-        .name = COMPOUND_STRING("Soul-Stealing 7-Star Strike"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Soul-Stealing 7-Star Strike"), COMPOUND_STRING("Constelación Robaalmas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Marshadow punches and\n"
-            "kicks with full force."),
+            "kicks with full force."), COMPOUND_STRING(
+        "Marshadow golpea con puños y\n"
+        "patadas a máxima potencia.")),
         .effect = EFFECT_HIT,
         .power = 195,
         .type = TYPE_GHOST,
@@ -23304,7 +24876,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_GUARD] =
     {
-        .name = COMPOUND_STRING("Max Guard"),
+        .name = MOD_PICK(COMPOUND_STRING("Max Guard"), COMPOUND_STRING("Maxibarrera")),
         .description = COMPOUND_STRING(
             "Evades attack, but may fail\n"
             "if used in succession."),
@@ -23325,10 +24897,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_FLARE] =
     {
-        .name = COMPOUND_STRING("Max Flare"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Flare"), COMPOUND_STRING("Maxignición")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Fire Dynamax attack.\n"
-            "Summons harsh sunlight."),
+            "Summons harsh sunlight."), COMPOUND_STRING(
+            "Ataque Dinamax de Fuego. Intensifica\n"
+            "el sol durante 5 turnos.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_FIRE,
@@ -23345,10 +24919,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_FLUTTERBY] =
     {
-        .name = COMPOUND_STRING("Max Flutterby"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Flutterby"), COMPOUND_STRING("Maxinsecto")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Bug Dynamax attack.\n"
-            "Lowers foes' Sp. Atk."),
+            "Lowers foes' Sp. Atk."), COMPOUND_STRING(
+            "Ataque Dinamax de tipo Bicho.\n"
+            "Baja el At. Esp. del rival.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_BUG,
@@ -23367,10 +24943,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_LIGHTNING] =
     {
-        .name = COMPOUND_STRING("Max Lightning"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Lightning"), COMPOUND_STRING("Maxitormenta")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Electric Dynamax attack.\n"
-            "Makes terrain electrified."),
+            "Makes terrain electrified."), COMPOUND_STRING(
+            "Ataque Dinamax  Eléctrico.\n"
+            "Activa el campo eléctrico.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_ELECTRIC,
@@ -23387,10 +24965,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_STRIKE] =
     {
-        .name = COMPOUND_STRING("Max Strike"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Strike"), COMPOUND_STRING("Maxiataque")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Normal Dynamax attack.\n"
-            "Lowers foes' Speed."),
+            "Lowers foes' Speed."), COMPOUND_STRING(
+            "Ataque Dinamax Normal.\n"
+            "Baja la Velocidad del rival.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -23409,10 +24989,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_KNUCKLE] =
     {
-        .name = COMPOUND_STRING("Max Knuckle"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Knuckle"), COMPOUND_STRING("Maxipuño")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Fighting Dynamax attack.\n"
-            "Raises allies' Attack."),
+            "Raises allies' Attack."), COMPOUND_STRING(
+            "Ataque Dinamax Lucha.\n"
+            "Sube el Ataque de aliados.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_FIGHTING,
@@ -23432,10 +25014,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_PHANTASM] =
     {
-        .name = COMPOUND_STRING("Max Phantasm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Phantasm"), COMPOUND_STRING("Maxiespectro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Ghost Dynamax attack.\n"
-            "Lowers foes' Defense."),
+            "Lowers foes' Defense."), COMPOUND_STRING(
+            "Ataque Dinamax Fantasma.\n"
+            "Baja la Defensa del rival.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_GHOST,
@@ -23454,7 +25038,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_HAILSTORM] =
     {
-        .name = COMPOUND_STRING("Max Hailstorm"),
+        .name = MOD_PICK(COMPOUND_STRING("Max Hailstorm"), COMPOUND_STRING("Maxihelada")),
         .description = COMPOUND_STRING(
             "Ice Dynamax attack.\n"
         #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
@@ -23478,10 +25062,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_OOZE] =
     {
-        .name = COMPOUND_STRING("Max Ooze"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Ooze"), COMPOUND_STRING("Maxiácido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Poison Dynamax attack.\n"
-            "Raises allies' Sp. Atk."),
+            "Raises allies' Sp. Atk."), COMPOUND_STRING(
+            "Ataque Dinamax Veneno.\n"
+            "Sube el At. Esp. de aliados.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_POISON,
@@ -23501,10 +25087,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_GEYSER] =
     {
-        .name = COMPOUND_STRING("Max Geyser"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Geyser"), COMPOUND_STRING("Maxichorro")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Water Dynamax attack.\n"
-            "Summons rain."),
+            "Summons rain."), COMPOUND_STRING(
+            "Ataque Dinamax Agua. Provoca\n"
+            "lluvia durante 5 turnos.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_WATER,
@@ -23521,10 +25109,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_AIRSTREAM] =
     {
-        .name = COMPOUND_STRING("Max Airstream"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Airstream"), COMPOUND_STRING("Maxiciclón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Flying Dynamax attack.\n"
-            "Raises allies' Speed."),
+            "Raises allies' Speed."), COMPOUND_STRING(
+            "Ataque Dinamax Volador.\n"
+            "Sube la Velocidad de aliados.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_FLYING,
@@ -23544,10 +25134,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_STARFALL] =
     {
-        .name = COMPOUND_STRING("Max Starfall"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Starfall"), COMPOUND_STRING("Maxiestela")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Fairy Dynamax attack.\n"
-            "Turns the terrain misty."),
+            "Turns the terrain misty."), COMPOUND_STRING(
+            "Ataque Dinamax Hada.\n"
+            "Activa el campo nebuloso.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_FAIRY,
@@ -23564,10 +25156,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_WYRMWIND] =
     {
-        .name = COMPOUND_STRING("Max Wyrmwind"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Wyrmwind"), COMPOUND_STRING("Maxidraco")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Dragon Dynamax attack.\n"
-            "Lowers foes' Attack."),
+            "Lowers foes' Attack."), COMPOUND_STRING(
+            "Ataque Dinamax Dragón.\n"
+            "Baja el Ataque del rival.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_DRAGON,
@@ -23586,10 +25180,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_MINDSTORM] =
     {
-        .name = COMPOUND_STRING("Max Mindstorm"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Mindstorm"), COMPOUND_STRING("Maxionda")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Psychic Dynamax attack.\n"
-            "Turns the terrain weird."),
+            "Turns the terrain weird."), COMPOUND_STRING(
+            "Ataque Dinamax Psíquico.\n"
+            "Activa el campo psíquico.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_PSYCHIC,
@@ -23606,10 +25202,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_ROCKFALL] =
     {
-        .name = COMPOUND_STRING("Max Rockfall"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Rockfall"), COMPOUND_STRING("Maxilito")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Rock Dynamax attack.\n"
-            "Summons a sandstorm."),
+            "Summons a sandstorm."), COMPOUND_STRING(
+            "Ataque Dinamax de tipo Roca.\n"
+            "Desata una tormenta de arena.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_ROCK,
@@ -23626,10 +25224,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_QUAKE] =
     {
-        .name = COMPOUND_STRING("Max Quake"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Quake"), COMPOUND_STRING("Maxitemblor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Ground Dynamax attack.\n"
-            "Raises allies' Sp. Def."),
+            "Raises allies' Sp. Def."), COMPOUND_STRING(
+            "Ataque Dinamax Roca.\n"
+            "Desata una tormenta de arena.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_GROUND,
@@ -23650,10 +25250,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_DARKNESS] =
     {
-        .name = COMPOUND_STRING("Max Darkness"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Darkness"), COMPOUND_STRING("Maxisombra")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Dark Dynamax attack.\n"
-            "Lowers foes' Sp. Def."),
+            "Lowers foes' Sp. Def."), COMPOUND_STRING(
+            "Ataque Dinamax Siniestro.\n"
+            "Baja la Def. Esp. del rival.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 1,
         .type = TYPE_DARK,
@@ -23672,10 +25274,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_OVERGROWTH] =
     {
-        .name = COMPOUND_STRING("Max Overgrowth"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Overgrowth"), COMPOUND_STRING("Maxiflora")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Grass Dynamax attack.\n"
-            "Turns the terrain grassy."),
+            "Turns the terrain grassy."), COMPOUND_STRING(
+            "Ataque Dinamax Planta.\n"
+            "Activa el campo de hierba.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_GRASS,
@@ -23692,10 +25296,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MAX_STEELSPIKE] =
     {
-        .name = COMPOUND_STRING("Max Steelspike"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("Max Steelspike"), COMPOUND_STRING("Maximetal")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "Steel Dynamax attack.\n"
-            "Raises allies' Defense."),
+            "Raises allies' Defense."), COMPOUND_STRING(
+            "Ataque Dinamax Acero.\n"
+            "Sube la Defensa de aliados.")),
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_STEEL,
@@ -23715,10 +25321,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_VINE_LASH] =
     {
-        .name = COMPOUND_STRING("G-Max Vine Lash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Vine Lash"), COMPOUND_STRING("Gigalianas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Venusaur attack.\n"
-            "Hurts non-Grass for 4 turns."),    //ANIM TODO
+            "Hurts non-Grass for 4 turns."), COMPOUND_STRING(
+            "Ataque Gigamax de Venusaur.\n"
+            "Hiere durante 4 turnos.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_GRASS,
@@ -23735,10 +25343,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_WILDFIRE] =
     {
-        .name = COMPOUND_STRING("G-Max Wildfire"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Wildfire"), COMPOUND_STRING("Gigallamarada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Charizard attack.\n"
-            "Hurts non-Fire for 4 turns."),    //ANIM TODO
+            "Hurts non-Fire for 4 turns."), COMPOUND_STRING(
+            "Ataque Gigamax de Charizard.\n"
+            "Hiere durante 4 turnos.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_FIRE,
@@ -23755,10 +25365,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_CANNONADE] =
     {
-        .name = COMPOUND_STRING("G-Max Cannonade"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Cannonade"), COMPOUND_STRING("Gigacañonazo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Blastoise attack.\n"
-            "Hurts non-Water for 4 turns."),    //ANIM TODO
+            "Hurts non-Water for 4 turns."), COMPOUND_STRING(
+            "Ataque Gigamax de Blastoise.\n"
+            "Hiere durante 4 turnos.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_WATER,
@@ -23775,10 +25387,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_BEFUDDLE] =
     {
-        .name = COMPOUND_STRING("G-Max Befuddle"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Befuddle"), COMPOUND_STRING("Gigaestupor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Butterfree attack.\n"
-            "Poison/paralyze/sleep foes."),    //ANIM TODO
+            "Poison/paralyze/sleep foes."), COMPOUND_STRING(
+            "Ataque Gigamax de Butterfree.\n"
+            "Envenena, paraliza o duerme.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_BUG,
@@ -23797,10 +25411,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_VOLT_CRASH] =
     {
-        .name = COMPOUND_STRING("G-Max Volt Crash"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Volt Crash"), COMPOUND_STRING("Gigatronada")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Pikachu attack.\n"
-            "Paralyzes opponents."),    //ANIM TODO
+            "Paralyzes opponents."), COMPOUND_STRING(
+            "Ataque Gigamax de Pikachu.\n"
+            "Paraliza a los oponentes.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_ELECTRIC,
@@ -23818,10 +25434,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_GOLD_RUSH] =
     {
-        .name = COMPOUND_STRING("G-Max Gold Rush"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Gold Rush"), COMPOUND_STRING("Gigamonedas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Meowth attack.\n"
-            "Confuses opponents."),    //ANIM TODO
+            "Confuses opponents."), COMPOUND_STRING(
+            "Ataque Gigamax de Meowth.\n"
+            "Confunde y da dinero.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_NORMAL,
@@ -23842,10 +25460,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_CHI_STRIKE] =
     {
-        .name = COMPOUND_STRING("G-Max Chi Strike"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Chi Strike"), COMPOUND_STRING("Gigapuñición")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Machamp attack.\n"
-            "Ups allies' critical ratio."),    //ANIM TODO
+            "Ups allies' critical ratio."), COMPOUND_STRING(
+            "Ataque Gigamax de Machamp.\n"
+            "Sube la prob. de crítico.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_FIGHTING,
@@ -23864,10 +25484,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_TERROR] =
     {
-        .name = COMPOUND_STRING("G-Max Terror"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Terror"), COMPOUND_STRING("Gigaaparición")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Gengar attack.\n"
-            "Prevents the foe's escape."),    //ANIM TODO
+            "Prevents the foe's escape."), COMPOUND_STRING(
+            "Ataque Gigamax de Gengar.\n"
+            "Impide huir al enemigo.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_GHOST,
@@ -23885,10 +25507,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_FOAM_BURST] =
     {
-        .name = COMPOUND_STRING("G-Max Foam Burst"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Foam Burst"), COMPOUND_STRING("Gigaespuma")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Kingler attack.\n"
-            "Harshly lowers foes' Speed."),    //ANIM TODO
+            "Harshly lowers foes' Speed."), COMPOUND_STRING(
+            "Ataque Gigamax de Kingler.\n"
+            "Baja mucho la Veloc. rival.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_WATER,
@@ -23907,10 +25531,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_RESONANCE] =
     {
-        .name = COMPOUND_STRING("G-Max Resonance"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Resonance"), COMPOUND_STRING("Gigamelodía")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Lapras attack.\n"
-            "Reduces damage for 5 turns."),    //ANIM TODO
+            "Reduces damage for 5 turns."), COMPOUND_STRING(
+            "Ataque Gigamax de Lapras. Baja\n"
+            "el daño durante 5 turnos.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_ICE,
@@ -23928,10 +25554,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_CUDDLE] =
     {
-        .name = COMPOUND_STRING("G-Max Cuddle"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Cuddle"), COMPOUND_STRING("Gigaternura")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Eevee attack.\n"
-            "Infatuates opponents."),    //ANIM TODO
+            "Infatuates opponents."), COMPOUND_STRING(
+            "Ataque Gigamax de Eevee.\n"
+            "Enamora a los oponentes.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_NORMAL,
@@ -23949,10 +25577,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_REPLENISH] =
     {
-        .name = COMPOUND_STRING("G-Max Replenish"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Replenish"), COMPOUND_STRING("Gigarreciclaje")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Snorlax attack.\n"
-            "May restore eaten Berries."),    //ANIM TODO
+            "May restore eaten Berries."), COMPOUND_STRING(
+            "Ataque G-max de Snorlax.\n"
+            "Recupera Bayas consumidas.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_NORMAL,
@@ -23972,10 +25602,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_MALODOR] =
     {
-        .name = COMPOUND_STRING("G-Max Malodor"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Malodor"), COMPOUND_STRING("Gigapestilencia")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Garbodor attack.\n"
-            "Poisons opponents."),    //ANIM TODO
+            "Poisons opponents."), COMPOUND_STRING(
+            "Ataque G-max de Garbodor.\n"
+            "Envenena a los oponentes.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_POISON,
@@ -23993,10 +25625,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_MELTDOWN] =
     {
-        .name = COMPOUND_STRING("G-Max Meltdown"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Meltdown"), COMPOUND_STRING("Gigafundido")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Melmetal attack.\n"
-            "Torments opponents."),    //ANIM TODO
+            "Torments opponents."), COMPOUND_STRING(
+            "Ataque Gigamax de Melmetal.\n"
+            "Impide repetir el último ataque.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_STEEL,
@@ -24014,10 +25648,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_DRUM_SOLO] =
     {
-        .name = COMPOUND_STRING("G-Max Drum Solo"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Drum Solo"), COMPOUND_STRING("Gigarredoble")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Rillaboom attack.\n"
-            "Ignores target's Ability."),    //ANIM TODO
+            "Ignores target's Ability."), COMPOUND_STRING(
+            "Ataque Gigamax de Rillaboom.\n"
+            "Ignora la habilidad rival.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_GRASS,
@@ -24035,10 +25671,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_FIREBALL] =
     {
-        .name = COMPOUND_STRING("G-Max Fireball"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Fireball"), COMPOUND_STRING("Gigaesfera ígnea")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Cinderace attack.\n"
-            "Ignores target's Ability."),    //ANIM TODO
+            "Ignores target's Ability."), COMPOUND_STRING(
+            "Ataque Gigamax de Cinderace.\n"
+            "Ignora la habilidad rival.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_FIRE,
@@ -24056,10 +25694,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_HYDROSNIPE] =
     {
-        .name = COMPOUND_STRING("G-Max Hydrosnipe"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Hydrosnipe"), COMPOUND_STRING("Gigadisparo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Inteleon attack.\n"
-            "Ignores target's Ability."),    //ANIM TODO
+            "Ignores target's Ability."), COMPOUND_STRING(
+            "Ataque Gigamax de Inteleon.\n"
+            "Ignora la habilidad rival.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_WATER,
@@ -24077,10 +25717,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_WIND_RAGE] =
     {
-        .name = COMPOUND_STRING("G-Max Wind Rage"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Wind Rage"), COMPOUND_STRING("Gigahuracán")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Corviknight attack.\n"
-            "Removes foe's walls of light."),    //ANIM TODO
+            "Removes foe's walls of light."), COMPOUND_STRING(
+            "Ataque Gigamax de Corviknight.\n"
+            "Elimina pantallas del rival.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_FLYING,
@@ -24097,10 +25739,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_GRAVITAS] =
     {
-        .name = COMPOUND_STRING("G-Max Gravitas"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Gravitas"), COMPOUND_STRING("Gigabóveda")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Orbeetle attack.\n"
-            "Changes gravity for 5 turns."),    //ANIM TODO
+            "Changes gravity for 5 turns."), COMPOUND_STRING(
+            "Ataque Gigamax de Orbeetle.\n"
+            "Activa gravedad 5 turnos.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_PSYCHIC,
@@ -24118,10 +25762,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_STONESURGE] =
     {
-        .name = COMPOUND_STRING("G-Max Stonesurge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Stonesurge"), COMPOUND_STRING("Gigatrampa rocas")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Drednaw attack.\n"
-            "Scatters sharp rocks."),    //ANIM TODO
+            "Scatters sharp rocks."), COMPOUND_STRING(
+            "Ataque Gigamax de Drednaw.\n"
+            "Coloca rocas afiladas.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_WATER,
@@ -24138,10 +25784,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_VOLCALITH] =
     {
-        .name = COMPOUND_STRING("G-Max Volcalith"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Volcalith"), COMPOUND_STRING("Gigarroca ígnea")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Coalossal attack.\n"
-            "Hurts non-Rock for 4 turns."),    //ANIM TODO
+            "Hurts non-Rock for 4 turns."), COMPOUND_STRING(
+            "Ataque Gigamax de Coalossal.\n"
+            "Daña durante 4 turnos.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_ROCK,
@@ -24158,10 +25806,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_TARTNESS] =
     {
-        .name = COMPOUND_STRING("G-Max Tartness"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Tartness"), COMPOUND_STRING("Gigacorrosión")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Flapple attack.\n"
-            "Lowers foes' evasiveness."),    //ANIM TODO
+            "Lowers foes' evasiveness."), COMPOUND_STRING(
+            "Ataque Gigamax de Flapple.\n"
+            "Baja la evasión del rival.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_GRASS,
@@ -24180,10 +25830,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_SWEETNESS] =
     {
-        .name = COMPOUND_STRING("G-Max Sweetness"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Sweetness"), COMPOUND_STRING("Giganéctar")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Appletun attack.\n"
-            "Heals suffering allies."),    //ANIM TODO
+            "Heals suffering allies."), COMPOUND_STRING(
+            "Ataque Gigamax de Appletun.\n"
+            "Cura los estados del aliado.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_GRASS,
@@ -24201,10 +25853,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_SANDBLAST] =
     {
-        .name = COMPOUND_STRING("G-Max Sandblast"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Sandblast"), COMPOUND_STRING("Gigapolvareda")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Sandaconda attack.\n"
-            "Traps the foe in a sandstorm."),    //ANIM TODO
+            "Traps the foe in a sandstorm."), COMPOUND_STRING(
+            "Ataque Gigamax de Sandaconda.\n"
+            "Atrapa en tormenta de arena.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_GROUND,
@@ -24221,10 +25875,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_STUN_SHOCK] =
     {
-        .name = COMPOUND_STRING("G-Max Stun Shock"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Stun Shock"), COMPOUND_STRING("Gigadescarga")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Toxtricity attack.\n"
-            "Poisons or paralyzes foes."),    //ANIM TODO
+            "Poisons or paralyzes foes."), COMPOUND_STRING(
+            "Ataque Gigamax de Toxtricity.\n"
+            "Envenena o paraliza al rival.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_ELECTRIC,
@@ -24243,10 +25899,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_CENTIFERNO] =
     {
-        .name = COMPOUND_STRING("G-Max Centiferno"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Centiferno"), COMPOUND_STRING("Gigacienfuegos")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Centiskorch attack.\n"
-            "Traps the foe in flames."),    //ANIM TODO
+            "Traps the foe in flames."), COMPOUND_STRING(
+            "G-max Centiskorch attack.\n"
+            "Atrapa al rival en llamas.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_FIRE,
@@ -24263,10 +25921,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_SMITE] =
     {
-        .name = COMPOUND_STRING("G-Max Smite"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Smite"), COMPOUND_STRING("Gigacastigo")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Hatterene attack.\n"
-            "Confuses opponents."),    //ANIM TODO
+            "Confuses opponents."), COMPOUND_STRING(
+            "Ataque Gigamax de Hatterene.\n"
+            "Confunde al oponente.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_FAIRY,
@@ -24285,10 +25945,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_SNOOZE] =
     {
-        .name = COMPOUND_STRING("G-Max Snooze"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Snooze"), COMPOUND_STRING("Gigasopor")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Grimmsnarl attack.\n"
-            "Lulls the foe to sleep."),    //ANIM TODO
+            "Lulls the foe to sleep."), COMPOUND_STRING(
+            "Ataque Gigamax Grimmsnarl.\n"
+            "Adormece al enemigo.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_DARK,
@@ -24306,10 +25968,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_FINALE] =
     {
-        .name = COMPOUND_STRING("G-Max Finale"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Finale"), COMPOUND_STRING("Gigacolofón")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Alcremie attack.\n"
-            "Heals allies' HP."),    //ANIM TODO
+            "Heals allies' HP."), COMPOUND_STRING(
+            "Ataque Gigamax de Alcremie.\n"
+            "Cura los PS del aliado.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_FAIRY,
@@ -24329,10 +25993,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_STEELSURGE] =
     {
-        .name = COMPOUND_STRING("G-Max Steelsurge"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Steelsurge"), COMPOUND_STRING("Gigatrampa acero")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Copperajah attack.\n"
-            "Scatters sharp spikes."),    //ANIM TODO
+            "Scatters sharp spikes."), COMPOUND_STRING(
+            "Ataque Gigamax Copperajah.\n"
+            "Coloca púas de acero.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_STEEL,
@@ -24349,10 +26015,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_DEPLETION] =
     {
-        .name = COMPOUND_STRING("G-Max Depletion"),
-        .description = COMPOUND_STRING(
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Depletion"), COMPOUND_STRING("Gigadesgaste")),
+        .description = MOD_PICK(COMPOUND_STRING(
             "G-Max Duraludon attack.\n"
-            "Reduces target's PP."),    //ANIM TODO
+            "Reduces target's PP."), COMPOUND_STRING(
+            "Ataque Gigamax Duraludon.\n"
+            "Reduce los PP del objetivo.")),    //ANIM TODO
         .effect = EFFECT_MAX_MOVE,
         .power = 10,
         .type = TYPE_DRAGON,
@@ -24369,7 +26037,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_ONE_BLOW] =
     {
-        .name = COMPOUND_STRING("G-Max One Blow"),
+        .name = MOD_PICK(COMPOUND_STRING("G-Max One Blow"), COMPOUND_STRING("Gigagolpe brusco")),
         .description = COMPOUND_STRING(    //ANIM TODO
             "G-Max Urshifu attack.\n"
             "Can ignore Max Guard."),
@@ -24387,7 +26055,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_G_MAX_RAPID_FLOW] =
     {
-        .name = COMPOUND_STRING("G-Max Rapid Flow"),
+        .name = MOD_PICK(COMPOUND_STRING("G-Max Rapid Flow"), COMPOUND_STRING("Gigagolpe fluido")),
         .description = COMPOUND_STRING(    //ANIM TODO
             "G-Max Urshifu attack.\n"
             "Can ignore Max Guard."),
