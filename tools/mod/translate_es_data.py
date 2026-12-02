@@ -33,6 +33,12 @@ DATA_FILES = [
     ("src/data/items.h", r"ITEM_[A-Z0-9_]+", ("name", "description")),
     ("src/data/abilities.h", r"ABILITY_[A-Z0-9_]+", ("name", "description")),
     ("src/data/types_info.h", r"TYPE_[A-Z0-9_]+", ("name",)),
+    ("src/data/region_map/region_map_entries.h", r"MAPSEC_[A-Z0-9_]+", ("name",)),
+] + [
+    # entradas de Pokédex: nombre, categoría y descripción de cada especie
+    (f"src/data/pokemon/species_info/gen_{gen}_families.h", r"SPECIES_[A-Z0-9_]+",
+     ("speciesName", "categoryName", "description"))
+    for gen in range(1, 10)
 ]
 
 TABLE_FILE = "src/battle_message.c"
