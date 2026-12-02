@@ -7,6 +7,21 @@
 #undef P_MEGA_EVOLUTIONS
 #define P_MEGA_EVOLUTIONS                TRUE
 
+// MOD: la batería de la expansion comprueba las reglas originales de la
+// megaevolución (hace falta Megapiedra y solo una vez por combate). Con la
+// megaevolución libre del mod, los rivales megaevolucionan donde esas pruebas
+// esperan la forma base, así que 20 de ellas fallarían por diseño. Para que la
+// batería siga sirviendo de red de seguridad, aquí se compila con las reglas
+// originales; la megaevolución libre tiene su propia prueba en test/mod.c.
+#undef MOD_FREE_MEGA_EVOLUTION
+#define MOD_FREE_MEGA_EVOLUTION          FALSE
+#undef MOD_FREE_MEGA_NO_KEYSTONE
+#define MOD_FREE_MEGA_NO_KEYSTONE        FALSE
+#undef MOD_FREE_MEGA_NO_STONE
+#define MOD_FREE_MEGA_NO_STONE           FALSE
+#undef MOD_FREE_MEGA_UNLIMITED
+#define MOD_FREE_MEGA_UNLIMITED          FALSE
+
 #undef P_PRIMAL_REVERSIONS
 #define P_PRIMAL_REVERSIONS              TRUE
 #undef P_ULTRA_BURST_FORMS
