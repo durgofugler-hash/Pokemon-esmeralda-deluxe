@@ -9770,15 +9770,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .categoryName = MOD_PICK(_("Weather"), _("Clima")),
         .height = 3,
         .weight = 8,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Castform takes this form on bright days.\n"
             "In an experiment where is was placed in\n"
             "front of a heater, it didn't change to this\n"
-            "form. Its body is warm and toasty."), COMPOUND_STRING(
-            "Castform toma esta forma en días soleados.\n"
-            "En un experimento donde se le colocó\n"
-            "frente a un calefactor, no cambió a esta\n"
-            "forma. Su cuerpo está cálido y acogedor.")),
+            "form. Its body is warm and toasty."),
         .pokemonScale = 435,
         .pokemonOffset = -5,
         .trainerScale = 256,
@@ -9855,15 +9851,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .categoryName = MOD_PICK(_("Weather"), _("Clima")),
         .height = 3,
         .weight = 8,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This is Castform's form while it's raining.\n"
             "In an experiment where it was placed in a\n"
             "shower, it didn't change to this form. Its\n"
-            "body is soft, slightly swollen with water."), COMPOUND_STRING(
-            "Esta es la forma de Castform mientras llueve.\n"
-            "En un experimento donde se le colocó en\n"
-            "una ducha, no cambió a esta forma. Su cuerpo\n"
-            "es suave, ligeramente hinchado con agua.")),
+            "body is soft, slightly swollen with water."),
         .pokemonScale = 435,
         .pokemonOffset = -5,
         .trainerScale = 256,
@@ -9939,15 +9931,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .categoryName = MOD_PICK(_("Weather"), _("Clima")),
         .height = 3,
         .weight = 8,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This is Castform's form in a hailstorm.\n"
             "In an experiment where it was placed\n"
             "in a freezer, it didn't change to this form.\n"
-            "Its cold skin is as smooth as ice."), COMPOUND_STRING(
-            "Esta es la forma de una tormenta\n"
-            "de granizo. En un experimento donde se le\n"
-            "colocó en un congelador, no cambió a esta\n"
-            "forma. Su piel fría es tan lisa como el hielo.")),
+            "Its cold skin is as smooth as ice."),
         .pokemonScale = 435,
         .pokemonOffset = -5,
         .trainerScale = 256,
@@ -13645,15 +13633,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .categoryName = MOD_PICK(_("Continent"), _("Continente")),
         .height = 50,
         .weight = 9997,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "When Groudon howled, the earth swelled and\n"
             "the land grew wide. The sun blazed atop\n"
             "and all the world around the creature\n"
-            "was enveloped in incandescent heat."), COMPOUND_STRING(
-            "Cuando Groudon aulló, la tierra se hinchó y\n"
-            "el suelo se expandió. El sol brillaba en lo alto\n"
-            "y todo el mundo alrededor de la criatura\n"
-            "quedó envuelto en un calor incandescente.")),
+            "was enveloped in incandescent heat."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 515,

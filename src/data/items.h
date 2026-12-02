@@ -188,13 +188,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Nest Ball"), ITEM_NAME("Nido Ball")),
         .price = 1000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A Ball that works\n"
             "better on weaker\n"
-            "Pokémon."), COMPOUND_STRING(
-            "Una Poké Ball que\n"
-            "funciona mejor con\n"
-            "Pokémon más débiles.")),
+            "Pokémon."),
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -248,10 +245,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A Ball that gains\n"
             "power in battles\n"
-            "taking many turns."), COMPOUND_STRING(
-            "Aumenta efectividad\n"
-            "con el paso de los\n"
-            "turnos.")),
+            "taking many turns."), COMPOUND_STRING("Aumenta\n"
+            "efectividad con el\n"
+            "paso de los turnos.")),
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -282,13 +278,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Repeat Ball"), ITEM_NAME("Acopio Ball")),
         .price = 1000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A Ball that works\n"
             "better on Pokémon\n"
-            "caught before."), COMPOUND_STRING(
-            "Funciona mejor si\n"
-            "ya habías capturado\n"
-            "a ese Pokémon.")),
+            "caught before."),
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -304,10 +297,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A cozy Ball that\n"
             "makes Pokémon\n"
-            "quickly friendly."), COMPOUND_STRING(
-            "Es acogedora, y hace\n"
-            "a los Pokémon más\n"
-            "amigables.")),
+            "quickly friendly."), COMPOUND_STRING("Es acogedora, y\n"
+            "hace a los Pokémon\n"
+            "más amigables.")),
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -399,10 +391,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A Ball that works\n"
             "better on the\n"
-            "opposite gender."), COMPOUND_STRING(
-            "Funciona mejor si el\n"
-            "Pokémon es de género\n"
-            "opuesto.")),
+            "opposite gender."), COMPOUND_STRING("Funciona mejor si\n"
+            "el Pokémon es de\n"
+            "género opuesto.")),
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -497,9 +488,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A special Ball that\n"
             "is used in the Bug-\n"
-            "Catching Contest."), COMPOUND_STRING(
-            "Se usa solo en el\n"
-            "Concurso Cazabichos.")),
+            "Catching Contest."), COMPOUND_STRING("Se usa solo en el\n"
+            "Concurso\n"
+            "Cazabichos.")),
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -642,9 +633,9 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffectParam = 255,
         .description = MOD_PICK(COMPOUND_STRING(
             "Fully restores the\n"
-            "HP of a Pokémon."), COMPOUND_STRING(
-            "Restaura totalmente\n"
-            "PS de un Pokémon.")),
+            "HP of a Pokémon."), COMPOUND_STRING("Restaura\n"
+            "totalmente PS de\n"
+            "un Pokémon.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -661,13 +652,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Full Restore"), ITEM_NAME("Restaurar todo")),
         .price = 3000,
         .holdEffectParam = 255,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Fully restores the\n"
             "HP and status of a\n"
-            "Pokémon."), COMPOUND_STRING(
-            "Restaura totalmente\n"
-            "los PS y el estado de\n"
-            "un Pokémon.")),
+            "Pokémon."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -686,10 +674,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Revives a fainted\n"
             "Pokémon with half\n"
-            "its HP."), COMPOUND_STRING(
-            "Revive a un Pokémon\n"
-            "derrotado con 50% de\n"
-            "sus PS.")),
+            "its HP."), COMPOUND_STRING("Revive a un\n"
+            "Pokémon derrotado\n"
+            "con 50% de sus PS.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HEALTH_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -865,13 +852,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Heal Powder"), ITEM_NAME("Polvo curación")),
         .price = (I_PRICE >= GEN_7) ? 300 : 450,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A bitter powder\n"
             "that heals all\n"
-            "status problems."), COMPOUND_STRING(
-            "Un polvo amargo que\n"
-            "cura todos los\n"
-            "problemas de estado.")),
+            "status problems."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STATUS_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -1012,9 +996,8 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .description = MOD_PICK(COMPOUND_STRING(
             "Awakens a sleeping\n"
-            "Pokémon."), COMPOUND_STRING(
-            "Despierta al Pokémon\n"
-            "dormido.")),
+            "Pokémon."), COMPOUND_STRING("Despierta al\n"
+            "Pokémon dormido.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STATUS_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -1053,9 +1036,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Restores the PP\n"
             "of a selected move\n"
-            "by 10."), COMPOUND_STRING(
-            "Restaura los PP de\n"
-            "un movimiento en 10.")),
+            "by 10."), COMPOUND_STRING("Restaura los PP de\n"
+            "un movimiento en\n"
+            "10.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PP_RECOVERY,
         .type = ITEM_USE_PARTY_MENU_MOVES,
@@ -1075,9 +1058,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Fully restores the\n"
             "PP of a selected\n"
-            "move."), COMPOUND_STRING(
-            "Restaura al 100% los\n"
-            "PP de un ataque.")),
+            "move."), COMPOUND_STRING("Restaura al 100%\n"
+            "los PP de un\n"
+            "ataque.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PP_RECOVERY,
         .type = ITEM_USE_PARTY_MENU_MOVES,
@@ -1119,10 +1102,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Fully restores the\n"
             "PP of a Pokémon's\n"
-            "moves."), COMPOUND_STRING(
-            "Restaura al 100% los\n"
-            "PP de ataques de\n"
-            "un Pokémon.")),
+            "moves."), COMPOUND_STRING("Restaura al 100%\n"
+            "los PP de ataques\n"
+            "de un Pokémon.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PP_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -1268,13 +1250,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Lava Cookie"), ITEM_NAME("Galleta lava")),
         .price = (I_PRICE >= GEN_7) ? 350 : 200,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A local specialty\n"
             "that heals all\n"
-            "status problems."), COMPOUND_STRING(
-            "Especialidad local\n"
-            "que cura todos los\n"
-            "problemas de estado.")),
+            "status problems."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STATUS_RECOVERY,
         .type = ITEM_USE_PARTY_MENU,
@@ -1410,9 +1389,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Raises the base\n"
             "Attack stat of one\n"
-            "Pokémon."), COMPOUND_STRING(
-            "Aumenta Ataque base\n"
-            "de un Pokémon.")),
+            "Pokémon."), COMPOUND_STRING("Aumenta Ataque\n"
+            "base de un Pokémon.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
         .type = ITEM_USE_PARTY_MENU,
@@ -1450,9 +1428,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Raises the base\n"
             "Sp. Atk stat of one\n"
-            "Pokémon."), COMPOUND_STRING(
-            "Sube Ataque Especial\n"
-            "base de un Pokémon.")),
+            "Pokémon."), COMPOUND_STRING("Sube Ataque\n"
+            "Especial base de un\n"
+            "Pokémon.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
         .type = ITEM_USE_PARTY_MENU,
@@ -1492,9 +1470,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Raises the base\n"
             "Speed stat of one\n"
-            "Pokémon."), COMPOUND_STRING(
-            "Sube Velocidad base\n"
-            "de un Pokémon.")),
+            "Pokémon."), COMPOUND_STRING("Sube Velocidad\n"
+            "base de un Pokémon.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
         .type = ITEM_USE_PARTY_MENU,
@@ -1518,9 +1495,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Raises the maximum\n"
             "PP of a selected\n"
-            "move."), COMPOUND_STRING(
-            "Aumenta máximo de\n"
-            "los PP de un ataque.")),
+            "move."), COMPOUND_STRING("Aumenta máximo de\n"
+            "los PP de un\n"
+            "ataque.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
         .type = ITEM_USE_PARTY_MENU,
@@ -1539,9 +1516,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Raises the PP of a\n"
             "move to its maximum\n"
-            "points."), COMPOUND_STRING(
-            "Aumenta los PP de un\n"
-            "movimiento al máximo.")),
+            "points."), COMPOUND_STRING("Aumenta los PP de\n"
+            "un movimiento al\n"
+            "máximo.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
         .type = ITEM_USE_PARTY_MENU,
@@ -1718,9 +1695,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Attack and\n"
-            "lowers Defense."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Huraña.")),
+            "lowers Defense."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Huraña.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1738,9 +1715,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Attack and\n"
-            "lowers Sp. Atk."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Firme.")),
+            "lowers Sp. Atk."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Firme.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1758,9 +1735,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Attack and\n"
-            "lowers Sp. Def."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Pícara.")),
+            "lowers Sp. Def."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Pícara.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1778,9 +1755,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Attack and\n"
-            "lowers Speed."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Audaz.")),
+            "lowers Speed."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Audaz.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1798,9 +1775,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Defense and\n"
-            "lowers Attack."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Osada.")),
+            "lowers Attack."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Osada.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1818,9 +1795,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Defense and\n"
-            "lowers Sp. Atk."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Agitada.")),
+            "lowers Sp. Atk."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Agitada.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1838,9 +1815,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Defense and\n"
-            "lowers Sp. Def."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Floja.")),
+            "lowers Sp. Def."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Floja.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1858,9 +1835,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Defense and\n"
-            "lowers Speed."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Relajada.")),
+            "lowers Speed."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Relajada.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1878,9 +1855,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Sp. Atk and\n"
-            "lowers Attack."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Modesta.")),
+            "lowers Attack."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Modesta.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1898,9 +1875,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Sp. Atk and\n"
-            "lowers Defense."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Afable.")),
+            "lowers Defense."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Afable.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1918,9 +1895,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Sp. Atk and\n"
-            "lowers Sp. Def."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Alocada.")),
+            "lowers Sp. Def."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Alocada.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1938,9 +1915,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Sp. Atk and\n"
-            "lowers Speed."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Mansa.")),
+            "lowers Speed."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Mansa.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1958,9 +1935,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Sp. Def and\n"
-            "lowers Attack."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Serena.")),
+            "lowers Attack."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Serena.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1978,9 +1955,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Sp. Def and\n"
-            "lowers Defense."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Amable.")),
+            "lowers Defense."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Amable.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -1998,9 +1975,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Sp. Def and\n"
-            "lowers Sp. Atk."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Cauta.")),
+            "lowers Sp. Atk."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Cauta.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -2018,9 +1995,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Sp. Def and\n"
-            "lowers Speed."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Grosera.")),
+            "lowers Speed."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Grosera.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -2038,9 +2015,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Speed and\n"
-            "lowers Attack."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Miedosa.")),
+            "lowers Attack."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Miedosa.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -2058,9 +2035,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Speed and\n"
-            "lowers Defense."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Activa.")),
+            "lowers Defense."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Activa.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -2078,9 +2055,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Speed and\n"
-            "lowers Sp. Atk."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Alegre.")),
+            "lowers Sp. Atk."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Alegre.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -2098,9 +2075,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "raises Speed and\n"
-            "lowers Sp. Def."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Ingenua.")),
+            "lowers Sp. Def."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Ingenua.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -2118,9 +2095,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "When smelled, it\n"
             "makes a Pokémon's\n"
-            "stats grow equally."), COMPOUND_STRING(
-            "Cambia la naturaleza\n"
-            "del Pokémon a Seria.")),
+            "stats grow equally."), COMPOUND_STRING("Cambia la\n"
+            "naturaleza del\n"
+            "Pokémon a Seria.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_NATURE_MINT,
         .type = ITEM_USE_PARTY_MENU,
@@ -2296,13 +2273,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Blue Flute"), ITEM_NAME("Flauta azul")),
         .price = (I_PRICE >= GEN_7) ? 20 : 100,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A glass flute that\n"
             "awakens sleeping\n"
-            "Pokémon."), COMPOUND_STRING(
-            "Una flauta de vidrio\n"
-            "que despierta a los\n"
-            "Pokémon dormidos.")),
+            "Pokémon."),
         .notConsumed = TRUE,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FLUTE,
@@ -2319,13 +2293,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Yellow Flute"), ITEM_NAME("Flauta amarilla")),
         .price = (I_PRICE >= GEN_7) ? 20 : 300,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A glass flute that\n"
             "snaps Pokémon\n"
-            "out of confusion."), COMPOUND_STRING(
-            "Una flauta de vidrio\n"
-            "que cura confusión\n"
-            "de los Pokémon.")),
+            "out of confusion."),
         .notConsumed = TRUE,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FLUTE,
@@ -2342,13 +2313,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Red Flute"), ITEM_NAME("Flauta roja")),
         .price = (I_PRICE >= GEN_7) ? 20 : 200,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A glass flute that\n"
             "snaps Pokémon\n"
-            "out of attraction."), COMPOUND_STRING(
-            "Una flauta de vidrio\n"
-            "que cura atracción\n"
-            "de los Pokémon.")),
+            "out of attraction."),
         .notConsumed = TRUE,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FLUTE,
@@ -2368,13 +2336,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Black Flute"), ITEM_NAME("Flauta negra")),
         .price = (I_PRICE >= GEN_7) ? 20 : 400,
         .holdEffectParam = 50,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A glass flute that\n"
             "keeps away wild\n"
-            "Pokémon."), COMPOUND_STRING(
-            "Una flauta de vidrio\n"
-            "que ahuyenta a los\n"
-            "Pokémon salvajes.")),
+            "Pokémon."),
         .notConsumed = TRUE,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FLUTE,
@@ -2390,12 +2355,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("White Flute"), ITEM_NAME("Flauta blanca")),
         .price = (I_PRICE >= GEN_7) ? 20 : 500,
         .holdEffectParam = 150,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A glass flute that\n"
-            "lures wild Pokémon."), COMPOUND_STRING(
-            "Una flauta de vidrio\n"
-            "que atrae a los\n"
-            "Pokémon salvajes.")),
+            "lures wild Pokémon."),
         .notConsumed = TRUE,
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FLUTE,
@@ -2416,10 +2378,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Repels weak wild\n"
             "Pokémon for 100\n"
-            "steps."), COMPOUND_STRING(
-            "Repele Pokémon\n"
-            "salvajes débiles por\n"
-            "100 pasos.")),
+            "steps."), COMPOUND_STRING("Repele Pokémon\n"
+            "salvajes débiles\n"
+            "por 100 pasos.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FIELD_USE,
         .type = ITEM_USE_BAG_MENU,
@@ -2437,10 +2398,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Repels weak wild\n"
             "Pokémon for 200\n"
-            "steps."), COMPOUND_STRING(
-            "Repele Pokémon\n"
-            "salvajes débiles por\n"
-            "200 pasos.")),
+            "steps."), COMPOUND_STRING("Repele Pokémon\n"
+            "salvajes débiles\n"
+            "por 200 pasos.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FIELD_USE,
         .type = ITEM_USE_BAG_MENU,
@@ -2458,10 +2418,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Repels weak wild\n"
             "Pokémon for 250\n"
-            "steps."), COMPOUND_STRING(
-            "Repele Pokémon\n"
-            "salvajes débiles por\n"
-            "250 pasos.")),
+            "steps."), COMPOUND_STRING("Repele Pokémon\n"
+            "salvajes débiles\n"
+            "por 250 pasos.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FIELD_USE,
         .type = ITEM_USE_BAG_MENU,
@@ -2479,10 +2438,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Makes Pokémon more\n"
             "likely to appear\n"
-            "for 100 steps."), COMPOUND_STRING(
-            "Hace a los Pokémon\n"
-            "más propensos durante\n"
-            "100 pasos.")),
+            "for 100 steps."), COMPOUND_STRING("Hace a los Pokémon\n"
+            "más propensos\n"
+            "durante 100 pasos.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FIELD_USE,
         .type = ITEM_USE_BAG_MENU,
@@ -2501,10 +2459,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Makes Pokémon more\n"
             "likely to appear\n"
-            "for 200 steps."), COMPOUND_STRING(
-            "Hace a los Pokémon\n"
-            "más propensos durante\n"
-            "200 pasos.")),
+            "for 200 steps."), COMPOUND_STRING("Hace a los Pokémon\n"
+            "más propensos\n"
+            "durante 200 pasos.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FIELD_USE,
         .type = ITEM_USE_BAG_MENU,
@@ -2523,10 +2480,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Makes Pokémon more\n"
             "likely to appear\n"
-            "for 250 steps."), COMPOUND_STRING(
-            "Hace a los Pokémon\n"
-            "más propensos durante\n"
-            "250 pasos.")),
+            "for 250 steps."), COMPOUND_STRING("Hace a los Pokémon\n"
+            "más propensos\n"
+            "durante 250 pasos.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FIELD_USE,
         .type = ITEM_USE_BAG_MENU,
@@ -2540,13 +2496,10 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_ESCAPE_ROPE] =
     {
         .name = MOD_PICK(ITEM_NAME("Escape Rope"), ITEM_NAME("Cuerda huida")),
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Use to escape\n"
             "instantly from a\n"
-            "cave or a dungeon."), COMPOUND_STRING(
-            "Úsala para escapar\n"
-            "instantáneamente de\n"
-            "cuevas o calabozos.")),
+            "cave or a dungeon."),
     #if I_KEY_ESCAPE_ROPE >= GEN_8
         .price = 0,
         .importance = 1,
@@ -2855,13 +2808,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Bottle Cap"), ITEM_NAME("Chapa plateada")),
         .price = (I_PRICE >= GEN_9) ? 20000 : 5000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A beautiful bottle\n"
             "cap that gives off\n"
-            "a silver gleam."), COMPOUND_STRING(
-            "Aumenta una stat\n"
-            "de Pokémon al 100\n"
-            "como si tuviera 31 IVs.")),
+            "a silver gleam."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -2875,13 +2825,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Gold Bottle Cap"), ITEM_NAME("Chapa dorada")),
         .price = (I_PRICE >= GEN_9) ? 60000 : 10000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A beautiful bottle\n"
             "cap that gives off\n"
-            "a golden gleam."), COMPOUND_STRING(
-            "Aumenta stats\n"
-            "de Pokémon al 100\n"
-            "como si tuviera 31 IVs.")),
+            "a golden gleam."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -2895,13 +2842,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Nugget"), ITEM_NAME("Pepita")),
         .price = 10000 * TREASURE_FACTOR,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A nugget of pure\n"
             "gold. Can be sold at\n"
-            "a high price."), COMPOUND_STRING(
-            "Una pepita de oro\n"
-            "puro. Se puede vender\n"
-            "a un alto precio.")),
+            "a high price."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -3021,13 +2965,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Big Pearl"), ITEM_NAME("Perla grande")),
         .price = (I_PRICE >= GEN_7) ? 8000 * TREASURE_FACTOR: 7500,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A lovely large pearl\n"
             "that would sell at a\n"
-            "high price."), COMPOUND_STRING(
-            "Hermosa perla grande\n"
-            "que se vendería\n"
-            "a un precio alto.")),
+            "high price."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -3072,10 +3013,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Beautiful red sand.\n"
             "Can be sold at a\n"
-            "high price."), COMPOUND_STRING(
-            "Hermosa arena roja.\n"
-            "Se puede vender a un\n"
-            "alto precio.")),
+            "high price."), COMPOUND_STRING("Hermosa arena roja.\n"
+            "Se puede vender a\n"
+            "un alto precio.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -3089,13 +3029,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Star Piece"), ITEM_NAME("Pieza estelar")),
         .price = (I_PRICE >= GEN_7) ? 12000 * TREASURE_FACTOR: 9800,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A red gem shard.\n"
             "It would sell for a\n"
-            "very high price."), COMPOUND_STRING(
-            "Un fragmento de gema\n"
-            "roja. Se vendería a\n"
-            "un precio muy alto.")),
+            "very high price."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -3117,13 +3054,10 @@ const struct ItemInfo gItemsInfo[] =
     #else
         .price = 0,
     #endif
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A fallen shard of\n"
             "a comet. It would\n"
-            "sell at a high price."), COMPOUND_STRING(
-            "Fragmento de cometa.\n"
-            "Se vendería a un\n"
-            "alto precio.")),
+            "sell at a high price."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -3157,13 +3091,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Shoal Shell"), ITEM_NAME("Concha cardumen")),
         .price = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A seashell found\n"
             "deep inside the\n"
-            "Shoal Cave."), COMPOUND_STRING(
-            "Una concha obtenida\n"
-            "de lo profundo de\n"
-            "la Cueva Cardumen.")),
+            "Shoal Cave."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -3177,13 +3108,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Red Shard"), ITEM_NAME("Parte roja")),
         .price = (I_PRICE >= GEN_7) ? 1000 : 200,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A shard from an\n"
             "ancient item. Can\n"
-            "be sold cheaply."), COMPOUND_STRING(
-            "Están muy cotizadas\n"
-            "tanto en el mercado\n"
-            "como por buscatesoros.")),
+            "be sold cheaply."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -3197,13 +3125,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Blue Shard"), ITEM_NAME("Parte azul")),
         .price = (I_PRICE >= GEN_7) ? 1000 : 200,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A shard from an\n"
             "ancient item. Can\n"
-            "be sold cheaply."), COMPOUND_STRING(
-            "Están muy cotizadas\n"
-            "tanto en el mercado\n"
-            "como por buscatesoros.")),
+            "be sold cheaply."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -3217,13 +3142,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Yellow Shard"), ITEM_NAME("Parte amarilla")),
         .price = (I_PRICE >= GEN_7) ? 1000 : 200,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A shard from an\n"
             "ancient item. Can\n"
-            "be sold cheaply."), COMPOUND_STRING(
-            "Están muy cotizadas\n"
-            "tanto en el mercado\n"
-            "como por buscatesoros.")),
+            "be sold cheaply."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SHARD,
         .type = ITEM_USE_BAG_MENU,
@@ -3254,13 +3176,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Heart Scale"), ITEM_NAME("Escama corazón")),
         .price = 100,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A lovely scale.\n"
             "It is coveted by\n"
-            "collectors."), COMPOUND_STRING(
-            "Escama preciosa\n"
-            "muy codiciada entre\n"
-            "los coleccionistas.")),
+            "collectors."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -3281,13 +3200,10 @@ const struct ItemInfo gItemsInfo[] =
     #else
         .price = 100,
     #endif
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A sweet honey that\n"
             "attracts wild\n"
-            "Pokémon when used."), COMPOUND_STRING(
-            "Dulce miel que atrae\n"
-            "a los Pokémon salvajes\n"
-            "cuando se usa.")),
+            "Pokémon when used."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STATUS_RECOVERY,
         .type = ITEM_USE_FIELD,
@@ -3321,13 +3237,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Odd Keystone"), ITEM_NAME("Piedra espíritu")),
         .price = 2100,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A vital item. Voices\n"
             "can be heard from\n"
-            "it occasionally."), COMPOUND_STRING(
-            "En ocasiones se pueden\n"
-            "oír voces del interior\n"
-            "de esta piedra.")),
+            "it occasionally."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -3361,13 +3274,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Relic Copper"), ITEM_NAME("Real de cobre")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A copper coin used\n"
             "by a civilization\n"
-            "3,000 years ago."), COMPOUND_STRING(
-            "Una moneda de cobre\n"
-            "usada antiguamente.\n"
-            "Se vende caro.")),
+            "3,000 years ago."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3381,13 +3291,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Relic Silver"), ITEM_NAME("Real de plata")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A silver coin used\n"
             "by a civilization\n"
-            "3,000 years ago."), COMPOUND_STRING(
-            "Una moneda de plata\n"
-            "usada hace mucho.\n"
-            "Se vende a un alto precio.")),
+            "3,000 years ago."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3401,13 +3308,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Relic Gold"), ITEM_NAME("Real de oro")),
         .price = (I_PRICE >= GEN_6) ? 60000 : 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A gold coin used\n"
             "by a civilization\n"
-            "3,000 years ago."), COMPOUND_STRING(
-            "Una moneda de oro\n"
-            "usada hace mucho.\n"
-            "Se vende a un alto precio.")),
+            "3,000 years ago."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3421,13 +3325,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Relic Vase"), ITEM_NAME("Ánfora antigua")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A fragile vase made\n"
             "by a civilization\n"
-            "3,000 years ago."), COMPOUND_STRING(
-            "Un jarrón hecho hace\n"
-            "mucho tiempo. Se vende\n"
-            "a un alto precio.")),
+            "3,000 years ago."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3444,10 +3345,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A bracelet made\n"
             "by a civilization\n"
-            "3,000 years ago."), COMPOUND_STRING(
-            "Una pulsera antigua.\n"
-            "Se vende a un alto\n"
-            "precio.")),
+            "3,000 years ago."), COMPOUND_STRING("Una pulsera\n"
+            "antigua. Se vende a\n"
+            "un alto precio.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3464,10 +3364,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A stone figure made\n"
             "by a civilization\n"
-            "3,000 years ago."), COMPOUND_STRING(
-            "Una estatua antigua.\n"
-            "Se vende a un alto\n"
-            "precio.")),
+            "3,000 years ago."), COMPOUND_STRING("Una estatua\n"
+            "antigua. Se vende a\n"
+            "un alto precio.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3504,10 +3403,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "An ornament that\n"
             "depicts a Pokémon\n"
-            "from Alola."), COMPOUND_STRING(
-            "Un adorno que\n"
-            "representa a un Pokémon\n"
-            "de Alola.")),
+            "from Alola."), COMPOUND_STRING("Un adorno que\n"
+            "representa a un\n"
+            "Pokémon de Alola.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_RELIC,
         .type = ITEM_USE_BAG_MENU,
@@ -3522,13 +3420,10 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_HELIX_FOSSIL] =
     {
         .name = MOD_PICK(ITEM_NAME("Helix Fossil"), ITEM_NAME("Fósil hélix")),
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A piece of an\n"
             "ancient marine\n"
-            "Pokémon's seashell."), COMPOUND_STRING(
-            "Un fragmento de una\n"
-            "concha de un antiguo\n"
-            "Pokémon marino.")),
+            "Pokémon's seashell."),
     #if I_KEY_FOSSILS >= GEN_4
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
         .pocket = POCKET_ITEMS,
@@ -3548,13 +3443,10 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_DOME_FOSSIL] =
     {
         .name = MOD_PICK(ITEM_NAME("Dome Fossil"), ITEM_NAME("Fósil domo")),
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A piece of an\n"
             "ancient marine\n"
-            "Pokémon's shell."), COMPOUND_STRING(
-            "Un fragmento de una\n"
-            "concha de un antiguo\n"
-            "Pokémon marino.")),
+            "Pokémon's shell."),
     #if I_KEY_FOSSILS >= GEN_4
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
         .pocket = POCKET_ITEMS,
@@ -3574,13 +3466,10 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_OLD_AMBER] =
     {
         .name = MOD_PICK(ITEM_NAME("Old Amber"), ITEM_NAME("Ámbar viejo")),
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A stone containing\n"
             "the genes of an\n"
-            "ancient Pokémon."), COMPOUND_STRING(
-            "Una piedra que contiene\n"
-            "los genes de un antiguo\n"
-            "Pokémon.")),
+            "ancient Pokémon."),
     #if I_KEY_FOSSILS >= GEN_4
         .price = 1000,
         .pocket = POCKET_ITEMS,
@@ -3647,13 +3536,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Armor Fossil"), ITEM_NAME("Fósil coraza")),
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A part of an\n"
             "ancient land\n"
-            "Pokémon's collar."), COMPOUND_STRING(
-            "Un fragmento de la\n"
-            "cabeza de un Pokémon\n"
-            "prehistórico.")),
+            "Pokémon's collar."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3667,13 +3553,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Skull Fossil"), ITEM_NAME("Fósil cráneo")),
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A part of an\n"
             "ancient land\n"
-            "Pokémon's head."), COMPOUND_STRING(
-            "Un fragmento del\n"
-            "collar de un Pokémon\n"
-            "prehistórico.")),
+            "Pokémon's head."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3687,13 +3570,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Cover Fossil"), ITEM_NAME("Fósil tapa")),
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A part of an\n"
             "ancient sea\n"
-            "Pokémon's back."), COMPOUND_STRING(
-            "Un fragmento de la\n"
-            "espalda de un Pokémon\n"
-            "prehistórico.")),
+            "Pokémon's back."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3727,13 +3607,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Jaw Fossil"), ITEM_NAME("Fósil mandíbula")),
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A piece of an\n"
             "ancient land\n"
-            "Pokémon's jaw."), COMPOUND_STRING(
-            "Un fragmento de la\n"
-            "gran mandíbula de un\n"
-            "Pokémon prehistórico.")),
+            "Pokémon's jaw."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3747,13 +3624,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Sail Fossil"), ITEM_NAME("Fósil aleta")),
         .price = (I_PRICE >= GEN_7) ? 7000: 1000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "An impression of an\n"
             "ancient land\n"
-            "Pokémon's skin sail."), COMPOUND_STRING(
-            "Un fragmento de la\n"
-            "vela de piel de un\n"
-            "Pokémon prehistórico.")),
+            "Pokémon's skin sail."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3767,13 +3641,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Fossilized Bird"), ITEM_NAME("Ornitofósil")),
         .price = 5000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A fossil of an\n"
             "ancient, sky-\n"
-            "soaring Pokémon."), COMPOUND_STRING(
-            "Un fósil de un\n"
-            "Pokémon antiguo que\n"
-            "volaba por el cielo.")),
+            "soaring Pokémon."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3805,13 +3676,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Fossilized Drake"), ITEM_NAME("Dracofósil")),
         .price = 5000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A fossil of an\n"
             "ancient, land-\n"
-            "roaming Pokémon."), COMPOUND_STRING(
-            "Un fósil de un Pokémon\n"
-            "antiguo que vagaba por\n"
-            "la tierra.")),
+            "roaming Pokémon."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_FOSSIL,
         .type = ITEM_USE_BAG_MENU,
@@ -3846,13 +3714,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Growth Mulch"),
         .price = 200,
     #if OW_BERRY_MULCH_USAGE == TRUE
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Speeds up Berry\n"
             "growth, but dries\n"
-            "the soil faster."), COMPOUND_STRING(
-                "Un fertilizante que\n"
-                "acelera crecimiento\n"
-                "de bayas.")),
+            "the soil faster."),
     #else
         .description = COMPOUND_STRING(
             "It appears to be\n"
@@ -3875,13 +3740,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Damp Mulch"),
         .price = 200,
     #if OW_BERRY_MULCH_USAGE == TRUE
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Causes the soil to\n"
             "dry slower, but\n"
-            "slows Berry growth."), COMPOUND_STRING(
-                "Un fertilizante que\n"
-                "retrasa crecimiento\n"
-                "de las bayas.")),
+            "slows Berry growth."),
     #else
         .description = COMPOUND_STRING(
             "It appears to be\n"
@@ -3904,13 +3766,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Stable Mulch"),
         .price = 200,
     #if OW_BERRY_MULCH_USAGE == TRUE
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Extends the time\n"
             "ripened Berries\n"
-            "remain on plants."), COMPOUND_STRING(
-                "Un fertilizante que\n"
-                "aumenta la duración\n"
-                "de los árboles de bayas.")),
+            "remain on plants."),
     #else
         .description = COMPOUND_STRING(
             "It appears to be\n"
@@ -3936,10 +3795,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Ups the times new\n"
             "plants grow where\n"
-            "mature ones withered."), COMPOUND_STRING(
-                "Hace que más bayas\n"
-                "vuelvan a crecer después\n"
-                "de caer.")),
+            "mature ones withered."), COMPOUND_STRING("Hace que más bayas\n"
+            "vuelvan a crecer\n"
+            "después de caer.")),
     #else
         .description = COMPOUND_STRING(
             "It appears to be\n"
@@ -3962,13 +3820,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Rich Mulch"),
         .price = 200,
     #if OW_BERRY_MULCH_USAGE == TRUE
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A fertilizer for\n"
             "growing Berries that\n"
-            "increases the harvest."), COMPOUND_STRING(
-                "Un fertilizante que\n"
-                "aumenta la cantidad de\n"
-                "bayas cosechadas.")),
+            "increases the harvest."),
     #else
         .description = COMPOUND_STRING(
             "It appears to be\n"
@@ -3991,13 +3846,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Surprise Mulch"),
         .price = 200,
     #if OW_BERRY_MULCH_USAGE == TRUE
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A fertilizer for\n"
             "growing Berries that\n"
-            "causes mutations."), COMPOUND_STRING(
-                "Un fertilizante que\n"
-                "aumenta probabilidad de\n"
-                "mutaciones en las bayas.")),
+            "causes mutations."),
     #else
         .description = COMPOUND_STRING(
             "It appears to be\n"
@@ -4020,13 +3872,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Boost Mulch"),
         .price = 200,
     #if OW_BERRY_MULCH_USAGE == TRUE
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Increases the Berry\n"
             "harvest that can be\n"
-            "grown by watering."), COMPOUND_STRING(
-                "Un fertilizante que\n"
-                "aumenta la velocidad de\n"
-                "secado del suelo blando.")),
+            "grown by watering."),
     #else
         .description = COMPOUND_STRING(
             "It appears to be\n"
@@ -4052,10 +3901,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A fertilizer with the\n"
             "effects of Rich, Boost,\n"
-            "and Surprise Mulch."), COMPOUND_STRING(
-                "Un fertilizante Rico\n"
-                "Sorpresivo y\n"
-                "también Impulsor.")),
+            "and Surprise Mulch."), COMPOUND_STRING("Un fertilizante\n"
+            "Rico Sorpresivo y\n"
+            "también Impulsor.")),
     #else
         .description = COMPOUND_STRING(
             "It appears to be\n"
@@ -4142,13 +3990,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Green Apricorn"), ITEM_NAME("Bonguri verde")),
         .price = APRICORN_PRICE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A green Apricorn.\n"
             "It has an aromatic,\n"
-            "mysterious scent."), COMPOUND_STRING(
-            "Un Bonguri verde.\n"
-            "Tiene un aroma\n"
-            "extraño y aromático.")),
+            "mysterious scent."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
         .type = ITEM_USE_BAG_MENU,
@@ -4217,13 +4062,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Wishing Piece"), ITEM_NAME("Trozo deseo")),
         .price = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Throw one into a\n"
             "den to attract a\n"
-            "Dynamax Pokémon."), COMPOUND_STRING(
-            "Activa una incursión\n"
-            "Dynamax al lanzarlo\n"
-            "a un nido Pokémon.")),
+            "Dynamax Pokémon."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -4240,10 +4082,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A twig from a tree\n"
             "called Galarica\n"
-            "that grows in Galar."), COMPOUND_STRING(
-            "Una rama de un árbol\n"
-            "en Galar llamado\n"
-            "galanuez.")),
+            "that grows in Galar."), COMPOUND_STRING("Una rama de un\n"
+            "árbol en Galar\n"
+            "llamado galanuez.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -4258,13 +4099,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Armorite Ore"), ITEM_NAME("Duralium")),
         .pluralName = ITEM_PLURAL_NAME("Armorite Ore"),
         .price = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Rare ore that\n"
             "can be obtained on\n"
-            "the Isle of Armor."), COMPOUND_STRING(
-            "Un mineral raro. Se puede\n"
-            "encontrar en la Isla de\n"
-            "la Armadura en Galar.")),
+            "the Isle of Armor."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -4279,13 +4117,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Dynite Ore"), ITEM_NAME("Maxinium")),
         .pluralName = ITEM_PLURAL_NAME("Dynite Ore"),
         .price = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Mysterious ore\n"
             "obtained in\n"
-            "the Max Lair."), COMPOUND_STRING(
-            "Un mineral misterioso,\n"
-            "que algunos coleccionistas\n"
-            "quieren intercambiar.")),
+            "the Max Lair."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -4522,9 +4357,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Mail featuring the\n"
             "drawings of three\n"
-            "Pokémon."), COMPOUND_STRING(
-            "Un Carta con dibujos\n"
-            "de tres Pokémon.")),
+            "Pokémon."), COMPOUND_STRING("Un Carta con\n"
+            "dibujos de tres\n"
+            "Pokémon.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MAIL,
         .type = ITEM_USE_MAIL,
@@ -4728,13 +4563,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Sweet Apple"), ITEM_NAME("Manzana dulce")),
         .price = 2200,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A peculiar apple\n"
             "that makes certain\n"
-            "Pokémon evolve."), COMPOUND_STRING(
-            "Una manzana muy dulce\n"
-            "que hace que ciertos\n"
-            "Pokémon evolucionen.")),
+            "Pokémon evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -4749,13 +4581,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Tart Apple"), ITEM_NAME("Manzana ácida")),
         .price = 2200,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A peculiar apple\n"
             "that makes certain\n"
-            "Pokémon evolve."), COMPOUND_STRING(
-            "Una manzana muy ácida\n"
-            "que hace que ciertos\n"
-            "Pokémon evolucionen.")),
+            "Pokémon evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -4770,13 +4599,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Cracked Pot"), ITEM_NAME("Tetera agrietada")),
         .price = 1600,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A peculiar teapot\n"
             "that makes certain\n"
-            "Pokémon evolve."), COMPOUND_STRING(
-            "Una tetera agrietada\n"
-            "que hace que ciertos\n"
-            "Pokémon evolucionen.")),
+            "Pokémon evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -4791,13 +4617,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Chipped Pot"), ITEM_NAME("Tetera rota")),
         .price = 38000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A peculiar teapot\n"
             "that makes certain\n"
-            "Pokémon evolve."), COMPOUND_STRING(
-            "Una tetera astillada\n"
-            "que hace que ciertos\n"
-            "Pokémon evolucionen.")),
+            "Pokémon evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -4812,13 +4635,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Galarica Cuff"), ITEM_NAME("Brazal galanuez")),
         .price = (I_PRICE >= GEN_9) ? 3000 : 6000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A cuff that\n"
             "makes Galarian\n"
-            "Slowpoke happy."), COMPOUND_STRING(
-            "Una pulsera de Galar\n"
-            "que hace que ciertos\n"
-            "Pokémon evolucionen.")),
+            "Slowpoke happy."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -4833,13 +4653,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Galarica Wreath"), ITEM_NAME("Corona galanuez")),
         .price = (I_PRICE >= GEN_9) ? 3000 : 6000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A wreath that\n"
             "makes Galarian\n"
-            "Slowpoke happy."), COMPOUND_STRING(
-            "Una guirnalda de Galar\n"
-            "que hace que ciertos\n"
-            "Pokémon evolucionen.")),
+            "Slowpoke happy."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -4855,13 +4672,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Dragon Scale"), ITEM_NAME("Escama dragón")),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
         .holdEffectParam = 10,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A strange scale\n"
             "held by Dragon-\n"
-            "type Pokémon."), COMPOUND_STRING(
-            "Una extraña escama\n"
-            "sostenida por Pokémon\n"
-            "de tipo Dragón.")),
+            "type Pokémon."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4878,9 +4692,8 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
         .description = MOD_PICK(COMPOUND_STRING(
             "A peculiar box made\n"
-            "by Silph Co."), COMPOUND_STRING(
-            "Una caja peculiar hecha\n"
-            "por Silph Co.")),
+            "by Silph Co."), COMPOUND_STRING("Una caja peculiar\n"
+            "hecha por Silph Co.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4898,9 +4711,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A protective item.\n"
             "It is loved by\n"
-            "a certain Pokémon."), COMPOUND_STRING(
-            "Amado por cierto Pokémon.\n"
-            "Es rígido y pesado.")),
+            "a certain Pokémon."), COMPOUND_STRING("Amado por cierto\n"
+            "Pokémon. Es rígido\n"
+            "y pesado.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4915,13 +4728,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Electirizer"), ITEM_NAME("Electrificador")),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A box of electric\n"
             "energy loved by\n"
-            "a certain Pokémon."), COMPOUND_STRING(
-            "Amado por cierto Pokémon.\n"
-            "Está lleno de energía\n"
-            "eléctrica.")),
+            "a certain Pokémon."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4939,10 +4749,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A box of magma\n"
             "energy loved by\n"
-            "a certain Pokémon."), COMPOUND_STRING(
-            "Amado por cierto Pokémon.\n"
-            "Está lleno de energía\n"
-            "magma.")),
+            "a certain Pokémon."), COMPOUND_STRING("Amado por cierto\n"
+            "Pokémon. Está lleno\n"
+            "de energía magma.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4960,10 +4769,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A transparent\n"
             "device overflowing\n"
-            "with dubious data."), COMPOUND_STRING(
-            "Un dispositivo claro\n"
-            "rebosante de datos\n"
-            "dudosos.")),
+            "with dubious data."), COMPOUND_STRING("Un dispositivo\n"
+            "claro rebosante de\n"
+            "datos dudosos.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4978,13 +4786,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Reaper Cloth"), ITEM_NAME("Tela terrible")),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A cloth imbued with\n"
             "energy loved by\n"
-            "a certain Pokémon."), COMPOUND_STRING(
-            "Amada por cierto Pokémon.\n"
-            "Empapada en energía\n"
-            "espiritual.")),
+            "a certain Pokémon."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -5005,13 +4810,10 @@ const struct ItemInfo gItemsInfo[] =
     #else
         .price = 500,
     #endif
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A mysterious scale\n"
             "that makes certain\n"
-            "Pokémon evolve."), COMPOUND_STRING(
-            "Una misteriosa escama\n"
-            "que evoluciona ciertos\n"
-            "Pokémon. Brilla.")),
+            "Pokémon evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -5050,10 +4852,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A sachet with\n"
             "perfumes loved by\n"
-            "a certain Pokémon."), COMPOUND_STRING(
-            "Un saquito lleno de\n"
-            "perfumes amados por\n"
-            "cierto Pokémon.")),
+            "a certain Pokémon."), COMPOUND_STRING("Un saquito lleno de\n"
+            "perfumes amados\n"
+            "por cierto Pokémon.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -5068,13 +4869,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Oval Stone"), ITEM_NAME("Piedra oval")),
         .price = (I_PRICE >= GEN_7) ? 2000 : 2100,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Makes certain\n"
             "species of Pokémon\n"
-            "evolve."), COMPOUND_STRING(
-            "Hace que cierto\n"
-            "Pokémon evolucione.\n"
-            "Tiene forma de huevo.")),
+            "evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -5112,10 +4910,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A heart-shaped\n"
             "sweet. When held by\n"
-            "Milcery, it's happy."), COMPOUND_STRING(
-            "Un dulce con forma\n"
-            "de corazón amado por\n"
-            "Milcery.")),
+            "Milcery, it's happy."), COMPOUND_STRING("Un dulce con forma\n"
+            "de corazón amado\n"
+            "por Milcery.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -5192,10 +4989,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A star-shaped\n"
             "sweet. When held by\n"
-            "Milcery, it's happy."), COMPOUND_STRING(
-            "Un dulce con forma\n"
-            "de estrella amado por\n"
-            "Milcery.")),
+            "Milcery, it's happy."), COMPOUND_STRING("Un dulce con forma\n"
+            "de estrella amado\n"
+            "por Milcery.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -5233,9 +5029,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A wondrous hold\n"
             "item that prevents\n"
-            "evolution."), COMPOUND_STRING(
-            "Un objeto maravilloso\n"
-            "que impide la evolución.")),
+            "evolution."), COMPOUND_STRING("Un objeto\n"
+            "maravilloso que\n"
+            "impide la evolución.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -5327,13 +5123,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Fire-type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Fuego.")),
+            "Fire-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5350,13 +5143,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Water-type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Agua.")),
+            "Water-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5373,13 +5163,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "boosts Electric-\n"
-            "type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Eléctrico.")),
+            "type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5396,13 +5183,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Grass-type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Planta.")),
+            "Grass-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5419,13 +5203,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Ice-type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Hielo.")),
+            "Ice-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5442,13 +5223,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "boosts Fighting-\n"
-            "type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Lucha.")),
+            "type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5465,13 +5243,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Poison-type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Veneno.")),
+            "Poison-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5488,13 +5263,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Ground-type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Tierra.")),
+            "Ground-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5511,13 +5283,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Flying-type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Volador.")),
+            "Flying-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5534,13 +5303,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "boosts Psychic-\n"
-            "type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Psíquico.")),
+            "type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5557,13 +5323,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Bug-type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Bicho.")),
+            "Bug-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5580,13 +5343,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Rock-type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Roca.")),
+            "Rock-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5603,13 +5363,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Ghost-type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Fantasma.")),
+            "Ghost-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5626,13 +5383,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Dragon-type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Dragón.")),
+            "Dragon-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5649,13 +5403,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Dark-type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Siniestro.")),
+            "Dark-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5672,13 +5423,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Steel-type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Acero.")),
+            "Steel-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5695,13 +5443,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_PLATE,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Fairy-type moves."), COMPOUND_STRING(
-            "Una tableta que aumenta\n"
-            "el poder de los movimientos\n"
-            "de tipo Hada.")),
+            "Fairy-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_PLATE,
         .type = ITEM_USE_BAG_MENU,
@@ -5719,12 +5464,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Douse Drive"), ITEM_NAME("HidroROM")),
         .price = (I_PRICE >= GEN_7) ? 0 : 1000,
         .holdEffect = HOLD_EFFECT_DRIVE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Changes Techno\n"
             "Blast to a\n"
-            "Water-type move."), COMPOUND_STRING(
-            "Cambia ataque Tecno shock\n"
-            "de Genesect a tipo Agua.")),
+            "Water-type move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_DRIVE,
         .type = ITEM_USE_BAG_MENU,
@@ -5740,12 +5483,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Shock Drive"), ITEM_NAME("FulgoROM")),
         .price = (I_PRICE >= GEN_7) ? 0 : 1000,
         .holdEffect = HOLD_EFFECT_DRIVE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Changes Techno\n"
             "Blast to an\n"
-            "Electric move."), COMPOUND_STRING(
-            "Cambia ataque Tecno shock\n"
-            "de Genesect a tipo Eléctrico.")),
+            "Electric move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_DRIVE,
         .type = ITEM_USE_BAG_MENU,
@@ -5761,12 +5502,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Burn Drive"), ITEM_NAME("PiroROM")),
         .price = (I_PRICE >= GEN_7) ? 0 : 1000,
         .holdEffect = HOLD_EFFECT_DRIVE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Changes Techno\n"
             "Blast to a\n"
-            "Fire-type move."), COMPOUND_STRING(
-            "Cambia ataque Tecno shock\n"
-            "de Genesect a tipo Fuego.")),
+            "Fire-type move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_DRIVE,
         .type = ITEM_USE_BAG_MENU,
@@ -5782,12 +5521,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Chill Drive"), ITEM_NAME("CrioROM")),
         .price = (I_PRICE >= GEN_7) ? 0 : 1000,
         .holdEffect = HOLD_EFFECT_DRIVE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Changes Techno\n"
             "Blast to an\n"
-            "Ice-type move."), COMPOUND_STRING(
-            "Cambia ataque Tecno shock\n"
-            "de Genesect a tipo Hielo.")),
+            "Ice-type move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_DRIVE,
         .type = ITEM_USE_BAG_MENU,
@@ -5807,13 +5544,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Fire-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Fuego. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5831,13 +5565,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Water-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Agua. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5855,13 +5586,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Electric-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Eléctrico. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5879,13 +5607,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Grass-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Planta. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5903,13 +5628,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Ice-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Hielo. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5927,13 +5649,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Fighting-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Lucha. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5951,13 +5670,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Poison-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Veneno. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5975,13 +5691,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Ground-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Tierra. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -5999,13 +5712,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Flying-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Volador. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -6023,13 +5733,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Psychic-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Psíquico. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -6047,13 +5754,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Bug-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Bicho. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -6071,13 +5775,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Rock-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Roca. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -6095,13 +5796,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Ghost-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Fantasma. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -6119,13 +5817,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Dragon-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Dragón. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -6143,13 +5838,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Dark-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Siniestro. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -6167,13 +5859,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Steel-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Acero. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -6191,13 +5880,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
         .holdEffect = HOLD_EFFECT_MEMORY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Contains Fairy-\n"
             "type data. Changes\n"
-            "Silvally's type."), COMPOUND_STRING(
-            "Un disco con datos del\n"
-            "tipo Hada. Cambia\n"
-            "el tipo de Silvally.")),
+            "Silvally's type."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEMORY,
         .type = ITEM_USE_BAG_MENU,
@@ -6212,13 +5898,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Rusted Sword"), ITEM_NAME("Espada oxidada")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A hero used this\n"
             "sword to halt a\n"
-            "terrible disaster."), COMPOUND_STRING(
-            "Una espada oxidada. Un\n"
-            "héroe la usó para\n"
-            "detener un desastre.")),
+            "terrible disaster."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -6231,13 +5914,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Rusted Shield"), ITEM_NAME("Escudo oxidado")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A hero used this\n"
             "shield to halt a\n"
-            "terrible disaster."), COMPOUND_STRING(
-            "Un escudo oxidado. Un\n"
-            "héroe lo usó para\n"
-            "detener un desastre.")),
+            "terrible disaster."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -6253,13 +5933,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Red Orb"), ITEM_NAME("Orbe rojo")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_PRIMAL_ORB,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A red, glowing orb\n"
             "said to contain an\n"
-            "ancient power."), COMPOUND_STRING(
-            "Un orbe rojo y brillante\n"
-            "que se dice contiene un\n"
-            "poder ancestral.")),
+            "ancient power."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -6273,13 +5950,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Blue Orb"), ITEM_NAME("Orbe azul")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_PRIMAL_ORB,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A blue, glowing orb\n"
             "said to contain an\n"
-            "ancient power."), COMPOUND_STRING(
-            "Un orbe azul y brillante\n"
-            "que se dice contiene un\n"
-            "poder ancestral.")),
+            "ancient power."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -6295,13 +5969,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Venusaurite"), ITEM_NAME("Venusaurita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Venusaur to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Venusaur megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6352,13 +6023,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Blastoisinite"), ITEM_NAME("Blastoisita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Blastoise to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Blastoise megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6373,13 +6041,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Beedrillite"), ITEM_NAME("Beedrillita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Beedrill to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Beedrill megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6394,13 +6059,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Pidgeotite"), ITEM_NAME("Pidgeotita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Pidgeot to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Pidgeot megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6415,13 +6077,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Alakazite"), ITEM_NAME("Alakazamita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Alakazam to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Alakazam megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6436,13 +6095,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Slowbronite"), ITEM_NAME("Slowbronita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Slowbro to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Slowbro megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6457,13 +6113,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Gengarite"), ITEM_NAME("Gengarita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Gengar to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Gengar megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6478,13 +6131,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Kangaskhanite"), ITEM_NAME("Kangaskhanita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Kangaskhan to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite a\n"
-            "Kangaskhan megaevolucionar\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6499,13 +6149,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Pinsirite"), ITEM_NAME("Pinsirita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Pinsir to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Pinsir megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6520,13 +6167,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Gyaradosite"), ITEM_NAME("Gyaradosita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Gyarados to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Gyarados megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6541,13 +6185,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Aerodactylite"), ITEM_NAME("Aerodactylita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Aerodactyl to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite a\n"
-            "Aerodactyl megaevolucionar\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6598,13 +6239,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Ampharosite"), ITEM_NAME("Ampharosita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Ampharos to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite a\n"
-            "Ampharos megaevolucionar\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6619,13 +6257,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Steelixite"), ITEM_NAME("Steelixita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Steelix to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite a\n"
-            "Steelix megaevolucionar\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6640,13 +6275,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Scizorite"), ITEM_NAME("Scizorita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Scizor to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite a\n"
-            "Szicor megaevolucionar\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6661,13 +6293,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Heracronite"), ITEM_NAME("Heracrossita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Heracross to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite a\n"
-            "Heracross megaevolucionar\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6682,13 +6311,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Houndoominite"), ITEM_NAME("Houndoomita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Houndoom to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite a\n"
-            "Houndoom megaevolucionar\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6703,13 +6329,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Tyranitarite"), ITEM_NAME("Tyranitarita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Tyranitar to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Tyranitar megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6724,13 +6347,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Sceptilite"), ITEM_NAME("Sceptilita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Sceptile to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Sceptile megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6745,13 +6365,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Blazikenite"), ITEM_NAME("Blazikenita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Blaziken to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Blaziken megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6766,13 +6383,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Swampertite"), ITEM_NAME("Swampertita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Swampert to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Swampert megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6787,13 +6401,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Gardevoirite"), ITEM_NAME("Gardevoirita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Gardevoir to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Gardevoir megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6808,13 +6419,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Sablenite"), ITEM_NAME("Sableynita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Sableye to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Sableye megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6829,13 +6437,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Mawilite"), ITEM_NAME("Mawilita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Mawile to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Mawile megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6850,13 +6455,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Aggronite"), ITEM_NAME("Aggronita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Aggron to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Aggron megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6871,13 +6473,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Medichamite"), ITEM_NAME("Medichamita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Medicham to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Medicham megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6892,13 +6491,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Manectite"), ITEM_NAME("Manectricita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Manectric to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite que\n"
-            "Manectric megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6913,13 +6509,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Sharpedonite"), ITEM_NAME("Sharpedonita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Sharpedo to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Sharpedo megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6934,13 +6527,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Cameruptite"), ITEM_NAME("Cameruptita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Camerupt to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Camerupt megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6955,13 +6545,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Altarianite"), ITEM_NAME("Altarianita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Altaria to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Altaria megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6976,13 +6563,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Banettite"), ITEM_NAME("Banettita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Banette to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Banette megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -6997,13 +6581,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Absolite"), ITEM_NAME("Absolita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Absol to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Absol megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7018,13 +6599,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Glalitite"), ITEM_NAME("Glalita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Glalie to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Glalie megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7039,13 +6617,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Salamencite"), ITEM_NAME("Salamencita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Salamence to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Salamence megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7060,13 +6635,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Metagrossite"), ITEM_NAME("Metagrossita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Metagross to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite que\n"
-            "Metagross megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7081,13 +6653,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Latiasite"), ITEM_NAME("Latiasita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Latias to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Latias megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7102,13 +6671,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Latiosite"), ITEM_NAME("Latiosita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Latios to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Latios megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7123,13 +6689,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Lopunnite"), ITEM_NAME("Lopunnita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Lopunny to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Lopunny megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7144,13 +6707,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Garchompite"), ITEM_NAME("Garchompita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Garchomp to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Garchomp megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7165,13 +6725,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Lucarionite"), ITEM_NAME("Lucarionita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Lucario to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Lucario megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7186,13 +6743,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Abomasite"), ITEM_NAME("Abomasnowita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Abomasnow to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite que\n"
-            "Abomasnow megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7207,13 +6761,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Galladite"), ITEM_NAME("Galladita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Gallade to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Gallade megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7228,13 +6779,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Audinite"), ITEM_NAME("Audinita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Audino to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Audino megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7249,13 +6797,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Diancite"), ITEM_NAME("Diancita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Diancie to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Diancie megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7270,13 +6815,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Clefablite"), ITEM_NAME("Clefablita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Clefable to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Clefable megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7291,13 +6833,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Victreebelite"), ITEM_NAME("Victreebelita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Victreebel to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Victreebel megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7312,13 +6851,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Starminite"), ITEM_NAME("Starminita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Starmie to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Starmie megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7333,13 +6869,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Dragoninite"), ITEM_NAME("Dragoninita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Dragonite to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Dragonite megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7354,13 +6887,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Meganiumite"), ITEM_NAME("Meganiumita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Meganium to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Meganium megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7375,13 +6905,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Feraligite"), ITEM_NAME("Feraligita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Feraligatr to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Feraligatr megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7396,13 +6923,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Skarmorite"), ITEM_NAME("Skarmorita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Skarmory to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Skarmory megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7417,13 +6941,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Froslassite"), ITEM_NAME("Froslassita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Froslass to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Froslass megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7438,13 +6959,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Emboarite"), ITEM_NAME("Emboarita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Emboar to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Emboar megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7459,13 +6977,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Excadrite"), ITEM_NAME("Excadrita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Excadrill to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Excadrill megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7480,13 +6995,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Scolipite"), ITEM_NAME("Scolipita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Scolipede to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Scolipede megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7501,13 +7013,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Scraftinite"), ITEM_NAME("Scraftinita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Scrafty to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Scrafty megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7522,13 +7031,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Eelektrossite"), ITEM_NAME("Eelektrossita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Eelektross to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Eelektross megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7543,13 +7049,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Chandelurite"), ITEM_NAME("Chandelurita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Chandelure to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Chandelure megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7564,13 +7067,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Chesnaughtite"), ITEM_NAME("Chesnaughtita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Chesnaught to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Chesnaught megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7585,13 +7085,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Delphoxite"), ITEM_NAME("Delphoxita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Delphox to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Delphox megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7606,13 +7103,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Greninjite"), ITEM_NAME("Greninjita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Greninja to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Greninja megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7627,13 +7121,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Pyroarite"), ITEM_NAME("Pyroarita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Pyroar to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Pyroar megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7648,13 +7139,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Floettite"), ITEM_NAME("Floettita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Floette to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Floette megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7669,13 +7157,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Malamarite"), ITEM_NAME("Malamarita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Malamar to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Malamar megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7690,13 +7175,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Barbaracite"), ITEM_NAME("Barbaracita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Barbaracle to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Barbaracle megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7711,13 +7193,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Dragalgite"), ITEM_NAME("Dragalgita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Dragalge to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Dragalge megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7732,13 +7211,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Hawluchanite"), ITEM_NAME("Hawluchanita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Hawlucha to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Hawlucha megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7753,13 +7229,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Zygardite"), ITEM_NAME("Zygardita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Zygarde to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Zygarde megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7774,13 +7247,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Drampanite"), ITEM_NAME("Drampanita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Drampa to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Drampa megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7795,13 +7265,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Falinksite"), ITEM_NAME("Falinksita")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This stone enables\n"
             "Falinks to Mega\n"
-            "Evolve in battle."), COMPOUND_STRING(
-            "Esta piedra permite\n"
-            "que Falinks megaevolucione\n"
-            "en batalla.")),
+            "Evolve in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -8547,13 +8014,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Normalium Z"), ITEM_NAME("Normastal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Normal-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Normal a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8568,13 +8032,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Firium Z"), ITEM_NAME("Pirostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Fire-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Fuego a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8589,13 +8050,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Waterium Z"), ITEM_NAME("Hidrostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Water-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Agua a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8610,13 +8068,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Electrium Z"), ITEM_NAME("Electrostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Electric-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Eléctrico a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8631,13 +8086,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Grassium Z"), ITEM_NAME("Fitostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Grass-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Planta a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8652,13 +8104,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Icium Z"), ITEM_NAME("Criostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Ice-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Hielo a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8673,13 +8122,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Fightinium Z"), ITEM_NAME("Lizastal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Fighting-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Lucha a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8694,13 +8140,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Poisonium Z"), ITEM_NAME("Toxistal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Poison-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Veneno a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8715,13 +8158,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Groundium Z"), ITEM_NAME("Geostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Ground-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Tierra a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8736,13 +8176,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Flyinium Z"), ITEM_NAME("Aerostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Flying-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Volador a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8757,13 +8194,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Psychium Z"), ITEM_NAME("Psicostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Psychic-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Psíquico a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8778,13 +8212,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Buginium Z"), ITEM_NAME("Insectostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Bug-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Bicho a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8799,13 +8230,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Rockium Z"), ITEM_NAME("Litostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Rock-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Roca a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8820,13 +8248,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Ghostium Z"), ITEM_NAME("Espectrostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Ghost-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Fantasma a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8841,13 +8266,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Dragonium Z"), ITEM_NAME("Dracostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Dragon-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Dragón a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8862,13 +8284,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Darkinium Z"), ITEM_NAME("Nictostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Dark-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Siniestro a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8883,13 +8302,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Steelium Z"), ITEM_NAME("Metalostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Steel-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Acero a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8904,13 +8320,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Fairium Z"), ITEM_NAME("Feeristal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Fairy-\n"
             "type moves to\n"
-            "Z-Moves."), COMPOUND_STRING(
-            "Mejora los movimientos\n"
-            "de tipo Hada a\n"
-            "movimientos Z.")),
+            "Z-Moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8925,13 +8338,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Pikanium Z"), ITEM_NAME("Pikastal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Pikachu's\n"
             "Volt Tackle\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Convierte Placaje eléctrico\n"
-            "de Pikachu en un\n"
-            "movimiento Z.")),
+            "to a Z-Move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -8949,9 +8359,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Upgrades Eevee's\n"
             "Last Resort\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Convierte Última baza\n"
-            "de Eevee en un\n"
+            "to a Z-Move."), COMPOUND_STRING("Convierte Última\n"
+            "baza de Eevee en un\n"
             "movimiento Z.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
@@ -8967,13 +8376,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Snorlium Z"), ITEM_NAME("Snorlastal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Snorlax's\n"
             "Giga Impact\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Convierte Gigaimpacto\n"
-            "de Snorlax en un\n"
-            "movimiento Z.")),
+            "to a Z-Move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -9009,13 +8415,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Decidium Z"), ITEM_NAME("Dueyestal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Decidueye\n"
             "Spirit Shackle\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Convierte Puntada sombría\n"
-            "de Decidueye en un\n"
-            "movimiento Z.")),
+            "to a Z-Move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -9030,13 +8433,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Incinium Z"), ITEM_NAME("Incinostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrade Incineroar\n"
             "Darkest Lariat\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Convierte Lariat oscuro\n"
-            "de Incineroar en un\n"
-            "movimiento Z.")),
+            "to a Z-Move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -9051,13 +8451,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Primarium Z"), ITEM_NAME("Primastal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrade Primarina's\n"
             "Sparkling Aria\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Convierte Aria burbuja\n"
-            "de Primarina en un\n"
-            "movimiento Z.")),
+            "to a Z-Move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -9072,13 +8469,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Lycanium Z"), ITEM_NAME("Lycanrostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrade Lycanroc's\n"
             "Stone Edge\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Convierte Roca afilada\n"
-            "de Lycanroc en un\n"
-            "movimiento Z.")),
+            "to a Z-Move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -9093,13 +8487,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Mimikium Z"), ITEM_NAME("Mimikyustal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrades Mimikyu's\n"
             "Play Rough\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Convierte Carantoña\n"
-            "de Mimikyu en un\n"
-            "movimiento Z.")),
+            "to a Z-Move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -9117,10 +8508,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Upgrades Kommo-o's\n"
             "Clanging Scales\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Convierte Fragor escamas\n"
-            "de Kommo-o en un\n"
-            "movimiento Z.")),
+            "to a Z-Move."), COMPOUND_STRING("Convierte Fragor\n"
+            "escamas de Kommo-o\n"
+            "en un movimiento Z.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -9135,13 +8525,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Tapunium Z"), ITEM_NAME("Tapistal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrade the tapu's\n"
             "Nature's Madness\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Convierte Furia natural\n"
-            "de los Tapus en un\n"
-            "movimiento Z.")),
+            "to a Z-Move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -9156,13 +8543,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Solganium Z"), ITEM_NAME("Solgastal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrade Solgaleo's\n"
             "Sunsteel Strike\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Convierte Meteoimpacto\n"
-            "de Solgaleo en un\n"
-            "movimiento Z.")),
+            "to a Z-Move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -9180,10 +8564,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Upgrades Lunala's\n"
             "Moongeist Beam\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Convierte Rayo umbrío\n"
-            "de Lunala en un\n"
-            "movimiento Z.")),
+            "to a Z-Move."), COMPOUND_STRING("Convierte Rayo\n"
+            "umbrío de Lunala en\n"
+            "un movimiento Z.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -9198,13 +8581,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Marshadium Z"), ITEM_NAME("Marshastal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrade Marshadow\n"
             "Spectral Thief\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Convierte Robasombra\n"
-            "de Marshadow en un\n"
-            "movimiento Z.")),
+            "to a Z-Move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -9243,10 +8623,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Upgrade Pikachu in\n"
             "a cap's Thunderbolt\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Convierte Rayo de\n"
-            "Pikachu con gorra en\n"
-            "un movimiento Z.")),
+            "to a Z-Move."), COMPOUND_STRING("Convierte Rayo de\n"
+            "Pikachu con gorra\n"
+            "en un movimiento Z.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -9261,13 +8640,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Ultranecrozium Z"), ITEM_NAME("Ultranecrostal Z")),
         .price = 0,
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Upgrade Necrozma's\n"
             "Photon Geyser\n"
-            "to a Z-Move."), COMPOUND_STRING(
-            "Un cristal para transformar\n"
-            "a Necrozma fusionado\n"
-            "en Ultra-Necrozma.")),
+            "to a Z-Move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_Z_CRYSTAL,
         .type = ITEM_USE_BAG_MENU,
@@ -9331,13 +8707,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Thick Club"), ITEM_NAME("Hueso grueso")),
         .price = (I_PRICE >= GEN_7) ? 1000 : 500,
         .holdEffect = HOLD_EFFECT_THICK_CLUB,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that \n"
             "boosts Cubone or\n"
-            "Marowak's Attack."), COMPOUND_STRING(
-            "Un objeto que se sostiene\n"
-            "y que aumenta el Ataque de\n"
-            "Cubone o Marowak.")),
+            "Marowak's Attack."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9353,13 +8726,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Lucky Punches"),
         .price = (I_PRICE >= GEN_7) ? 1000 : 10,
         .holdEffect = HOLD_EFFECT_LUCKY_PUNCH,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises Chansey's\n"
-            "critical-hit rate."), COMPOUND_STRING(
-            "Un objeto que se sostiene\n"
-            "y que aumenta la tasa de\n"
-            "golpes críticos de Chansey.")),
+            "critical-hit rate."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9374,13 +8744,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Metal Powder"), ITEM_NAME("Polvo metálico")),
         .price = (I_PRICE >= GEN_7) ? 1000 : 10,
         .holdEffect = HOLD_EFFECT_METAL_POWDER,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "boosts Ditto's\n"
-            "Defense."), COMPOUND_STRING(
-            "Un objeto que se sostiene\n"
-            "y que aumenta la Defensa de\n"
-            "Ditto.")),
+            "Defense."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9395,13 +8762,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Quick Powder"), ITEM_NAME("Polvo veloz")),
         .price = (I_PRICE >= GEN_7) ? 1000 : 10,
         .holdEffect = HOLD_EFFECT_QUICK_POWDER,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "boosts Ditto's\n"
-            "Speed."), COMPOUND_STRING(
-            "Si lo lleva Dito,\n"
-            "este polvo raro\n"
-            "aumenta su Velocidad.")),
+            "Speed."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9487,13 +8851,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 0 : 10000,
         .holdEffect = HOLD_EFFECT_ADAMANT_ORB,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Boosts Dialga's\n"
             "Dragon- and Steel-\n"
-            "type moves."), COMPOUND_STRING(
-            "Aumenta el poder de los\n"
-            "movimientos de tipo Dragón y\n"
-            "Acero de Dialga.")),
+            "type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9509,13 +8870,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 0 : 10000,
         .holdEffect = HOLD_EFFECT_LUSTROUS_ORB,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Boosts Palkia's\n"
             "Dragon- and Water-\n"
-            "type moves."), COMPOUND_STRING(
-            "Aumenta el poder de los\n"
-            "movimientos de tipo Dragón y\n"
-            "Agua de Palkia.")),
+            "type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9531,13 +8889,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 0 : 10000,
         .holdEffect = HOLD_EFFECT_GRISEOUS_ORB,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Boosts Giratina's\n"
             "Dragon- and Ghost-\n"
-            "type moves."), COMPOUND_STRING(
-            "Aumenta el poder de los\n"
-            "movimientos de tipo Dragón y\n"
-            "Fantasma de Giratina.")),
+            "type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9583,13 +8938,10 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_EVASION_UP,
     #if I_LAX_INCENSE_BOOST >= GEN_4
         .holdEffectParam = 10,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "cuts the\n"
-            "foe's accuracy."), COMPOUND_STRING(
-            "Accesorio que reduce\n"
-            "ligeramente precisión\n"
-            "del oponente.")),
+            "foe's accuracy."),
     #else
         .holdEffectParam = 5,
         .description = COMPOUND_STRING(
@@ -9751,10 +9103,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A held item that\n"
             "raises Cool in\n"
-            "Contests."), COMPOUND_STRING(
-            "Acesorio que aumenta\n"
-            "el Carisma en los\n"
-            "Concursos.")),
+            "Contests."), COMPOUND_STRING("Acesorio que\n"
+            "aumenta el Carisma\n"
+            "en los Concursos.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_CONTEST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9772,10 +9123,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A held item that\n"
             "raises Beauty in\n"
-            "Contests."), COMPOUND_STRING(
-            "Acesorio que aumenta\n"
-            "la Belleza en los\n"
-            "Concursos.")),
+            "Contests."), COMPOUND_STRING("Acesorio que\n"
+            "aumenta la Belleza\n"
+            "en los Concursos.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_CONTEST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9793,10 +9143,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A held item that\n"
             "raises Cute in\n"
-            "Contests."), COMPOUND_STRING(
-            "Acesorio que aumenta\n"
-            "el Encanto en los\n"
-            "Concursos.")),
+            "Contests."), COMPOUND_STRING("Acesorio que\n"
+            "aumenta el Encanto\n"
+            "en los Concursos.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_CONTEST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9811,13 +9160,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Green Scarf"), ITEM_NAME("Pañuelo verde")),
         .pluralName = ITEM_PLURAL_NAME("Green Scarves"),
         .price = 100,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises Smart in\n"
-            "Contests."), COMPOUND_STRING(
-            "Acesorio que aumenta\n"
-            "la Inteligencia en los\n"
-            "Concursos.")),
+            "Contests."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_CONTEST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9835,10 +9181,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A held item that\n"
             "raises Tough in\n"
-            "Contests."), COMPOUND_STRING(
-            "Acesorio que aumenta\n"
-            "la Dureza en los\n"
-            "Concursos.")),
+            "Contests."), COMPOUND_STRING("Acesorio que\n"
+            "aumenta la Dureza\n"
+            "en los Concursos.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_CONTEST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9855,13 +9200,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Macho Brace"), ITEM_NAME("Brazal firme")),
         .price = 3000,
         .holdEffect = HOLD_EFFECT_MACHO_BRACE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Promotes growth,\n"
             "but reduces\n"
-            "Speed in battle."), COMPOUND_STRING(
-            "Accesorio que ayuda\n"
-            "a desarrollar al Pokémon,\n"
-            "pero reduce su Velocidad.")),
+            "Speed in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EV_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9877,13 +9219,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 10000 : 3000,
         .holdEffect = HOLD_EFFECT_POWER_ITEM,
         .holdEffectParam = POWER_ITEM_BOOST,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Promotes HP\n"
             "gain, but cuts\n"
-            "Speed in battle."), COMPOUND_STRING(
-            "Accesorio que ayuda\n"
-            "a desarrollar los PS,\n"
-            "pero reduce su Velocidad.")),
+            "Speed in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EV_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9900,13 +9239,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 10000 : 3000,
         .holdEffect = HOLD_EFFECT_POWER_ITEM,
         .holdEffectParam = POWER_ITEM_BOOST,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Promotes Attack\n"
             "gain, but cuts\n"
-            "Speed in battle."), COMPOUND_STRING(
-            "Accesorio que ayuda\n"
-            "a desarrollar el Ataque,\n"
-            "pero reduce su Velocidad.")),
+            "Speed in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EV_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9923,13 +9259,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 10000 : 3000,
         .holdEffect = HOLD_EFFECT_POWER_ITEM,
         .holdEffectParam = POWER_ITEM_BOOST,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Promotes Defense\n"
             "gain, but cuts\n"
-            "Speed in battle."), COMPOUND_STRING(
-            "Accesorio que ayuda\n"
-            "a desarrollar la Defensa,\n"
-            "pero reduce su Velocidad.")),
+            "Speed in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EV_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9947,13 +9280,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 10000 : 3000,
         .holdEffect = HOLD_EFFECT_POWER_ITEM,
         .holdEffectParam = POWER_ITEM_BOOST,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Promotes Sp. Atk\n"
             "gain, but cuts\n"
-            "Speed in battle."), COMPOUND_STRING(
-            "Accesorio que ayuda\n"
-            "a mejorar Ataque especial,\n"
-            "pero reduce su Velocidad.")),
+            "Speed in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EV_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9970,13 +9300,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 10000 : 3000,
         .holdEffect = HOLD_EFFECT_POWER_ITEM,
         .holdEffectParam = POWER_ITEM_BOOST,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Promotes Sp. Def\n"
             "gain, but cuts\n"
-            "Speed in battle."), COMPOUND_STRING(
-            "Accesorio que ayuda\n"
-            "a mejorar Defensa especial,\n"
-            "pero reduce su Velocidad.")),
+            "Speed in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EV_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9993,13 +9320,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 10000 : 3000,
         .holdEffect = HOLD_EFFECT_POWER_ITEM,
         .holdEffectParam = POWER_ITEM_BOOST,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Promotes Speed\n"
             "gain, but cuts\n"
-            "Speed in battle."), COMPOUND_STRING(
-            "Accesorio que ayuda\n"
-            "a mejorar Velocidad,\n"
-            "pero la reduce.")),
+            "Speed in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EV_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10026,13 +9350,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Normal-type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Normal.")),
+            "Normal-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10055,13 +9376,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Fire-type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Fuego.")),
+            "Fire-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10078,13 +9396,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Water-type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Agua.")),
+            "Water-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10101,13 +9416,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "boosts Electric-\n"
-            "type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Eléctrico.")),
+            "type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10124,13 +9436,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Grass-type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Planta.")),
+            "Grass-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10147,13 +9456,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Ice-type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Hielo.")),
+            "Ice-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10170,13 +9476,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "boosts Fighting-\n"
-            "type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Lucha.")),
+            "type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10193,13 +9496,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Poison-type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Veneno.")),
+            "Poison-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10217,13 +9517,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Ground-type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Tierra.")),
+            "Ground-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10240,13 +9537,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Flying-type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Volador.")),
+            "Flying-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10263,13 +9557,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "boosts Psychic-\n"
-            "type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Psíquico.")),
+            "type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10286,13 +9577,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Bug-type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Bicho.")),
+            "Bug-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10309,13 +9597,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Rock-type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Roca.")),
+            "Rock-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10332,13 +9617,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Ghost-type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Fantasma.")),
+            "Ghost-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10355,13 +9637,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Dragon-type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Dragón.")),
+            "Dragon-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10379,13 +9658,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = TYPE_BOOSTING_PRICE,
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Dark-type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Siniestro.")),
+            "Dark-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10408,13 +9684,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises the power of\n"
-            "Steel-type moves."), COMPOUND_STRING(
-            "Objeto que potencia\n"
-            "los movimientos de\n"
-            "tipo Acero.")),
+            "Steel-type moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -10467,13 +9740,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 100,
     #endif
         .holdEffect = HOLD_EFFECT_CHOICE_SPECS,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Boosts Sp. Atk,\n"
             "but permits\n"
-            "only one move."), COMPOUND_STRING(
-            "Sube Ataque especial, pero\n"
-            "solo puede usarse\n"
-            "un movimiento.")),
+            "only one move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10495,13 +9765,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 100,
     #endif
         .holdEffect = HOLD_EFFECT_CHOICE_SCARF,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Boosts Speed,\n"
             "but permits\n"
-            "only one move."), COMPOUND_STRING(
-            "Sube Velocidad, pero\n"
-            "solo puede usarse\n"
-            "un movimiento.")),
+            "only one move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10524,13 +9791,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_FLAME_ORB,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A bizarre orb that\n"
             "burns the\n"
-            "holder in battle."), COMPOUND_STRING(
-            "Un orbe extraño que\n"
-            "inflige una quemadura\n"
-            "al portador en batalla.")),
+            "holder in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10551,13 +9815,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_TOXIC_ORB,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A bizarre orb that\n"
             "badly poisons the\n"
-            "holder in battle."), COMPOUND_STRING(
-            "Un orbe extraño que\n"
-            "envenena gravemente\n"
-            "al portador en batalla.")),
+            "holder in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10580,13 +9841,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_DAMP_ROCK,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Extends rain\n"
             "when the\n"
-            "holder summons it."), COMPOUND_STRING(
-            "Extiende la duración\n"
-            "de Danza lluvia si\n"
-            "es usada por portador.")),
+            "holder summons it."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10607,13 +9865,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_HEAT_ROCK,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Extends harsh\n"
             "sunlight when the\n"
-            "holder summons it."), COMPOUND_STRING(
-            "Extiende la duración\n"
-            "de Día soleado si\n"
-            "es usado por portador.")),
+            "holder summons it."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10634,13 +9889,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_SMOOTH_ROCK,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Extends a\n"
             "sandstorm when the\n"
-            "holder summons it."), COMPOUND_STRING(
-            "Extiende la duración\n"
-            "de Tormenta arena si\n"
-            "es usada por portador.")),
+            "holder summons it."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10662,13 +9914,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_ICY_ROCK,
     #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Extends a\n"
             "hailstorm when the\n"
-            "holder summons it."), COMPOUND_STRING(
-            "Extiende la duración\n"
-            "del Granizo si es\n"
-            "usada por portador.")),
+            "holder summons it."),
     #elif B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
         .description = COMPOUND_STRING(
             "Extends a\n"
@@ -10719,13 +9968,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 20000 : 4000,
         .holdEffect = HOLD_EFFECT_TERRAIN_SEED,
         .holdEffectParam = HOLD_EFFECT_PARAM_PSYCHIC_TERRAIN,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Raises Sp. Def on\n"
             "Psychic Terrain,\n"
-            "but only once."), COMPOUND_STRING(
-            "Aumenta Defensa Especial\n"
-            "en Campo psíquico,\n"
-            "pero solo una vez.")),
+            "but only once."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10741,13 +9987,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 20000 : 4000,
         .holdEffect = HOLD_EFFECT_TERRAIN_SEED,
         .holdEffectParam = HOLD_EFFECT_PARAM_MISTY_TERRAIN,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Raises Sp. Def on\n"
             "Misty Terrain,\n"
-            "but only once."), COMPOUND_STRING(
-            "Aumenta Defensa Especial\n"
-            "en Campo de niebla,\n"
-            "pero solo una vez.")),
+            "but only once."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10793,13 +10036,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_ABSORB_BULB,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Ups Sp. Atk if the\n"
             "holder is hurt by\n"
-            "a Water-type move."), COMPOUND_STRING(
-            "Sube Ataque especial si\n"
-            "recibe ataque de Agua,\n"
-            "pero solo una vez.")),
+            "a Water-type move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10822,13 +10062,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_CELL_BATTERY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Ups Attack if the\n"
             "holder is hurt by\n"
-            "an Electric move."), COMPOUND_STRING(
-            "Sube Ataque si recibe\n"
-            "ataque Eléctrico, pero\n"
-            "solo una vez.")),
+            "an Electric move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10851,13 +10088,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_LUMINOUS_MOSS,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Ups Sp. Def if the\n"
             "holder is hurt by\n"
-            "a Water-type move."), COMPOUND_STRING(
-            "Sube Defensa especial si\n"
-            "recibe ataque de Agua,\n"
-            "pero solo una vez.")),
+            "a Water-type move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10879,13 +10113,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_SNOWBALL,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Ups Attack if the\n"
             "holder is hurt by\n"
-            "an Ice-type move."), COMPOUND_STRING(
-            "Sube Ataque si recibe\n"
-            "ataque de Hielo, pero\n"
-            "solo una vez.")),
+            "an Ice-type move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10912,10 +10143,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A held item that\n"
             "casts a glare to\n"
-            "reduce accuracy."), COMPOUND_STRING(
-            "Un objeto que\n"
-            "emite un resplandor\n"
-            "para reducir precisión.")),
+            "reduce accuracy."), COMPOUND_STRING("Un objeto que emite\n"
+            "un resplandor para\n"
+            "reducir precisión.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10936,13 +10166,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 100,
     #endif
         .holdEffect = HOLD_EFFECT_WHITE_HERB,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "restores any\n"
-            "lowered stat once."), COMPOUND_STRING(
-            "Un objeto que\n"
-            "restaura cualquier\n"
-            "estadística reducida.")),
+            "lowered stat once."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10957,13 +10184,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Exp. Share"), ITEM_NAME("Repartir exp.")),
         .holdEffect = HOLD_EFFECT_EXP_SHARE,
     #if I_EXP_SHARE_ITEM >= GEN_6
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This device allows\n"
             "all party members\n"
-            "to share in Exp."), COMPOUND_STRING(
-            "Este dispositivo da\n"
-            "exp. a otros\n"
-            "miembros del equipo.")),
+            "to share in Exp."),
         .price = 0,
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
@@ -10995,13 +10219,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_QUICK_CLAW,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "occasionally allows\n"
-            "the first strike."), COMPOUND_STRING(
-            "Un objeto que\n"
-            "ocasionalmente permite\n"
-            "atacar primero.")),
+            "the first strike."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11025,9 +10246,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A held item that\n"
             "calms spirits and\n"
-            "fosters friendship."), COMPOUND_STRING(
-            "Un objeto que\n"
-            "calma los espíritus y\n"
+            "fosters friendship."), COMPOUND_STRING("Un objeto que calma\n"
+            "los espíritus y\n"
             "fomenta la amistad.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
@@ -11150,10 +10370,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A held item that\n"
             "assures fleeing\n"
-            "from wild Pokémon."), COMPOUND_STRING(
-            "Un objeto que asegura\n"
-            "la huida de Pokémon\n"
-            "salvajes.")),
+            "from wild Pokémon."), COMPOUND_STRING("Un objeto que\n"
+            "asegura la huida de\n"
+            "Pokémon salvajes.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11175,13 +10394,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_FOCUS_BAND,
         .holdEffectParam = 10,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "occasionally\n"
-            "prevents fainting."), COMPOUND_STRING(
-            "A veces resiste golpes\n"
-            "que debilitarían al\n"
-            "al Pokémon.")),
+            "prevents fainting."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11196,13 +10412,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Lucky Egg"), ITEM_NAME("Huevo suerte")),
         .price = (I_PRICE >= GEN_7) ? 10000 : 200,
         .holdEffect = HOLD_EFFECT_LUCKY_EGG,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "boosts Exp. Points\n"
-            "earned in battle."), COMPOUND_STRING(
-            "Aumenta ligeramente los\n"
-            "puntos de experiencia\n"
-            "del Pokémon que lo lleva.")),
+            "earned in battle."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11227,9 +10440,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A held item that\n"
             "improves the\n"
-            "critical-hit rate."), COMPOUND_STRING(
-            "Aumenta probabilidad\n"
-            "de golpes críticos.")),
+            "critical-hit rate."), COMPOUND_STRING("Aumenta\n"
+            "probabilidad de\n"
+            "golpes críticos.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11255,9 +10468,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A held item that\n"
             "gradually restores\n"
-            "HP in battle."), COMPOUND_STRING(
-            "Restaura gradualmente\n"
-            "PS en batalla.")),
+            "HP in battle."), COMPOUND_STRING("Restaura\n"
+            "gradualmente PS en\n"
+            "batalla.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11308,13 +10521,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_WIDE_LENS,
         .holdEffectParam = 10,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A magnifying lens\n"
             "that boosts the\n"
-            "accuracy of moves."), COMPOUND_STRING(
-            "Aumenta ligeramente\n"
-            "precisión de los\n"
-            "movimientos.")),
+            "accuracy of moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11336,13 +10546,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_MUSCLE_BAND,
         .holdEffectParam = 10,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A headband that\n"
             "slightly boosts\n"
-            "physical moves."), COMPOUND_STRING(
-            "Aumenta ligeramente\n"
-            "potencia de ataques\n"
-            "físicos.")),
+            "physical moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11365,13 +10572,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_WISE_GLASSES,
         .holdEffectParam = 10,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Thick glasses that\n"
             "slightly boost\n"
-            "special moves."), COMPOUND_STRING(
-            "Aumentan ligeramente\n"
-            "potencia de ataques\n"
-            "especiales.")),
+            "special moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11393,13 +10597,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_EXPERT_BELT,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A well-worn belt\n"
             "that boosts super\n"
-            "effective moves."), COMPOUND_STRING(
-            "Aumenta ligeramente\n"
-            "potencia de ataques\n"
-            "supereficaces.")),
+            "effective moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11420,13 +10621,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_LIGHT_CLAY,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Barrier moves\n"
             "like Light Screen\n"
-            "last longer."), COMPOUND_STRING(
-            "Extiende la duración\n"
-            "de movimientos de barrera\n"
-            "usados por el portador.")),
+            "last longer."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11474,13 +10672,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 100,
     #endif
         .holdEffect = HOLD_EFFECT_POWER_HERB,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Allows immediate\n"
             "use of a move that\n"
-            "requires charging."), COMPOUND_STRING(
-            "Permite el uso inmediato\n"
-            "de un movimiento que\n"
-            "normalmente requiere carga.")),
+            "requires charging."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11502,13 +10697,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_FOCUS_SASH,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "If the holder has\n"
             "full HP, it endures\n"
-            "one KO with 1 HP."), COMPOUND_STRING(
-            "Si portador tiene PS\n"
-            "completos, aguanta golpes\n"
-            "que lo debilitarían.")),
+            "one KO with 1 HP."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11531,13 +10723,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_ZOOM_LENS,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Boosts accuracy if\n"
             "the holder moves\n"
-            "after the foe."), COMPOUND_STRING(
-            "Si el portador se mueve\n"
-            "después del oponente,\n"
-            "aumenta la precisión.")),
+            "after the foe."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11559,13 +10748,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_METRONOME,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Boosts the power\n"
             "of a move that is\n"
-            "used repeatedly."), COMPOUND_STRING(
-            "Un objeto que aumenta\n"
-            "el poder de un movimiento\n"
-            "usado consecutivamente.")),
+            "used repeatedly."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11586,13 +10772,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_IRON_BALL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Cuts Speed and\n"
             "makes Ground moves\n"
-            "hit the holder."), COMPOUND_STRING(
-            "Reduce Velocidad y permite\n"
-            "que tipo Volador reciba\n"
-            "ataques de Tierra.")),
+            "hit the holder."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11640,9 +10823,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "If the holder falls\n"
             "in love, the foe\n"
-            "does too."), COMPOUND_STRING(
-            "Si el portador se enamora,\n"
-            "el oponente también.")),
+            "does too."), COMPOUND_STRING("Si el portador se\n"
+            "enamora, el\n"
+            "oponente también.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11663,13 +10846,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_BLACK_SLUDGE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Gradually restores\n"
             "Poison-types' HP.\n"
-            "Damages all others."), COMPOUND_STRING(
-            "Restaura gradualmente\n"
-            "PS de Pokémon de tipo\n"
-            "Veneno, y daña a otros.")),
+            "Damages all others."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11693,10 +10873,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Multi-turn moves\n"
             "like Bind and Wrap\n"
-            "last longer."), COMPOUND_STRING(
-            "Ataques de atadura de\n"
-            "portador duran\n"
-            "7 turnos.")),
+            "last longer."), COMPOUND_STRING("Ataques de atadura\n"
+            "de portador duran 7\n"
+            "turnos.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11717,13 +10896,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_STICKY_BARB,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Damages the holder\n"
             "each turn. Latches\n"
-            "on from contact."), COMPOUND_STRING(
-            "Daño a portador cada\n"
-            "turno. Puede engancharse\n"
-            "a oponentes.")),
+            "on from contact."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11747,9 +10923,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Enables the holder\n"
             "to switch out\n"
-            "without fail."), COMPOUND_STRING(
-            "Permite salir de\n"
-            "la batalla sin fallar.")),
+            "without fail."), COMPOUND_STRING("Permite salir de la\n"
+            "batalla sin fallar.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11771,13 +10946,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_BIG_ROOT,
         .holdEffectParam = 30,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Boosts the amount\n"
             "of HP restored from\n"
-            "HP-stealing moves."), COMPOUND_STRING(
-            "Un objeto que aumenta el\n"
-            "poder de los movimientos que\n"
-            "recuperan PS.")),
+            "HP-stealing moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11879,13 +11051,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_FLOAT_STONE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A light stone that\n"
             "reduces the weight\n"
-            "of the holder."), COMPOUND_STRING(
-            "Es tan ligera que, al ser\n"
-            "sostenida, reduce a la mitad\n"
-            "el peso de un Pokémon.")),
+            "of the holder."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11910,10 +11079,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Damages foes that\n"
             "make contact with\n"
-            "the holder."), COMPOUND_STRING(
-            "Daño al oponente si\n"
-            "entran en contacto con\n"
-            "el portador.")),
+            "the holder."), COMPOUND_STRING("Daño al oponente si\n"
+            "entran en contacto\n"
+            "con el portador.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11935,13 +11103,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_AIR_BALLOON,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Makes the holder\n"
             "float, but bursts\n"
-            "if hit by an attack."), COMPOUND_STRING(
-            "Eleva al portador en el aire.\n"
-            "Si es golpeado, este objeto\n"
-            "explotará.")),
+            "if hit by an attack."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -11990,13 +11155,10 @@ const struct ItemInfo gItemsInfo[] =
     #endif
         .holdEffect = HOLD_EFFECT_RING_TARGET,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Moves that have no\n"
             "effect due to type\n"
-            "will hit the holder."), COMPOUND_STRING(
-            "Movimientos que normalmente\n"
-            "no tendrían efecto sí\n"
-            "afectarán al portador.")),
+            "will hit the holder."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12017,13 +11179,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_BINDING_BAND,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Boosts the power\n"
             "of the holder's\n"
-            "binding moves."), COMPOUND_STRING(
-            "Aumenta el poder de los\n"
-            "movimientos de atadura\n"
-            "cuando se sostiene.")),
+            "binding moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12048,9 +11207,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "If the holder is\n"
             "hit, it will be\n"
-            "switched out."), COMPOUND_STRING(
-            "Saca al usuario del combate\n"
-            "si es golpeado por rival.")),
+            "switched out."), COMPOUND_STRING("Saca al usuario del\n"
+            "combate si es\n"
+            "golpeado por rival.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12067,13 +11226,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 50000 : 1000,
         .holdEffect = HOLD_EFFECT_WEAKNESS_POLICY,
         .holdEffectParam = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "If hit super\n"
             "effectively, ups\n"
-            "offenses sharply."), COMPOUND_STRING(
-            "Si recibe ataque\n"
-            "supereficaz, sube su\n"
-            "Ataque y Ataque especial.")),
+            "offenses sharply."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12089,13 +11245,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 50000 : 1000,
         .holdEffect = HOLD_EFFECT_ASSAULT_VEST,
         .holdEffectParam = 50,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Boosts Sp. Def, but\n"
             "prevents the use\n"
-            "of status moves."), COMPOUND_STRING(
-            "Sube Defensa especial,\n"
-            "pero impide uso de\n"
-            "movimientos de estado.")),
+            "of status moves."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12117,13 +11270,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 1000,
     #endif
         .holdEffect = HOLD_EFFECT_SAFETY_GOGGLES,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Protects from\n"
             "weather damage,\n"
-            "powder and spores."), COMPOUND_STRING(
-            "Protege contra daño\n"
-            "del clima y movimientos\n"
-            "de polvos.")),
+            "powder and spores."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12144,13 +11294,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 300,
     #endif
         .holdEffect = HOLD_EFFECT_ADRENALINE_ORB,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This orb raises\n"
             "Speed if the holder\n"
-            "is intimidated."), COMPOUND_STRING(
-            "Aumenta Velocidad si el\n"
-            "usuario está intimidado,\n"
-            "pero solo una vez.")),
+            "is intimidated."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12168,9 +11315,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Extends terrain\n"
             "duration when the\n"
-            "holder summons it."), COMPOUND_STRING(
-            "Extiende duración de\n"
-            "campos.")),
+            "holder summons it."), COMPOUND_STRING("Extiende duración\n"
+            "de campos.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12186,13 +11332,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Protective Pads"),
         .price = (I_PRICE >= GEN_9) ? 15000 : 4000,
         .holdEffect = HOLD_EFFECT_PROTECTIVE_PADS,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Protects from\n"
             "effects triggered\n"
-            "by making contact."), COMPOUND_STRING(
-            "Protege al portador de\n"
-            "efectos de movimientos de\n"
-            "contacto.")),
+            "by making contact."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12207,13 +11350,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Throat Spray"), ITEM_NAME("Espray bucal")),
         .price = (I_PRICE >= GEN_9) ? 20000 : 4000,
         .holdEffect = HOLD_EFFECT_THROAT_SPRAY,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Raises Sp. Atk if\n"
             "the holder uses a\n"
-            "sound-based move."), COMPOUND_STRING(
-            "Sube Ataque especial si\n"
-            "portador usa un movimiento\n"
-            "de sonido.")),
+            "sound-based move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12228,13 +11368,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Eject Pack"), ITEM_NAME("Mochila escape")),
         .price = (I_PRICE >= GEN_9) ? 30000 : 4000,
         .holdEffect = HOLD_EFFECT_EJECT_PACK,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "If the holder's\n"
             "stats are lowered,\n"
-            "it'll be switched."), COMPOUND_STRING(
-            "Fuerza al usuario a cambiar\n"
-            "si sus estadísticas son\n"
-            "bajadas.")),
+            "it'll be switched."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12250,13 +11387,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Heavy-Duty Boots"),
         .price = (I_PRICE >= GEN_9) ? 20000 : 4000,
         .holdEffect = HOLD_EFFECT_HEAVY_DUTY_BOOTS,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Protects from the\n"
             "effects of traps\n"
-            "set on the field."), COMPOUND_STRING(
-            "Botas que previenen los\n"
-            "efectos de trampas en el\n"
-            "campo.")),
+            "set on the field."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12272,13 +11406,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Blunder Policies"),
         .price = (I_PRICE >= GEN_9) ? 30000 : 4000,
         .holdEffect = HOLD_EFFECT_BLUNDER_POLICY,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Sharply ups speed\n"
             "if a move misses\n"
-            "due to accuracy."), COMPOUND_STRING(
-            "Aumenta la Velocidad si\n"
-            "el usuario falla por\n"
-            "precisión.")),
+            "due to accuracy."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12296,9 +11427,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Lowers the holder's\n"
             "Speed when Trick\n"
-            "Room takes effect."), COMPOUND_STRING(
-            "Reduce la Velocidad si\n"
-            "Espacio raro está activo.")),
+            "Room takes effect."), COMPOUND_STRING("Reduce la Velocidad\n"
+            "si Espacio raro\n"
+            "está activo.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12316,9 +11447,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Protects from the\n"
             "effects of rain\n"
-            "and harsh sunlight."), COMPOUND_STRING(
-            "Sombrilla que protege\n"
-            "de efectos del clima.")),
+            "and harsh sunlight."), COMPOUND_STRING("Sombrilla que\n"
+            "protege de efectos\n"
+            "del clima.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -12336,13 +11467,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Cheri Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CURE_PAR,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "heals paralysis\n"
-            "in battle."), COMPOUND_STRING(
-            "Un objeto que se puede\n"
-            "tener y que cura la\n"
-            "parálisis en batalla.")),
+            "in battle."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -12359,13 +11487,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Chesto Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CURE_SLP,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "awakens Pokémon\n"
-            "in battle."), COMPOUND_STRING(
-            "Un objeto que se puede\n"
-            "tener y que despierta a\n"
-            "un Pokémon en batalla.")),
+            "in battle."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -12382,13 +11507,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Pecha Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CURE_PSN,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "heals poisoning\n"
-            "in battle."), COMPOUND_STRING(
-            "Un objeto que se puede\n"
-            "tener y que cura el\n"
-            "envenenamiento en batalla.")),
+            "in battle."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -12405,13 +11527,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Rawst Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CURE_BRN,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "heals a burn in\n"
-            "battle."), COMPOUND_STRING(
-            "Un objeto que se puede\n"
-            "tener y que cura una\n"
-            "quemadura en batalla.")),
+            "battle."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -12453,13 +11572,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESTORE_PP,
         .holdEffectParam = 10,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "restores 10 PP in\n"
-            "battle."), COMPOUND_STRING(
-            "Un objeto que se puede\n"
-            "tener y que restaura 10 PP\n"
-            "en batalla.")),
+            "battle."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU_MOVES,
         .fieldUseFunc = ItemUseOutOfBattle_PPRecovery,
@@ -12477,13 +11593,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESTORE_HP,
         .holdEffectParam = 10,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "restores 10 HP in\n"
-            "battle."), COMPOUND_STRING(
-            "Un objeto que se puede\n"
-            "tener y que restaura 10 PS\n"
-            "en batalla.")),
+            "battle."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -12500,13 +11613,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Persim Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CURE_CONFUSION,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "heals confusion\n"
-            "in battle."), COMPOUND_STRING(
-            "Un objeto que se puede\n"
-            "tener y que cura la\n"
-            "confusión en batalla.")),
+            "in battle."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12526,9 +11636,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A held item that\n"
             "heals any status\n"
-            "problem in battle."), COMPOUND_STRING(
-            "Cura cualquier problema\n"
-            "de estado en batalla.")),
+            "problem in battle."), COMPOUND_STRING("Cura cualquier\n"
+            "problema de estado\n"
+            "en batalla.")),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
@@ -12547,13 +11657,10 @@ const struct ItemInfo gItemsInfo[] =
     #if I_SITRUS_BERRY_HEAL >= GEN_4
         .holdEffect = HOLD_EFFECT_RESTORE_PCT_HP,
         .holdEffectParam = 25,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "restores a little\n"
-            "HP in battle."), COMPOUND_STRING(
-                "Un objeto que se puede\n"
-                "tener y que restaura\n"
-                "un poco de PS del usuario.")),
+            "HP in battle."),
     #else
         .holdEffect = HOLD_EFFECT_RESTORE_HP,
         .holdEffectParam = 30,
@@ -12677,13 +11784,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Razz Berry"), ITEM_NAME("Baya Latano")),
         .pluralName = ITEM_PLURAL_NAME("Razz Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow Razz."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en suelo\n"
-            "fértil para obtener Latano.")),
+            "to grow Razz."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12697,13 +11801,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Bluk Berry"), ITEM_NAME("Baya Oram")),
         .pluralName = ITEM_PLURAL_NAME("Bluk Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow Bluk."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en suelo\n"
-            "fértil para obtener Oram.")),
+            "to grow Bluk."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12717,13 +11818,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Nanab Berry"), ITEM_NAME("Baya Nanab")),
         .pluralName = ITEM_PLURAL_NAME("Nanab Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow Nanab."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en suelo\n"
-            "fértil para obtener Nanab.")),
+            "to grow Nanab."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12737,13 +11835,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Wepear Berry"), ITEM_NAME("Baya Peragu")),
         .pluralName = ITEM_PLURAL_NAME("Wepear Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow Wepear."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en suelo\n"
-            "fértil para obtener Peragu.")),
+            "to grow Wepear."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12757,13 +11852,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Pinap Berry"), ITEM_NAME("Baya Pinia")),
         .pluralName = ITEM_PLURAL_NAME("Pinap Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow Pinap."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en suelo\n"
-            "fértil para obtener Pinia.")),
+            "to grow Pinap."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12777,13 +11869,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Pomeg Berry"), ITEM_NAME("Baya Grana")),
         .pluralName = ITEM_PLURAL_NAME("Pomeg Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Makes a Pokémon\n"
             "friendly but lowers\n"
-            "base HP."), COMPOUND_STRING(
-            "Hace que un Pokémon\n"
-            "sea más amistoso pero\n"
-            "baja PS base.")),
+            "base HP."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
@@ -12798,13 +11887,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Kelpsy Berry"), ITEM_NAME("Baya Algama")),
         .pluralName = ITEM_PLURAL_NAME("Kelpsy Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Makes a Pokémon\n"
             "friendly but lowers\n"
-            "base Attack."), COMPOUND_STRING(
-            "Hace que un Pokémon\n"
-            "sea más amistoso pero\n"
-            "baja el Ataque base.")),
+            "base Attack."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
@@ -12819,13 +11905,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Qualot Berry"), ITEM_NAME("Baya Ispero")),
         .pluralName = ITEM_PLURAL_NAME("Qualot Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Makes a Pokémon\n"
             "friendly but lowers\n"
-            "base Defense."), COMPOUND_STRING(
-            "Hace que un Pokémon\n"
-            "sea más amistoso pero\n"
-            "baja la Defensa base.")),
+            "base Defense."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
@@ -12840,13 +11923,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Hondew Berry"), ITEM_NAME("Baya Meluce")),
         .pluralName = ITEM_PLURAL_NAME("Hondew Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Makes a Pokémon\n"
             "friendly but lowers\n"
-            "base Sp. Atk."), COMPOUND_STRING(
-            "Hace a un Pokémon más\n"
-            "amistoso pero baja\n"
-            "el Ataque especial.")),
+            "base Sp. Atk."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
@@ -12861,13 +11941,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Grepa Berry"), ITEM_NAME("Baya Uvav")),
         .pluralName = ITEM_PLURAL_NAME("Grepa Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Makes a Pokémon\n"
             "friendly but lowers\n"
-            "base Sp. Def."), COMPOUND_STRING(
-            "Hace a un Pokémon más\n"
-            "amistoso pero baja\n"
-            "la Defensa especial.")),
+            "base Sp. Def."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
@@ -12882,13 +11959,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Tamato Berry"), ITEM_NAME("Baya Tamate")),
         .pluralName = ITEM_PLURAL_NAME("Tamato Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Makes a Pokémon\n"
             "friendly but lowers\n"
-            "base Speed."), COMPOUND_STRING(
-            "Hace que un Pokémon\n"
-            "sea más amistoso pero\n"
-            "baja la Velocidad base.")),
+            "base Speed."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
@@ -12903,13 +11977,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Cornn Berry"), ITEM_NAME("Baya Mais")),
         .pluralName = ITEM_PLURAL_NAME("Cornn Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow Cornn."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en suelo\n"
-            "fértil para obtener Mais.")),
+            "to grow Cornn."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12923,13 +11994,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Magost Berry"), ITEM_NAME("Baya Aostan")),
         .pluralName = ITEM_PLURAL_NAME("Magost Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow Magost."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en suelo\n"
-            "fértil para obtener Aostan.")),
+            "to grow Magost."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12943,13 +12011,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Rabuta Berry"), ITEM_NAME("Baya Rautan")),
         .pluralName = ITEM_PLURAL_NAME("Rabuta Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow Rabuta."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en suelo\n"
-            "fértil para obtener Rautan.")),
+            "to grow Rabuta."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12963,13 +12028,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Nomel Berry"), ITEM_NAME("Baya Monli")),
         .pluralName = ITEM_PLURAL_NAME("Nomel Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow Nomel."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en suelo\n"
-            "fértil para obtener Monli.")),
+            "to grow Nomel."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12983,13 +12045,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Spelon Berry"), ITEM_NAME("Baya Wikano")),
         .pluralName = ITEM_PLURAL_NAME("Spelon Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow Spelon."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en suelo\n"
-            "fértil para obtener Wikano.")),
+            "to grow Spelon."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13003,13 +12062,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Pamtre Berry"), ITEM_NAME("Baya Plama")),
         .pluralName = ITEM_PLURAL_NAME("Pamtre Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow Pamtre."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en suelo\n"
-            "fértil para obtener Plama.")),
+            "to grow Pamtre."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13023,13 +12079,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Watmel Berry"), ITEM_NAME("Baya Sambia")),
         .pluralName = ITEM_PLURAL_NAME("Watmel Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow Watmel."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en suelo\n"
-            "fértil para obtener Sambia.")),
+            "to grow Watmel."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13043,13 +12096,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Durin Berry"), ITEM_NAME("Baya Rudion")),
         .pluralName = ITEM_PLURAL_NAME("Durin Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow Durin."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en suelo\n"
-            "fértil para obtener Rudion.")),
+            "to grow Durin."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13063,13 +12113,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Belue Berry"), ITEM_NAME("Baya Andano")),
         .pluralName = ITEM_PLURAL_NAME("Belue Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow Belue."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en suelo\n"
-            "fértil para obtener Andano.")),
+            "to grow Belue."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13088,9 +12135,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A held item that\n"
             "weakens one\n"
-            "Normal-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento Normal.")),
+            "Normal-type move."), COMPOUND_STRING("Un objeto que\n"
+            "debilita un\n"
+            "movimiento Normal.")),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13106,13 +12153,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_FIRE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Fire-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Fuego si es débil a él.")),
+            "Fire-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13128,13 +12172,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_WATER,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Water-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Agua si es débil a él.")),
+            "Water-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13150,13 +12191,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_ELECTRIC,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Electric move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Eléctrico si es débil a él.")),
+            "Electric move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13172,13 +12210,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_GRASS,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Grass-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Planta si es débil a él.")),
+            "Grass-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13194,13 +12229,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_ICE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Ice-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Hielo si es débil a él.")),
+            "Ice-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13216,13 +12248,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_FIGHTING,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Fighting move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Lucha si es débil a él.")),
+            "Fighting move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13238,13 +12267,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_POISON,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Poison-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Veneno si es débil a él.")),
+            "Poison-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13260,13 +12286,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_GROUND,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Ground-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Tierra si es débil a él.")),
+            "Ground-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13282,13 +12305,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_FLYING,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Flying-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Volador si es débil a él.")),
+            "Flying-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13304,13 +12324,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_PSYCHIC,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Psychic-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Psíquico si es débil a él.")),
+            "Psychic-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13326,13 +12343,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_BUG,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Bug-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Bicho si es débil a él.")),
+            "Bug-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13348,13 +12362,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_ROCK,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Rock-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Roca si es débil a él.")),
+            "Rock-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13370,13 +12381,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_GHOST,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Ghost-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Fantasma si es débil a él.")),
+            "Ghost-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13392,13 +12400,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_DRAGON,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Dragon-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Dragón si es débil a él.")),
+            "Dragon-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13414,13 +12419,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_DARK,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Dark-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Siniestro si es débil a él.")),
+            "Dark-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13436,13 +12438,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_STEEL,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Steel-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Acero si es débil a él.")),
+            "Steel-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13458,13 +12457,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_FAIRY,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Weakens one\n"
             "supereffective\n"
-            "Fairy-type move."), COMPOUND_STRING(
-            "Un objeto que debilita\n"
-            "un movimiento de tipo\n"
-            "Hada si es débil a él.")),
+            "Fairy-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13524,13 +12520,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_SPEED_UP,
         .holdEffectParam = 4,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "raises Speed in\n"
-            "a pinch."), COMPOUND_STRING(
-            "Un objeto que\n"
-            "aumenta la Velocidad\n"
-            "en un apuro.")),
+            "a pinch."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13590,13 +12583,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CRITICAL_UP,
         .holdEffectParam = 4,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "ups the critical-\n"
-            "hit rate in a pinch."), COMPOUND_STRING(
-            "Sube índice de crítico\n"
-            "si se encuentra\n"
-            "en un apuro.")),
+            "hit rate in a pinch."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13612,13 +12602,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_RANDOM_STAT_UP,
         .holdEffectParam = 4,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A held item that\n"
             "sharply raises a\n"
-            "stat in a pinch."), COMPOUND_STRING(
-            "Un objeto que\n"
-            "aumenta una estadística\n"
-            "al azar en un apuro.")),
+            "stat in a pinch."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13636,9 +12623,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Restores HP when\n"
             "hit by a super\n"
-            "effective move."), COMPOUND_STRING(
-            "Cura tras recibir un\n"
-            "ataque supereficaz.")),
+            "effective move."), COMPOUND_STRING("Cura tras recibir\n"
+            "un ataque\n"
+            "supereficaz.")),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13676,13 +12663,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CUSTAP_BERRY,
         .holdEffectParam = 4,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "The holder gets\n"
             "to move first just\n"
-            "once in a pinch."), COMPOUND_STRING(
-            "Un objeto que\n"
-            "permite atacar primero\n"
-            "una vez en un apuro.")),
+            "once in a pinch."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13697,13 +12681,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Jaboca Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_JABOCA_BERRY,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "If hit by a physical\n"
             "move, the foe will\n"
-            "also take damage."), COMPOUND_STRING(
-            "Si recibe un movimiento\n"
-            "físico, hiere al atacante\n"
-            "un poco.")),
+            "also take damage."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13718,13 +12699,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Rowap Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_ROWAP_BERRY,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "If hit by a special\n"
             "move, the foe will\n"
-            "also take damage."), COMPOUND_STRING(
-            "Si recibe un movimiento\n"
-            "especial, hiere al atacante\n"
-            "un poco.")),
+            "also take damage."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13739,13 +12717,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Kee Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_KEE_BERRY,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "If hit by a physical\n"
             "move, it raises the\n"
-            "holder's Defense."), COMPOUND_STRING(
-            "Si recibe un movimiento\n"
-            "físico, sube Defensa\n"
-            "un poco.")),
+            "holder's Defense."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13760,13 +12735,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Maranga Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_MARANGA_BERRY,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "If hit by a special\n"
             "move, it raises the\n"
-            "holder's Sp. Def."), COMPOUND_STRING(
-            "Si recibe un movimiento\n"
-            "especial, sube Defensa\n"
-            "especial un poco.")),
+            "holder's Sp. Def."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -13780,13 +12752,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Enigma Berry"), ITEM_NAME("Baya Enigma")),
         .pluralName = ITEM_PLURAL_NAME("Enigma Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "{POKEBLOCK} ingredient.\n"
             "Plant in loamy soil\n"
-            "to grow a mystery."), COMPOUND_STRING(
-            "Ingrediente de Pokécubos.\n"
-            "Plántala en tierra fértil\n"
-            "para descubrir un misterio.")),
+            "to grow a mystery."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU, // Type handled by ItemUseOutOfBattle_EnigmaBerry
         .fieldUseFunc = ItemUseOutOfBattle_EnigmaBerry,
@@ -13802,13 +12771,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM01"), ITEM_NAME("MT01")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Powerful, but fails\n"
             "if the user is\n"
-            "hit by the foe."), COMPOUND_STRING(
-            "Poderoso, pero hace que\n"
-            "el usuario se estremezca si\n"
-            "es golpeado por el oponente.")),
+            "hit by the foe."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13819,12 +12785,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM02"), ITEM_NAME("MT02")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Hooks and slashes\n"
             "the foe with long,\n"
-            "sharp claws."), COMPOUND_STRING(
-            "Atrapa y corta al oponente\n"
-            "con garras largas y afiladas.")),
+            "sharp claws."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13838,9 +12802,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Generates an\n"
             "ultrasonic wave\n"
-            "that may confuse."), COMPOUND_STRING(
-            "Genera una ola ultrasónica\n"
-            "que puede confundir.")),
+            "that may confuse."), COMPOUND_STRING("Genera una ola\n"
+            "ultrasónica que\n"
+            "puede confundir.")),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13854,9 +12818,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Raises Sp. Atk and\n"
             "Sp. Def by focusing\n"
-            "the mind."), COMPOUND_STRING(
-            "Se concentra para subir\n"
-            "ataque y defensa especial.")),
+            "the mind."), COMPOUND_STRING("Se concentra para\n"
+            "subir ataque y\n"
+            "defensa especial.")),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13867,13 +12831,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM05"), ITEM_NAME("MT05")),
         .price = 1000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A roar that makes\n"
             "the foe switch or\n"
-            "ends the battle."), COMPOUND_STRING(
-            "Un rugido salvaje que\n"
-            "hace que el oponente huya\n"
-            "para terminar la batalla.")),
+            "ends the battle."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13884,13 +12845,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM06"), ITEM_NAME("MT06")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Poisons the foe\n"
             "with a toxin that\n"
-            "gradually worsens."), COMPOUND_STRING(
-            "Envenena al oponente\n"
-            "con una toxina que\n"
-            "empeora gradualmente.")),
+            "gradually worsens."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13921,13 +12879,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM08"), ITEM_NAME("MT08")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Bulks up the body\n"
             "to raise both\n"
-            "Attack & Defense."), COMPOUND_STRING(
-            "Fortalece el cuerpo\n"
-            "para aumentar tanto\n"
-            "Ataque como Defensa.")),
+            "Attack & Defense."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13938,13 +12893,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM09"), ITEM_NAME("MT09")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Shoots 2 to 5 seeds\n"
             "in a row to strike\n"
-            "the foe."), COMPOUND_STRING(
-            "Dispara de 2 a 5 semillas\n"
-            "en fila para atacar\n"
-            "al oponente.")),
+            "the foe."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13955,13 +12907,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM10"), ITEM_NAME("MT10")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "The type\n"
             "varies among\n"
-            "different Pokémon."), COMPOUND_STRING(
-            "El poder de ataque\n"
-            "varía entre\n"
-            "diferentes Pokémon.")),
+            "different Pokémon."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13972,13 +12921,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM11"), ITEM_NAME("MT11")),
         .price = 2000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Boosts the power\n"
             "of Fire-type moves\n"
-            "for 5 turns."), COMPOUND_STRING(
-            "Aumenta el poder de\n"
-            "los movimientos de tipo\n"
-            "Fuego durante 5 turnos.")),
+            "for 5 turns."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14070,9 +13016,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Creates a wall of\n"
             "light that reduces\n"
-            "special damage."), COMPOUND_STRING(
-            "Reduce el daño que causa\n"
-            "ataque especial del rival.")),
+            "special damage."), COMPOUND_STRING("Reduce el daño que\n"
+            "causa ataque\n"
+            "especial del rival.")),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14083,13 +13029,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM17"), ITEM_NAME("MT17")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Negates all damage,\n"
             "but may fail if used\n"
-            "in succession."), COMPOUND_STRING(
-            "Anula todo daño,\n"
-            "pero puede fallar si se usa\n"
-            "en sucesión.")),
+            "in succession."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14100,13 +13043,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM18"), ITEM_NAME("MT18")),
         .price = 2000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Boosts the power\n"
             "of Water-type\n"
-            "moves for 5 turns."), COMPOUND_STRING(
-            "Aumenta el poder de\n"
-            "los movimientos de tipo Agua\n"
-            "durante 5 turnos.")),
+            "moves for 5 turns."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14117,13 +13057,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM19"), ITEM_NAME("MT19")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Recovers half the\n"
             "HP of the damage \n"
-            "this move inflicts."), COMPOUND_STRING(
-            "Recupera la mitad de\n"
-            "PS del daño que\n"
-            "esta técnica inflige.")),
+            "this move inflicts."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14134,13 +13071,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM20"), ITEM_NAME("MT20")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Guards allies from\n"
             "status problems\n"
-            "for 5 turns."), COMPOUND_STRING(
-            "Previene la anormalidad\n"
-            "de estado con un poder\n"
-            "místico.")),
+            "for 5 turns."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14151,13 +13085,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM21"), ITEM_NAME("MT21")),
         .price = 1000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "The less the user\n"
             "likes you, the more\n"
-            "powerful this move."), COMPOUND_STRING(
-            "Cuanto menos amistad\n"
-            "del usuario, más\n"
-            "poderoso es este movimiento.")),
+            "powerful this move."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14168,13 +13099,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM22"), ITEM_NAME("MT22")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Absorbs sunlight in\n"
             "the 1st turn, then\n"
-            "attacks next turn."), COMPOUND_STRING(
-            "Absorbe la luz solar en\n"
-            "el primer turno, luego\n"
-            "ataca en el siguiente turno.")),
+            "attacks next turn."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14185,13 +13113,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM23"), ITEM_NAME("MT23")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Slams the foe with\n"
             "a hard tail. It may\n"
-            "lower Defense."), COMPOUND_STRING(
-            "Golpea al oponente con\n"
-            "una cola dura. Puede\n"
-            "reducir la Defensa.")),
+            "lower Defense."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14202,13 +13127,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM24"), ITEM_NAME("MT24")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A powerful electric\n"
             "attack that may\n"
-            "cause paralysis."), COMPOUND_STRING(
-            "Un potente ataque eléctrico\n"
-            "que puede causar\n"
-            "parálisis.")),
+            "cause paralysis."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14239,10 +13161,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Causes a quake\n"
             "that hits all\n"
-            "other Pokémon."), COMPOUND_STRING(
-            "Causa un terremoto\n"
-            "que no afecta\n"
-            "a los Pokémon voladores.")),
+            "other Pokémon."), COMPOUND_STRING("Causa un terremoto\n"
+            "que no afecta a los\n"
+            "Pokémon voladores.")),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14253,13 +13174,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM27"), ITEM_NAME("MT27")),
         .price = 1000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "The more the user\n"
             "likes you, the more\n"
-            "powerful this move."), COMPOUND_STRING(
-            "Cuanto más amistad\n"
-            "del usuario, más\n"
-            "poderoso es este movimiento.")),
+            "powerful this move."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14270,13 +13188,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM28"), ITEM_NAME("MT28")),
         .price = 2000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Digs underground\n"
             "the 1st turn, then\n"
-            "strikes next turn."), COMPOUND_STRING(
-            "Cava bajo tierra en\n"
-            "el primer turno, luego\n"
-            "ataca en el siguiente turno.")),
+            "strikes next turn."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14287,13 +13202,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM29"), ITEM_NAME("MT29")),
         .price = 2000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A powerful psychic\n"
             "attack that may\n"
-            "lower Sp. Def."), COMPOUND_STRING(
-            "Un potente ataque psíquico\n"
-            "que puede reducir\n"
-            "la Defensa especial.")),
+            "lower Sp. Def."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14304,13 +13216,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM30"), ITEM_NAME("MT30")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Hurls a dark lump\n"
             "at the foe. It may\n"
-            "lower Sp. Def."), COMPOUND_STRING(
-            "Lanza esfera oscura\n"
-            "que puede reducir\n"
-            "la Defensa especial.")),
+            "lower Sp. Def."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14338,13 +13247,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM32"), ITEM_NAME("MT32")),
         .price = 2000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Creates illusory\n"
             "copies to raise\n"
-            "evasiveness."), COMPOUND_STRING(
-            "Crea copias ilusorias\n"
-            "para mejorar\n"
-            "la evasividad.")),
+            "evasiveness."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14358,10 +13264,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Creates a wall of\n"
             "light that weakens\n"
-            "physical attacks."), COMPOUND_STRING(
-            "Crea una pared de\n"
-            "luz que debilita\n"
-            "los ataques físicos.")),
+            "physical attacks."), COMPOUND_STRING("Crea una pared de\n"
+            "luz que debilita los\n"
+            "ataques físicos.")),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14375,9 +13280,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Zaps the foe with a\n"
             "jolt of electricity\n"
-            "that never misses."), COMPOUND_STRING(
-            "Da un descarga eléctrica\n"
-            "que nunca falla.")),
+            "that never misses."), COMPOUND_STRING("Da un descarga\n"
+            "eléctrica que\n"
+            "nunca falla.")),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14391,10 +13296,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Looses a stream of\n"
             "fire that may burn\n"
-            "the foe."), COMPOUND_STRING(
-            "Lanza una ráfaga de\n"
-            "fuego que puede quemar\n"
-            "al oponente.")),
+            "the foe."), COMPOUND_STRING("Lanza una ráfaga\n"
+            "de fuego que puede\n"
+            "quemar al oponente.")),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14408,9 +13312,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Hurls sludge at the\n"
             "foe. It may poison\n"
-            "the foe."), COMPOUND_STRING(
-            "Lanza lodo al oponente.\n"
-            "Puede envenenarlo.")),
+            "the foe."), COMPOUND_STRING("Lanza lodo al\n"
+            "oponente. Puede\n"
+            "envenenarlo.")),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14421,13 +13325,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM37"), ITEM_NAME("MT37")),
         .price = 2000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Causes a sandstorm\n"
             "that hits\n"
-            "over 5 turns."), COMPOUND_STRING(
-            "Causa una tormenta de arena\n"
-            "que daña al oponente\n"
-            "durante varios turnos.")),
+            "over 5 turns."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14441,10 +13342,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A powerful fire\n"
             "attack that may\n"
-            "burn the foe."), COMPOUND_STRING(
-            "Un poderoso ataque de fuego\n"
-            "que puede quemar\n"
-            "al oponente.")),
+            "burn the foe."), COMPOUND_STRING("Un poderoso ataque\n"
+            "de fuego que puede\n"
+            "quemar al oponente.")),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14455,13 +13355,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM39"), ITEM_NAME("MT39")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Stops the foe from\n"
             "moving with rocks.\n"
-            "May lower Speed."), COMPOUND_STRING(
-            "Impide que el oponente\n"
-            "se mueva con rocas.\n"
-            "Puede reducir la Velocidad.")),
+            "May lower Speed."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14475,9 +13372,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "An extremely fast\n"
             "attack that can't\n"
-            "be avoided."), COMPOUND_STRING(
-            "Extremadamente rápido,\n"
-            "y no se puede evitar.")),
+            "be avoided."), COMPOUND_STRING("Extremadamente\n"
+            "rápido, y no se\n"
+            "puede evitar.")),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14488,13 +13385,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM41"), ITEM_NAME("MT41")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Prevents the foe\n"
             "from using the same\n"
-            "move in a row."), COMPOUND_STRING(
-            "Impide que el oponente\n"
-            "use el mismo movimiento\n"
-            "en una fila.")),
+            "move in a row."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14505,13 +13399,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM42"), ITEM_NAME("MT42")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Boosts power when\n"
             "poisoned, burned,\n"
-            "or paralyzed."), COMPOUND_STRING(
-            "Aumenta el Ataque cuando\n"
-            "está envenenado, quemado,\n"
-            "o paralizado.")),
+            "or paralyzed."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14522,13 +13413,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM43"), ITEM_NAME("MT43")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Adds an effect to\n"
             "attack depending\n"
-            "on the location."), COMPOUND_STRING(
-            "Añade un efecto al\n"
-            "ataque dependiendo\n"
-            "de la ubicación.")),
+            "on the location."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14539,13 +13427,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM44"), ITEM_NAME("MT44")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "The user sleeps for\n"
             "2 turns to restore\n"
-            "health and status."), COMPOUND_STRING(
-            "El usuario duerme\n"
-            "durante 2 turnos para\n"
-            "restaurar salud y estado.")),
+            "health and status."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14559,9 +13444,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Makes it tough for\n"
             "the opposite\n"
-            "gender to attack."), COMPOUND_STRING(
-            "Reduce la posibilidad\n"
-            "de que el enemigo ataque.")),
+            "gender to attack."), COMPOUND_STRING("Reduce la\n"
+            "posibilidad de que\n"
+            "el enemigo ataque.")),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14572,13 +13457,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM46"), ITEM_NAME("MT46")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "While attacking,\n"
             "it steals the\n"
-            "foe's held item."), COMPOUND_STRING(
-            "Mientras ataca,\n"
-            "puede robar el objeto\n"
-            "sostenido por rival.")),
+            "foe's held item."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14592,9 +13474,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Slams into the\n"
             "foe. This may\n"
-            "raise Defense."), COMPOUND_STRING(
-            "Extiende alas duras y\n"
-            "golpea al rival.")),
+            "raise Defense."), COMPOUND_STRING("Extiende alas\n"
+            "duras y golpea al\n"
+            "rival.")),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14605,13 +13487,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM48"), ITEM_NAME("MT48")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Switches Abilities\n"
             "with the foe on the\n"
-            "turn this is used."), COMPOUND_STRING(
-            "Intercambia habilidades\n"
-            "con el rival durante el\n"
-            "turno en que se usa.")),
+            "turn this is used."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14622,13 +13501,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM49"), ITEM_NAME("MT49")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Steals the next\n"
             "healing or stat-\n"
-            "changing move."), COMPOUND_STRING(
-            "Roba los efectos del\n"
-            "movimiento que rival\n"
-            "está intentando usar.")),
+            "changing move."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -14639,13 +13515,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("TM50"), ITEM_NAME("MT50")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Enables full-power\n"
             "attack, but harshly\n"
-            "lowers Sp. Atk."), COMPOUND_STRING(
-            "Ataque a pleno poder\n"
-            "pero reduce drásticamente\n"
-            "el Ataque especial.")),
+            "lowers Sp. Atk."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -15223,13 +14096,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("HM02"), ITEM_NAME("MO02")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Flies up on the\n"
             "first turn, then\n"
-            "attacks next turn."), COMPOUND_STRING(
-            "Se eleva en el\n"
-            "primer turno y luego\n"
-            "ataca en el siguiente.")),
+            "attacks next turn."),
         .importance = 1,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -15261,10 +14131,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Builds enormous\n"
             "power, then slams\n"
-            "the foe."), COMPOUND_STRING(
-            "Acumula un enorme\n"
-            "poder y luego golpea\n"
-            "al rival.")),
+            "the foe."), COMPOUND_STRING("Acumula un enorme\n"
+            "poder y luego\n"
+            "golpea al rival.")),
         .importance = 1,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -15275,13 +14144,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("HM05"), ITEM_NAME("MO05")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Looses a powerful\n"
             "blast of light that\n"
-            "lowers accuracy."), COMPOUND_STRING(
-            "Lanza un potente\n"
-            "destello de luz que\n"
-            "reduce la precisión.")),
+            "lowers accuracy."),
         .importance = 1,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -15349,13 +14215,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Oval Charm"), ITEM_NAME("Amuleto oval")),
         .price = 0,
         .importance = 1,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Increases the\n"
             "chance of finding\n"
-            "Pokémon Eggs."), COMPOUND_STRING(
-            "Aumenta la probabilidad\n"
-            "de encontrar huevos\n"
-            "en la guardería.")),
+            "Pokémon Eggs."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15368,13 +14231,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Shiny Charm"), ITEM_NAME("Amuleto iris")),
         .price = 0,
         .importance = 1,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Increases the\n"
             "chance of finding\n"
-            "Shiny Pokémon."), COMPOUND_STRING(
-            "Aumenta probabilidad\n"
-            "de encontrar Pokémon\n"
-            "variocolor.")),
+            "Shiny Pokémon."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15387,13 +14247,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Catching Charm"), ITEM_NAME("Amuleto captura")),
         .price = 0,
         .importance = 1,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Increases the\n"
             "chance of getting\n"
-            "a critical catch."), COMPOUND_STRING(
-            "Un amuleto que aumenta\n"
-            "la probabilidad de\n"
-            "capturas críticas.")),
+            "a critical catch."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15403,16 +14260,13 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_EXP_CHARM] =
     {
-        .name = MOD_PICK(ITEM_NAME("Exp. Charm"), ITEM_NAME("Amuleto experiencia")),
+        .name = ITEM_NAME("Exp. Charm"),
         .price = 0,
         .importance = 1,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Increases the\n"
             "Exp. Points that\n"
-            "Pokémon can get."), COMPOUND_STRING(
-            "Un amuleto que aumenta\n"
-            "cantidad de experiencia\n"
-            "ganada en batalla.")),
+            "Pokémon can get."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15430,10 +14284,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Use to have Rotom\n"
             "hop in and out of\n"
-            "the devices listed."), COMPOUND_STRING(
-            "Un catálogo lleno de\n"
-            "dispositivos que le\n"
-            "gustan a Rotom.")),
+            "the devices listed."), COMPOUND_STRING("Un catálogo lleno\n"
+            "de dispositivos que\n"
+            "le gustan a Rotom.")),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_RotomCatalog,
@@ -15446,13 +14299,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Gracidea"), ITEM_NAME("Gracídea")),
         .price = 0,
         .importance = 1,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A flower given as\n"
             "an expression of\n"
-            "gratitude."), COMPOUND_STRING(
-            "Los ramos hechos con\n"
-            "esto se ofrecen como\n"
-            "un gesto de gratitud.")),
+            "gratitude."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_FormChange,
@@ -15466,13 +14316,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Reveal Glasses"),
         .price = 0,
         .importance = 1,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Returns a\n"
             "Pokémon back to\n"
-            "its original shape."), COMPOUND_STRING(
-            "Este cristal devuelve\n"
-            "a un Pokémon a su\n"
-            "forma original.")),
+            "its original shape."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_FormChange,
@@ -15505,12 +14352,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Zygarde Cube"), ITEM_NAME("Arca de Zygarde")),
         .price = 0,
         .importance = 1,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "An item to change\n"
-            "Zygarde's forms."), COMPOUND_STRING(
-            "Un objeto para almacenar\n"
-            "los Núcleos y Células\n"
-            "de Zygarde.")),
+            "Zygarde's forms."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ZygardeCube,
@@ -15523,13 +14367,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Prison Bottle"), ITEM_NAME("Vasija castigo")),
         .price = 0,
         .importance = 1,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A bottle used to\n"
             "seal a certain\n"
-            "Pokémon long ago."), COMPOUND_STRING(
-            "Una botella usada para\n"
-            "sellar a un cierto\n"
-            "Pokémon hace mucho tiempo.")),
+            "Pokémon long ago."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_FormChange,
@@ -15542,13 +14383,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("N-Solarizer"), ITEM_NAME("Necrosol")),
         .price = 0,
         .importance = 1,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Fuses or separates\n"
             "Necrozma and\n"
-            "Solgaleo."), COMPOUND_STRING(
-            "Un dispositivo para fusionar\n"
-            "y separar a Necrozma\n"
-            "usando a Solgaleo.")),
+            "Solgaleo."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Fusion,
@@ -15561,13 +14399,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("N-Lunarizer"), ITEM_NAME("Necroluna")),
         .price = 0,
         .importance = 1,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Fuses or separates\n"
             "Necrozma and\n"
-            "Lunala."), COMPOUND_STRING(
-            "Un dispositivo para fusionar\n"
-            "y separar a Necrozma\n"
-            "usando a Lunala.")),
+            "Lunala."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Fusion,
@@ -15602,13 +14437,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Mega Ring"), ITEM_NAME("Mega-aro")),
         .price = 0,
         .importance = 1,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Enables Pokémon\n"
             "with Mega Stones\n"
-            "to Mega Evolve."), COMPOUND_STRING(
-            "Permite que los Pokémon\n"
-            "con su Megapiedra\n"
-            "Megaevolucionen.")),
+            "to Mega Evolve."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15621,13 +14453,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Z-Power Ring"), ITEM_NAME("Superpulsera Z")),
         .price = 0,
         .importance = 1,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A ring that\n"
             "enables Pokémon\n"
-            "to use Z-Power."), COMPOUND_STRING(
-            "Un extraño anillo\n"
-            "que permite el uso\n"
-            "de los movimientos Z.")),
+            "to use Z-Power."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15640,13 +14469,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Dynamax Band"), ITEM_NAME("Maximuñequera")),
         .price = 0,
         .importance = 1,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Allows Pokémon to\n"
             "Dynamax when at\n"
-            "a Power Spot."), COMPOUND_STRING(
-            "Si lleva una estrella\n"
-            "deseo, permite\n"
-            "dinamaxizar Pokémon.")),
+            "a Power Spot."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -15660,13 +14486,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Bike"), ITEM_NAME("Bicicleta")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A folding bicycle\n"
             "that is faster than\n"
-            "the Running Shoes."), COMPOUND_STRING(
-            "Una bicicleta plegable\n"
-            "que es más rápida que\n"
-            "las zapatillas.")),
+            "the Running Shoes."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
@@ -15680,13 +14503,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Mach Bike"), ITEM_NAME("Bici carrera")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A folding bicycle\n"
             "that doubles your\n"
-            "speed or better."), COMPOUND_STRING(
-            "Una bicicleta plegable\n"
-            "que duplica tu\n"
-            "velocidad o más.")),
+            "speed or better."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
@@ -15700,13 +14520,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Acro Bike"), ITEM_NAME("Acro Bici")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A folding bicycle\n"
             "capable of jumps\n"
-            "and wheelies."), COMPOUND_STRING(
-            "Una bicicleta plegable\n"
-            "capaz de hacer saltos\n"
-            "y caballitos.")),
+            "and wheelies."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
@@ -15720,13 +14537,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Old Rod"), ITEM_NAME("Caña vieja")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Use by any body of\n"
             "water to fish for\n"
-            "wild Pokémon."), COMPOUND_STRING(
-            "Úsala en cualquier\n"
-            "cuerpo de agua para\n"
-            "pescar Pokémon salvajes.")),
+            "wild Pokémon."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
@@ -15740,13 +14554,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Good Rod"), ITEM_NAME("Caña buena")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A decent fishing\n"
             "rod for catching\n"
-            "wild Pokémon."), COMPOUND_STRING(
-            "Una caña de pescar\n"
-            "decentemente buena\n"
-            "para pescar Pokémon.")),
+            "wild Pokémon."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
@@ -15763,9 +14574,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "The best fishing\n"
             "rod for catching\n"
-            "wild Pokémon."), COMPOUND_STRING(
-            "La mejor caña de pescar\n"
-            "para pescar Pokémon.")),
+            "wild Pokémon."), COMPOUND_STRING("La mejor caña de\n"
+            "pescar para pescar\n"
+            "Pokémon.")),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
@@ -15779,13 +14590,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Dowsing Machine"), ITEM_NAME("Zahorí")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A device that\n"
             "signals an invisible\n"
-            "item by sound."), COMPOUND_STRING(
-            "Un dispositivo que\n"
-            "señala un objeto invisible\n"
-            "con sonido.")),
+            "item by sound."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
@@ -15798,13 +14606,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Town Map"), ITEM_NAME("Mapa")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Can be viewed\n"
             "anytime. Shows your\n"
-            "present location."), COMPOUND_STRING(
-            "Se puede ver en\n"
-            "cualquier momento. Muestra\n"
-            "tu ubicación actual.")),
+            "present location."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -15817,13 +14622,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Vs. Seeker"), ITEM_NAME("Buscapelea")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A rechargeable unit\n"
             "that flags battle-\n"
-            "ready Trainers."), COMPOUND_STRING(
-            "Unidad recargable que\n"
-            "marca a Entrenadores\n"
-            "listos para batallar.")),
+            "ready Trainers."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
@@ -15843,9 +14645,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A convenient case\n"
             "that holds TMs and\n"
-            "HMs."), COMPOUND_STRING(
-            "Un estuche conveniente\n"
-            "que guarda MTs y MOs.")),
+            "HMs."), COMPOUND_STRING("Un estuche\n"
+            "conveniente que\n"
+            "guarda MTs y MOs.")),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -15862,9 +14664,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A convenient\n"
             "container that\n"
-            "holds Berries."), COMPOUND_STRING(
-            "Un contenedor conveniente\n"
-            "que guarda bayas.")),
+            "holds Berries."), COMPOUND_STRING("Un contenedor\n"
+            "conveniente que\n"
+            "guarda bayas.")),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -15898,9 +14700,9 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .description = MOD_PICK(COMPOUND_STRING(
             "A case that holds\n"
-            "up to 9,999 Coins."), COMPOUND_STRING(
-            "Una caja que guarda\n"
-            "hasta 9999 Monedas.")),
+            "up to 9,999 Coins."), COMPOUND_STRING("Una caja que\n"
+            "guarda hasta 9999\n"
+            "Monedas.")),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -15916,9 +14718,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Stores Berry\n"
             "Powder made using\n"
-            "a Berry Crusher."), COMPOUND_STRING(
-            "Aquí puedes guardar\n"
-            "polvo de bayas")),
+            "a Berry Crusher."), COMPOUND_STRING("Aquí puedes\n"
+            "guardar polvo de\n"
+            "bayas")),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -15931,13 +14733,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Wailmer Pail"), ITEM_NAME("Wailmegadera")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A tool used for\n"
             "watering Berries\n"
-            "and plants."), COMPOUND_STRING(
-            "Una herramienta utilizada\n"
-            "para regar bayas\n"
-            "y plantas.")),
+            "and plants."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
@@ -15950,13 +14749,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Poké Radar"), ITEM_NAME("Pokéradar")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A tool that can\n"
             "search out Pokémon\n"
-            "hiding in grass."), COMPOUND_STRING(
-            "Una herramienta usada\n"
-            "para buscar Pokémon\n"
-            "ocultos en la hierba.")),
+            "hiding in grass."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -15969,13 +14765,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("{POKEBLOCK} Case"), ITEM_NAME("Tubo Pokécubos")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A case for holding\n"
             "{POKEBLOCK}s made with\n"
-            "a Berry Blender."), COMPOUND_STRING(
-            "Una caja para guardar\n"
-            "Pokécubos hechos con\n"
-            "una Licuadora de bayas.")),
+            "a Berry Blender."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PBLOCK_CASE,
@@ -16007,13 +14800,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Poké Flute"), ITEM_NAME("Pokéflauta")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A sweet-sounding\n"
             "flute that awakens\n"
-            "Pokémon."), COMPOUND_STRING(
-            "Una flauta melodiosa\n"
-            "que despierta a los\n"
-            "Pokémon.")),
+            "Pokémon."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16027,13 +14817,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Fame Checker"), ITEM_NAME("Memorín")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Stores information\n"
             "on famous people\n"
-            "for instant recall."), COMPOUND_STRING(
-            "Almacena información\n"
-            "sobre personas famosas\n"
-            "para consulta instantánea.")),
+            "for instant recall."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16046,13 +14833,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Teachy TV"), ITEM_NAME("Poké Tele")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A TV set tuned to\n"
             "an advice program\n"
-            "for Trainers."), COMPOUND_STRING(
-            "Un televisor sintonizado\n"
-            "a un programa de consejos\n"
-            "para Entrenadores.")),
+            "for Trainers."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
@@ -16106,13 +14890,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Mystic Ticket"), ITEM_NAME("Misti-ticket")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A ticket required\n"
             "to board the ship\n"
-            "to Navel Rock."), COMPOUND_STRING(
-            "Un ticket necesario\n"
-            "para abordar el barco\n"
-            "a Roca Ombligo.")),
+            "to Navel Rock."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16125,13 +14906,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Aurora Ticket"), ITEM_NAME("Ori-ticket")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A ticket required\n"
             "to board the ship\n"
-            "to Birth Island."), COMPOUND_STRING(
-            "Un ticket necesario\n"
-            "para abordar el barco\n"
-            "a Isla Origen.")),
+            "to Birth Island."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16144,13 +14922,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Old Sea Map"), ITEM_NAME("Mapa viejo")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A faded sea chart\n"
             "that shows the way\n"
-            "to a certain island."), COMPOUND_STRING(
-            "Un mapa marino descolorido\n"
-            "que muestra el camino\n"
-            "a una isla determinada.")),
+            "to a certain island."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16183,13 +14958,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Devon Parts"), ITEM_NAME("Piezas Devon")),
         .pluralName = ITEM_PLURAL_NAME("Devon Parts"),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A package that\n"
             "contains Devon's\n"
-            "machine parts."), COMPOUND_STRING(
-            "Un paquete que contiene\n"
-            "las partes de la máquina de\n"
-            "Devon.")),
+            "machine parts."),
         .importance = 2,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16203,13 +14975,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Go-Goggles"), ITEM_NAME("Gafas aislantes")),
         .pluralName = ITEM_PLURAL_NAME("Go-Goggles"),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Nifty goggles that\n"
             "protect eyes from\n"
-            "desert sandstorms."), COMPOUND_STRING(
-            "Gafas prácticas que\n"
-            "protegen los ojos de\n"
-            "tormentas del desierto.")),
+            "desert sandstorms."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16222,13 +14991,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Devon Scope"), ITEM_NAME("Detector Devon")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A device by Devon\n"
             "that signals any\n"
-            "unseeable Pokémon."), COMPOUND_STRING(
-            "Un dispositivo de Devon\n"
-            "que señala cualquier\n"
-            "Pokémon invisible.")),
+            "unseeable Pokémon."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16241,13 +15007,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Basement Key"), ITEM_NAME("Llave del sótano")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "The key for New\n"
             "Mauville beneath\n"
-            "Mauville City."), COMPOUND_STRING(
-            "Una llave para acceder\n"
-            "al sótano del edificio\n"
-            "de Devon.")),
+            "Mauville City."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16260,13 +15023,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Scanner"), ITEM_NAME("Escáner")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A device found\n"
             "inside the\n"
-            "Abandoned Ship."), COMPOUND_STRING(
-            "Un dispositivo encontrado\n"
-            "dentro de la\n"
-            "Nao Abandonada.")),
+            "Abandoned Ship."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16369,9 +15129,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A rock that allows\n"
             "a certain Pokémon\n"
-            "to change Formes."), COMPOUND_STRING(
-            "Un meteorito encontrado\n"
-            "en la Cascada Meteoro.")),
+            "to change Formes."), COMPOUND_STRING("Un meteorito\n"
+            "encontrado en la\n"
+            "Cascada Meteoro.")),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
@@ -16384,13 +15144,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Magma Emblem"), ITEM_NAME("Signo Magma")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A medal-like item in\n"
             "the same shape as\n"
-            "Team Magma's mark."), COMPOUND_STRING(
-            "Un objeto en forma de\n"
-            "medalla con el símbolo\n"
-            "del Equipo Magma.")),
+            "Team Magma's mark."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16423,13 +15180,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Parcel"), ITEM_NAME("Paquete")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A parcel for Prof.\n"
             "Oak from a Pokémon\n"
-            "Mart's clerk."), COMPOUND_STRING(
-            "Paquete para el Prof.\n"
-            "Oak enviado por un\n"
-            "empleado de la tienda.")),
+            "Mart's clerk."),
         .importance = 2,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16442,13 +15196,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Secret Key"), ITEM_NAME("Llave secreta")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "The key to the\n"
             "Cinnabar Island\n"
-            "Gym's entrance."), COMPOUND_STRING(
-            "La llave de la\n"
-            "entrada del Gimnasio\n"
-            "de Isla Canela.")),
+            "Gym's entrance."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16461,13 +15212,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Bike Voucher"), ITEM_NAME("Bono bici")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A voucher for\n"
             "obtaining a bicycle\n"
-            "from the Bike Shop."), COMPOUND_STRING(
-            "Un cupón para\n"
-            "obtener una bicicleta\n"
-            "en la tienda de bicicletas.")),
+            "from the Bike Shop."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16484,9 +15232,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Gold dentures lost\n"
             "by the Safari\n"
-            "Zone's Warden."), COMPOUND_STRING(
-            "Dentadura dorada perdida\n"
-            "por Guardia de Zona Safari.")),
+            "Zone's Warden."), COMPOUND_STRING("Dentadura dorada\n"
+            "perdida por Guardia\n"
+            "de Zona Safari.")),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16502,10 +15250,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A card-type door\n"
             "key used in Silph\n"
-            "Co's office."), COMPOUND_STRING(
-            "Tarjeta que abre las\n"
-            "puertas de la Torre\n"
-            "Radio")),
+            "Co's office."), COMPOUND_STRING("Tarjeta que abre\n"
+            "las puertas de la\n"
+            "Torre Radio")),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16518,13 +15265,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Lift Key"), ITEM_NAME("Llave del ascensor")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "An elevator key\n"
             "used in Team\n"
-            "Rocket's Hideout."), COMPOUND_STRING(
-            "Una llave de ascensor\n"
-            "usada en la Guarida\n"
-            "del Team Rocket.")),
+            "Rocket's Hideout."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16540,9 +15284,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Silph Co's scope\n"
             "makes unseeable\n"
-            "Pokémon visible."), COMPOUND_STRING(
-            "Hace que los Pokémon\n"
-            "invisibles sean visibles.")),
+            "Pokémon visible."), COMPOUND_STRING("Hace que los\n"
+            "Pokémon invisibles\n"
+            "sean visibles.")),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16556,13 +15300,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Tri-Pass"), ITEM_NAME("Tri-ticket")),
         .pluralName = ITEM_PLURAL_NAME("Tri-Passes"),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A pass for ferries\n"
             "between One, Two,\n"
-            "and Three Island."), COMPOUND_STRING(
-            "Un pase para los ferris\n"
-            "entre la Isla Prima,\n"
-            "Secunda y Tera.")),
+            "and Three Island."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16579,9 +15320,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "For ferries serving\n"
             "Vermilion and the\n"
-            "Sevii Islands."), COMPOUND_STRING(
-            "Para los ferris que van\n"
-            "a Ciudad Carmín y Archi7.")),
+            "Sevii Islands."), COMPOUND_STRING("Para los ferris que\n"
+            "van a Ciudad Carmín\n"
+            "y Archi7.")),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16598,10 +15339,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "A thirst-quenching\n"
             "tea prepared by an\n"
-            "old lady."), COMPOUND_STRING(
-            "Un té que quita la sed\n"
-            "preparado por una\n"
-            "anciana.")),
+            "old lady."), COMPOUND_STRING("Un té que quita la\n"
+            "sed preparado por\n"
+            "una anciana.")),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16618,10 +15358,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "An exquisite, red-\n"
             "glowing gem that\n"
-            "symbolizes passion."), COMPOUND_STRING(
-            "Una gema roja y\n"
-            "brillante que simboliza\n"
-            "la pasión.")),
+            "symbolizes passion."), COMPOUND_STRING("Una gema roja y\n"
+            "brillante que\n"
+            "simboliza la pasión.")),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16634,13 +15373,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Sapphire"), ITEM_NAME("Zafiro")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A brilliant blue gem\n"
             "that symbolizes\n"
-            "honesty."), COMPOUND_STRING(
-            "Una gema azul brillante\n"
-            "que simboliza\n"
-            "la honestidad.")),
+            "honesty."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16656,13 +15392,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Ability Shield"), ITEM_NAME("Cápsula habilidad")),
         .price = 20000,
         .holdEffect = HOLD_EFFECT_ABILITY_SHIELD,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Guards the holder\n"
             "from having its\n"
-            "Ability changed."), COMPOUND_STRING(
-            "Los cambios de habilidad\n"
-            "se previenen para el\n"
-            "portador de este objeto.")),
+            "Ability changed."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16677,13 +15410,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Clear Amulet"), ITEM_NAME("Amuleto puro")),
         .price = 30000,
         .holdEffect = HOLD_EFFECT_CLEAR_AMULET,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Protects the\n"
             "holder from\n"
-            "stat-lowering."), COMPOUND_STRING(
-            "Previene la reducción\n"
-            "de estadísticas para\n"
-            "el portador de este objeto.")),
+            "stat-lowering."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16698,13 +15428,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Punching Glove"), ITEM_NAME("Guante de boxeo")),
         .price = 15000,
         .holdEffect = HOLD_EFFECT_PUNCHING_GLOVE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Boosts punching\n"
             "moves and prevents\n"
-            "contact with foes."), COMPOUND_STRING(
-            "Aumenta los movimientos\n"
-            "de golpeo y elimina\n"
-            "su contacto.")),
+            "contact with foes."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16719,13 +15446,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Covert Cloak"), ITEM_NAME("Capa furtiva")),
         .price = 20000,
         .holdEffect = HOLD_EFFECT_COVERT_CLOAK,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Conceals the\n"
             "holder from\n"
-            "additional effects."), COMPOUND_STRING(
-            "Protege al portador\n"
-            "de efectos secundarios\n"
-            "de los movimientos.")),
+            "additional effects."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16741,13 +15465,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Loaded Dice"),
         .price = 20000,
         .holdEffect = HOLD_EFFECT_LOADED_DICE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "The holder's\n"
             "multistrike moves\n"
-            "hit more times."), COMPOUND_STRING(
-            "Lanza números altos.\n"
-            "Los golpes múltiples\n"
-            "acertarán más veces.")),
+            "hit more times."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16759,15 +15480,12 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_AUSPICIOUS_ARMOR] =
     {
-        .name = MOD_PICK(ITEM_NAME("Auspicious Armor"), ITEM_NAME("Armadura auspiciosa")),
+        .name = ITEM_NAME("Auspicious Armor"),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A set of armor\n"
             "that makes certain\n"
-            "Pokémon evolve."), COMPOUND_STRING(
-            "Armadura habitada por\n"
-            "deseos auspiciosos.\n"
-            "Causa evolución.")),
+            "Pokémon evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -16784,13 +15502,10 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Booster Energies"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_BOOSTER_ENERGY,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Ups the strength\n"
             "of Pokémon with\n"
-            "certain Abilities."), COMPOUND_STRING(
-            "Energía encapsulada\n"
-            "que potencia a Pokémon\n"
-            "con ciertas habilidades.")),
+            "certain Abilities."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16804,13 +15519,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Big Bamboo Shoot"), ITEM_NAME("Bambú grande")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A large bamboo\n"
             "shoot. It's popular\n"
-            "with gourmands."), COMPOUND_STRING(
-            "Un brote de bambú grande\n"
-            "y raro. Mejor\n"
-            "vendido a gourmets.")),
+            "with gourmands."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -16843,13 +15555,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Leader's Crest"), ITEM_NAME("Distintivo de líder")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A shard of a blade.\n"
             "Bisharp that head\n"
-            "a group hold it."), COMPOUND_STRING(
-            "Un fragmento de una\n"
-            "antigua espada de algún\n"
-            "tipo. Sostenido por Bisharp.")),
+            "a group hold it."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16862,13 +15571,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Malicious Armor"), ITEM_NAME("Armadura maldita")),
         .price = 3000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A set of armor\n"
             "that makes certain\n"
-            "Pokémon evolve."), COMPOUND_STRING(
-            "Armadura habitada por\n"
-            "una voluntad maliciosa.\n"
-            "Causa evolución.")),
+            "Pokémon evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -16884,13 +15590,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Mirror Herb"), ITEM_NAME("Hierba copia")),
         .price = 30000,
         .holdEffect = HOLD_EFFECT_MIRROR_HERB,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Mirrors a foe's\n"
             "stat increases,\n"
-            "but only once."), COMPOUND_STRING(
-            "Refleja el aumento de\n"
-            "estadísticas del enemigo\n"
-            "pero solo una vez.")),
+            "but only once."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16902,16 +15605,13 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_SCROLL_OF_DARKNESS] =
     {
-        .name = MOD_PICK(ITEM_NAME("Scroll of Darkness"), ITEM_NAME("Manuscrito sombras")),
+        .name = ITEM_NAME("Scroll of Darkness"),
         .pluralName = ITEM_PLURAL_NAME("Scrolls of Darkness"),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A peculiar scroll\n"
             "that makes certain\n"
-            "Pokémon evolve."), COMPOUND_STRING(
-            "Un pergamino peculiar\n"
-            "con secretos del\n"
-            "camino oscuro.")),
+            "Pokémon evolve."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
@@ -16927,13 +15627,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Scroll of Waters"), ITEM_NAME("Manuscrito aguas")),
         .pluralName = ITEM_PLURAL_NAME("Scrolls of Waters"),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A peculiar scroll\n"
             "that makes certain\n"
-            "Pokémon evolve."), COMPOUND_STRING(
-            "Un pergamino peculiar\n"
-            "con secretos del\n"
-            "camino acuático.")),
+            "Pokémon evolve."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
@@ -16948,13 +15645,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Tera Orb"), ITEM_NAME("Orbe Teracristal")),
         .price = 0,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "When charged, it\n"
             "can cause Pokémon\n"
-            "to Terastallize."), COMPOUND_STRING(
-            "La energía acumulada\n"
-            "puede usarse para\n"
-            "causar Terastalización.")),
+            "to Terastallize."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16967,13 +15661,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Tiny Bamboo Shoot"), ITEM_NAME("Bambú pequeño")),
         .price = 750,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A small bamboo\n"
             "shoot. It's popular\n"
-            "with gourmands."), COMPOUND_STRING(
-            "Un brote de bambú\n"
-            "pequeño y raro. Mejor\n"
-            "vendido a gourmets.")),
+            "with gourmands."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -17277,13 +15968,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_ADAMANT_ORB,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A glowing gem that\n"
             "allows Dialga\n"
-            "to change form."), COMPOUND_STRING(
-            "Una gema grande y brillante\n"
-            "que permite a Dialga\n"
-            "cambiar de forma.")),
+            "to change form."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -17299,13 +15987,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_GRISEOUS_ORB,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A glowing gem that\n"
             "allows Giratina\n"
-            "to change form."), COMPOUND_STRING(
-            "Una gema grande y brillante\n"
-            "que permite a Giratina\n"
-            "cambiar de forma.")),
+            "to change form."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -17321,13 +16006,10 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_LUSTROUS_ORB,
         .holdEffectParam = 20,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A glowing gem that\n"
             "allows Palkia\n"
-            "to change form."), COMPOUND_STRING(
-            "Gran gema resplandeciente\n"
-            "que permite a Palkia\n"
-            "cambiar de forma.")),
+            "to change form."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -17341,13 +16023,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Black Augurite"), ITEM_NAME("Mineral negro")),
         .price = 8000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A black stone.\n"
             "It is loved by\n"
-            "a certain Pokémon."), COMPOUND_STRING(
-            "Una piedra negra que\n"
-            "hace que algunos Pokémon\n"
-            "evolucionen.")),
+            "a certain Pokémon."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -17362,13 +16041,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Linking Cord"), ITEM_NAME("Cordón unión")),
         .price = 8000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A string exuding\n"
             "energy loved by\n"
-            "certain Pokémon."), COMPOUND_STRING(
-            "Una cuerda misteriosa\n"
-            "que hace que algunos\n"
-            "Pokémon evolucionen.")),
+            "certain Pokémon."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -17383,13 +16059,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Peat Block"), ITEM_NAME("Bloque de turba")),
         .price = 10000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A block of material.\n"
             "It is loved by\n"
-            "a certain Pokémon."), COMPOUND_STRING(
-            "Un bloque de material\n"
-            "que hace que algunos\n"
-            "Pokémon evolucionen.")),
+            "a certain Pokémon."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -17405,13 +16078,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Berserk Gene"), ITEM_NAME("Gen loco")),
         .price = 20,
         .holdEffect = HOLD_EFFECT_BERSERK_GENE,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Sharply raises\n"
             "Attack, but causes\n"
-            "lasting confusion."), COMPOUND_STRING(
-            "Aumenta drásticamente\n"
-            "el Ataque, pero causa\n"
-            "confusión duradera.")),
+            "lasting confusion."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -17447,13 +16117,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Syrupy Apple"), ITEM_NAME("Manzana melosa")),
         .price = 2200,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A peculiar apple\n"
             "that makes certain\n"
-            "Pokémon evolve."), COMPOUND_STRING(
-            "Una manzana muy almibada\n"
-            "que hace que ciertos\n"
-            "Pokémon evolucionen.")),
+            "Pokémon evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -17468,13 +16135,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Unremarkable Teacup"), ITEM_NAME("Cuenco mediocre")),
         .price = 1600,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A peculiar teacup\n"
             "that makes certain\n"
-            "Pokémon evolve."), COMPOUND_STRING(
-            "Una taza agrietada\n"
-            "que hace que ciertos\n"
-            "Pokémon evolucionen.")),
+            "Pokémon evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -17489,13 +16153,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Masterpiece Teacup"), ITEM_NAME("Cuenco exquisito")),
         .price = 38000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A peculiar teacup\n"
             "that makes certain\n"
-            "Pokémon evolve."), COMPOUND_STRING(
-            "Una taza astillada\n"
-            "que hace que ciertos\n"
-            "Pokémon evolucionen.")),
+            "Pokémon evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -17515,10 +16176,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Allows Ogerpon to\n"
             "wield the Rock\n"
-            "type in battle."), COMPOUND_STRING(
-            "Permite a Ogerpon\n"
-            "utilizar el tipo Roca\n"
-            "en batalla.")),
+            "type in battle."), COMPOUND_STRING("Permite a Ogerpon\n"
+            "utilizar el tipo\n"
+            "Roca en batalla.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -17536,10 +16196,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Allows Ogerpon to\n"
             "wield the Water\n"
-            "type in battle."), COMPOUND_STRING(
-            "Permite a Ogerpon\n"
-            "utilizar el tipo Agua\n"
-            "en batalla.")),
+            "type in battle."), COMPOUND_STRING("Permite a Ogerpon\n"
+            "utilizar el tipo\n"
+            "Agua en batalla.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -17557,10 +16216,9 @@ const struct ItemInfo gItemsInfo[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "Allows Ogerpon to\n"
             "wield the Fire\n"
-            "type in battle."), COMPOUND_STRING(
-            "Permite a Ogerpon\n"
-            "utilizar el tipo Fuego\n"
-            "en batalla.")),
+            "type in battle."), COMPOUND_STRING("Permite a Ogerpon\n"
+            "utilizar el tipo\n"
+            "Fuego en batalla.")),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -17687,13 +16345,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Fresh-Start Mochi"), ITEM_NAME("Mochi reinicio")),
         .pluralName = ITEM_PLURAL_NAME("Fresh-Start Mochi"),
         .price = 300,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A cake that causes\n"
             "a Pokémon to lose\n"
-            "all its base stats."), COMPOUND_STRING(
-            "Un objeto que reinicia\n"
-            "todos los puntos base\n"
-            "de un Pokémon.")),
+            "all its base stats."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_MOCHI,
         .type = ITEM_USE_PARTY_MENU,
@@ -17709,13 +16364,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Glimmering Charm"), ITEM_NAME("Amuleto cristalino")),
         .price = 0,
         .importance = 1,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Increases the\n"
             "number of Tera\n"
-            "Shards from raids."), COMPOUND_STRING(
-            "Un amuleto que aumenta\n"
-            "las esquirlas obtenidas\n"
-            "en las Tera Incursiones.")),
+            "Shards from raids."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -17727,13 +16379,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Metal Alloy"), ITEM_NAME("Metal compuesto")),
         .price = 6000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A peculiar metal\n"
             "that makes certain\n"
-            "Pokémon evolve."), COMPOUND_STRING(
-            "Un metal peculiar\n"
-            "que hace que ciertos\n"
-            "Pokémon evolucionen.")),
+            "Pokémon evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -17948,10 +16597,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Choice Dumpling"), ITEM_NAME("Aperitivo elección")),
         .price = 1200,
-        .description = MOD_PICK(COMPOUND_STRING("?????"), COMPOUND_STRING(
-            "Aumenta temporalmente\n"
-            "potencia de último ataque\n"
-            "pero también daño recibido.")),
+        .description = COMPOUND_STRING("?????"),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_AUX_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -17965,10 +16611,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Swap Snack"), ITEM_NAME("Bocadito inversión")),
         .price = 1200,
-        .description = MOD_PICK(COMPOUND_STRING("?????"), COMPOUND_STRING(
-            "Invierte temporalmente\n"
-            "valores ofensivos y\n"
-            "defensivos del Pokémon.")),
+        .description = COMPOUND_STRING("?????"),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_AUX_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -17983,10 +16626,7 @@ const struct ItemInfo gItemsInfo[] =
         .name = MOD_PICK(ITEM_NAME("Twice-Spiced Radish"), ITEM_NAME("Encurtidoble")),
         .pluralName = ITEM_PLURAL_NAME("Twice-Spiced Radishes"),
         .price = 1600,
-        .description = MOD_PICK(COMPOUND_STRING("?????"), COMPOUND_STRING(
-            "Hace que Pokémon causen\n"
-            "un 50% más de daño\n"
-            "temporalmente.")),
+        .description = COMPOUND_STRING("?????"),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_AUX_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -18000,13 +16640,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = MOD_PICK(ITEM_NAME("Pokéshi Doll"), ITEM_NAME("Pokémuñeca")),
         .price = 2000,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "A wooden toy in the\n"
             "image of a Pokémon.\n"
-            "It can be sold."), COMPOUND_STRING(
-            "Juguete de madera esculpido\n"
-            "a imagen de un Pokémon.\n"
-            "Puede ser vendido.")),
+            "It can be sold."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,

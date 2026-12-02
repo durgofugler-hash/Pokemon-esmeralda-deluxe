@@ -2046,10 +2046,9 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
             "It weaves a cloak together with sand, mud,\n"
             "and silk it spits out. This earthen cloak\n"
             "is ruined by wind and rain, so the Pokémon\n"
-            "hides away in caves and other such places."), COMPOUND_STRING(
-            "Teje una capa con arena, barro y seda que\n"
-            "escupa. Esta capa terrosa se estropea con el\n"
-            "viento y la lluvia, por lo que el Pokémon\n"
+            "hides away in caves and other such places."), COMPOUND_STRING("Teje una capa con arena, barro y seda que\n"
+            "escupa. Esta capa terrosa se estropea con\n"
+            "el viento y la lluvia, por lo que el Pokémon\n"
             "se esconde en cuevas y lugares similares.")),
         .pokemonScale = 682,
         .pokemonOffset = 24,
@@ -2259,15 +2258,11 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .categoryName = MOD_PICK(_("Bagworm"), _("Larva")),
         .height = 5,
         .weight = 65,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Its earthen skin is reasonably hard, it has\n"
             "no problem repelling a Starly's pecking.\n"
             "It is said that a Wormadam that evolves\n"
-            "on a cold day will have a thicker cloak."), COMPOUND_STRING(
-            "Su piel es bastante dura; no tiene problemas\n"
-            "para repeler los picoteos de Starly.\n"
-            "Se dice que una Wormadam que evoluciona en\n"
-            "un día frío tendrá una capa más gruesa.\n")),
+            "on a cold day will have a thicker cloak."),
         .pokemonScale = 432,
         .pokemonOffset = 13,
         .trainerScale = 256,
@@ -2330,15 +2325,11 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .categoryName = MOD_PICK(_("Bagworm"), _("Larva")),
         .height = 5,
         .weight = 65,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "Its body, composed of refuse, blends in to\n"
             "the scenery enough to be inconspicuous.\n"
             "This seems to be the perfect way for it to\n"
-            "evade the detection of predators."), COMPOUND_STRING(
-            "Su cuerpo, compuesto de desechos, se integra\n"
-            "tanto con el paisaje que pasa inadvertido.\n"
-            "Esta parece ser la manera perfecta para\n"
-            "evitar la detección de depredadores.")),
+            "evade the detection of predators."),
         .pokemonScale = 432,
         .pokemonOffset = 13,
         .trainerScale = 256,
@@ -6292,11 +6283,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
             "It enjoys coming up with water-based\n"
             "pranks. The model of washing machine that\n"
             "Rotom can inspirit has been discontinued,\n"
-            "so they are now traded at high prices."), COMPOUND_STRING(
-            "Disfruta de hacer travesuras basadas en agua.\n"
-            "El modelo de lavadora que Rotom puede inspirar\n"
-            "ha sido descontinuado, por lo que ahora se\n"
-            "comercian a altos precios.")),
+            "so they are now traded at high prices."), COMPOUND_STRING("Disfruta de hacer travesuras basadas en\n"
+            "agua. El modelo de lavadora que Rotom\n"
+            "puede inspirar ha sido descontinuado, por\n"
+            "lo que ahora se comercian a altos precios.")),
         .pokemonScale = 530,
         .pokemonOffset = 13,
         .trainerScale = 256,
@@ -6371,11 +6361,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
             "In this form, Rotom likes to play freezing\n"
             "cold pranks. You may find it's turned the\n"
             "bath you just filled to solid ice!\n"
-            "It battles by spewing cold air."), COMPOUND_STRING(
-            "En esta forma, a Rotom le gusta hacer\n"
-            "travesuras congelantes. ¡Puedes encontrar\n"
-            "que ha convertido el baño en hielo\n"
-            "sólido! Lucha lanzando aire frío.")),
+            "It battles by spewing cold air."), COMPOUND_STRING("En esta forma, a Rotom le gusta hacer\n"
+            "travesuras congelantes. ¡Puedes\n"
+            "encontrar que ha convertido el baño en\n"
+            "hielo sólido! Lucha lanzando aire frío.")),
         .pokemonScale = 530,
         .pokemonOffset = 13,
         .trainerScale = 256,
@@ -6445,15 +6434,11 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .categoryName = _("Plasma"),
         .height = 3,
         .weight = 3,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "The first appliance developed that Rotom\n"
             "coud inspirit was the electric fan. It uses\n"
             "its power over wind in its pranks, happily\n"
-            "blowing any important documents it finds."), COMPOUND_STRING(
-            "El primer electrodoméstico que Rotom\n"
-            "pudo inspirar fue el ventilador eléctrico. Utiliza\n"
-            "su poder sobre el viento en sus travesuras, soplando\n"
-            "cualquier documento importante que encuentre.")),
+            "blowing any important documents it finds."),
         .pokemonScale = 530,
         .pokemonOffset = 13,
         .trainerScale = 256,

@@ -8686,10 +8686,9 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             "The thicker and larger the\n"
             "branches and leaves on its antlers, the\n"
             "more majestic the Sawsbuck is thought\n"
-            "to be."), COMPOUND_STRING(
-            "Cuanto más gruesas y grandes son las\n"
-            "ramas y hojas en sus cuernos, más majestuoso\n"
-            "se considera que es Sawsbuck.")),
+            "to be."), COMPOUND_STRING("Cuanto más gruesas y grandes son las\n"
+            "ramas y hojas en sus cuernos, más\n"
+            "majestuoso se considera que es Sawsbuck.")),
         .pokemonScale = 256,
         .pokemonOffset = 1,
         .trainerScale = 326,
@@ -13987,11 +13986,9 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             "Landorus soars through the sky in\n"
             "this form, bestowing plentiful\n"
             "harvests upon the land and earning the\n"
-            "people's reverence."), COMPOUND_STRING(
-            "Landorus vuela por el cielo en\n"
-            "esta forma, otorgando cosechas abundantes\n"
-            "a la tierra y ganándose la veneración\n"
-            "de la gente.")),
+            "people's reverence."), COMPOUND_STRING("Landorus vuela por el cielo en esta forma,\n"
+            "otorgando cosechas abundantes a la tierra\n"
+            "y ganándose la veneración de la gente.")),
         .pokemonScale = 268,
         .pokemonOffset = 2,
         .trainerScale = 271,

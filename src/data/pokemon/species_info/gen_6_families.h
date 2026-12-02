@@ -1625,11 +1625,10 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
             "Its pattern depends on the climate and\n"
             "topography of the land it was born in.\n"
             "This form is from lands of vast space.\n"
-            "It scatters toxic color scales in battle."), COMPOUND_STRING(
-            "Su patrón depende del clima y la\n"
-            "topografía de donde nació.\n"
-            "Esta forma es de tierras de vastos espacios.\n"
-            "Suelta escamas tóxicas de color al luchar.")),
+            "It scatters toxic color scales in battle."), COMPOUND_STRING("Su patrón depende del clima y la\n"
+            "topografía de donde nació. Esta forma es\n"
+            "de tierras de vastos espacios. Suelta\n"
+            "escamas tóxicas de color al luchar.")),
     },
 
     [SPECIES_VIVILLON_GARDEN] =

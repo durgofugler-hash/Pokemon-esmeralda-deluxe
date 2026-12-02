@@ -4442,11 +4442,10 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .description = MOD_PICK(COMPOUND_STRING(
             "This species lives in antique teapots.\n"
             "Most pots are forgeries, but on rare\n"
-            "occasions, an authentic work is found."), COMPOUND_STRING(
-            "Vive en teteras antiguas. La\n"
-            "mayoría de estas son falsificaciones,\n"
-            "pero en raras ocasiones se encuentra"
-            "una obra auténtica.")),
+            "occasions, an authentic work is found."), COMPOUND_STRING("Vive en teteras antiguas. La mayoría de\n"
+            "estas son falsificaciones, pero en raras\n"
+            "ocasiones se encuentrauna obra\n"
+            "auténtica.")),
         .pokemonScale = 682,
         .pokemonOffset = 24,
         .trainerScale = 256,
@@ -4511,11 +4510,10 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
             "Trainers Polteageist trusts will be\n"
             "allowed to experience its\n"
             "distinctive flavor and aroma firsthand by\n"
-            "sampling just a tiny bit of its tea."), COMPOUND_STRING(
-            "Los entrenadores en los que confía Polteageist\n"
-            "podrán experimentar su sabor y aroma\n"
-            "distintivos de primera mano al probar solo un\n"
-            "pequeño sorbo de su té.")),
+            "sampling just a tiny bit of its tea."), COMPOUND_STRING("Los entrenadores en los que confía\n"
+            "Polteageist podrán experimentar su sabor\n"
+            "y aroma distintivos de primera mano al\n"
+            "probar solo un pequeño sorbo de su té.")),
         .pokemonScale = 682,
         .pokemonOffset = 24,
         .trainerScale = 256,

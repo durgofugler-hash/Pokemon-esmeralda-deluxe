@@ -1352,7 +1352,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_COMPETITIVE] =
     {
         .name = MOD_PICK(_("Competitive"), _("Tenacidad")),
-        .description = MOD_PICK(COMPOUND_STRING("Stat-lowering ups Sp. Atk."), COMPOUND_STRING("Sube ataque especial si baja estadística.")),
+        .description = COMPOUND_STRING("Stat-lowering ups Sp. Atk."),
         .aiRating = 5,
     },
 

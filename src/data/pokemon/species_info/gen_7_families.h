@@ -2390,11 +2390,10 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
             "This Pokémon uses its rocky mane\n"
             "to slash any who approach. It will\n"
             "even disobey its Trainer if it dislikes\n"
-            "the orders it was given."), COMPOUND_STRING(
-            "Este Pokémon usa su melena rocosa\n"
-            "para cortar a cualquiera que se acerque.\n"
-            "Incluso desobedecerá a su Entrenador si no\n"
-            "le gustan las órdenes que recibe.")),
+            "the orders it was given."), COMPOUND_STRING("Este Pokémon usa su melena rocosa para\n"
+            "cortar a cualquiera que se acerque.\n"
+            "Incluso desobedecerá a su Entrenador si\n"
+            "no le gustan las órdenes que recibe.")),
         .pokemonScale = 366,
         .pokemonOffset = 7,
         .trainerScale = 257,
@@ -2612,10 +2611,9 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
             "When facing tough opponents, they\n"
             "get into formation. But if they get\n"
             "wounded in battle, they'll scatter\n"
-            "and become solitary again."), COMPOUND_STRING(
-            "Cuando se enfrentan a oponentes difíciles, se\n"
-            "colocan en formación. Pero si resultan\n"
-            "heridos en combate, se dispersan\n"
+            "and become solitary again."), COMPOUND_STRING("Cuando se enfrentan a oponentes\n"
+            "difíciles, se colocan en formación. Pero si\n"
+            "resultan heridos en combate, se dispersan\n"
             "y vuelven a volverse solitarios.")),
         .pokemonScale = 682,
         .pokemonOffset = 24,

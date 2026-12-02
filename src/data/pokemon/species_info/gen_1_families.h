@@ -3639,15 +3639,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .categoryName = MOD_PICK(_("Mouse"), _("Ratón")),
         .height = 4,
         .weight = 60,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This Pikachu wears its partner's cap, which\n"
             "is proof of the strong bond Pikachu and\n"
             "its partner formed during adventures\n"
-            "across the Hoenn region together."), COMPOUND_STRING(
-            "Este Pikachu lleva la gorra de su compañero, lo\n"
-            "cual es una prueba del fuerte vínculo que Pikachu\n"
-            "y su compañero formaron durante aventuras\n"
-            "juntos en la región Hoenn.")),
+            "across the Hoenn region together."),
         .pokemonScale = 479,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -3708,15 +3704,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .categoryName = MOD_PICK(_("Mouse"), _("Ratón")),
         .height = 4,
         .weight = 60,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This Pikachu wears its partner's cap, which\n"
             "is proof of the strong bond Pikachu and\n"
             "its partner formed during adventures\n"
-            "across the Sinnoh region together."), COMPOUND_STRING(
-            "Este Pikachu lleva la gorra de su compañero, lo\n"
-            "cual es una prueba del fuerte vínculo que Pikachu\n"
-            "y su compañero formaron durante aventuras\n"
-            "juntos en la región Sinnoh.")),
+            "across the Sinnoh region together."),
         .pokemonScale = 479,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -3777,15 +3769,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .categoryName = MOD_PICK(_("Mouse"), _("Ratón")),
         .height = 4,
         .weight = 60,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This Pikachu wears its partner's cap, which\n"
             "is proof of the strong bond Pikachu and\n"
             "its partner formed during adventures\n"
-            "across the Unova region together."), COMPOUND_STRING(
-            "Este Pikachu lleva la gorra de su compañero, lo\n"
-            "cual es una prueba del fuerte vínculo que Pikachu\n"
-            "y su compañero formaron durante aventuras\n"
-            "juntos en la región Unova.")),
+            "across the Unova region together."),
         .pokemonScale = 479,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -3846,15 +3834,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .categoryName = MOD_PICK(_("Mouse"), _("Ratón")),
         .height = 4,
         .weight = 60,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This Pikachu wears its partner's cap, which\n"
             "is proof of the strong bond Pikachu and\n"
             "its partner formed during adventures\n"
-            "across the Kalos region together."), COMPOUND_STRING(
-           "Este Pikachu lleva la gorra de su compañero, lo\n"
-            "cual es una prueba del fuerte vínculo que Pikachu\n"
-            "y su compañero formaron durante aventuras\n"
-            "juntos en la región Kalos.")),
+            "across the Kalos region together."),
         .pokemonScale = 479,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -3915,15 +3899,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .categoryName = MOD_PICK(_("Mouse"), _("Ratón")),
         .height = 4,
         .weight = 60,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This Pikachu wears its partner's cap, which\n"
             "is proof of the strong bond Pikachu and\n"
             "its partner formed during adventures\n"
-            "across the Alola region together."), COMPOUND_STRING(
-            "Este Pikachu lleva la gorra de su compañero, lo\n"
-            "cual es una prueba del fuerte vínculo que Pikachu\n"
-            "y su compañero formaron durante aventuras\n"
-            "juntos en la región Alola.")),
+            "across the Alola region together."),
         .pokemonScale = 479,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -3985,15 +3965,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .categoryName = MOD_PICK(_("Mouse"), _("Ratón")),
         .height = 4,
         .weight = 60,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This Pikachu wears its partner's cap, which\n"
             "is proof of the strong bond Pikachu and\n"
             "its partner formed as the two overcame\n"
-            "many hardships together."), COMPOUND_STRING(
-            "Este Pikachu lleva la gorra de su compañero, lo\n"
-            "cual es una prueba del fuerte vínculo que Pikachu\n"
-            "y su compañero formaron al superar\n"
-            "muchas dificultades juntos.")),
+            "many hardships together."),
         .pokemonScale = 479,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -4054,15 +4030,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .categoryName = MOD_PICK(_("Mouse"), _("Ratón")),
         .height = 4,
         .weight = 60,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "This Pikachu wears its partner's cap, which\n"
             "is proof of the strong bond Pikachu and\n"
             "its partner formed during adventures\n"
-            "across the world together."), COMPOUND_STRING(
-            "Este Pikachu lleva la gorra de su compañero, lo\n"
-            "cual es una prueba del fuerte vínculo que Pikachu\n"
-            "y su compañero formaron durante aventuras\n"
-            "por todo el mundo juntos.")),
+            "across the world together."),
         .pokemonScale = 479,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -18515,15 +18487,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .categoryName = MOD_PICK(_("Wild Bull"), _("Toro bravo")),
         .height = 14,
         .weight = 850,
-        .description = MOD_PICK(COMPOUND_STRING(
+        .description = COMPOUND_STRING(
             "When heated by fire energy, its horns can\n"
             "get hotter than 1,800 degrees Fahrenheit.\n"
             "Those gored by them will suffer\n"
-            "both wounds and burns."), COMPOUND_STRING(
-            "Cuando se calienta con energía de fuego, sus cuernos pueden\n"
-            "alcanzar temperaturas superiores a 1,800 ºC.\n"
-            "Quienes sean atravesados por ellos sufrirán\n"
-            "tanto heridas como quemaduras.")),
+            "both wounds and burns."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -18589,10 +18557,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             "This Pokémon blasts water from holes on\n"
             "the tips of its horns--the high-pressure\n"
             "jets pierce right through\n"
-            "Tauros’s enemies."), COMPOUND_STRING(
-            "Este Pokémon lanza agua desde los agujeros en\n"
-            "las puntas de sus cuernos los chorros a alta presión\n"
-            "atraviesan a los enemigos de Tauros.")),
+            "Tauros’s enemies."), COMPOUND_STRING("Este Pokémon lanza agua desde los\n"
+            "agujeros en las puntas de sus cuernos los\n"
+            "chorros a alta presión atraviesan a los\n"
+            "enemigos de Tauros.")),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
