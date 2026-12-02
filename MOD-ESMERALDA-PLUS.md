@@ -15,7 +15,7 @@ Todo lo que añade el mod se enciende y se apaga desde un único archivo:
 | Lo que pediste | Cómo está hecho |
 |---|---|
 | **Más dificultad** | Tres niveles (FÁCIL / NORMAL / DIFÍCIL). En difícil: rivales con más nivel, IVs perfectos, EVs repartidos y objeto equipado; IA competitiva; equipos hechos a mano para los 8 líderes, el Alto Mando, el Campeón y Steven; tope de nivel por medallas con desobediencia; prohibido curarse en combate; los entrenadores no se pueden esquivar. |
-| **Todos los Pokémon hasta la 9.ª generación** | Las 1070 especies (gen 1-9, incluidas las formas regionales) están repartidas por las tablas de encuentros de Hoenn, ordenadas por fuerza según el nivel de cada zona. Legendarios, míticos, Ultraentes y paradoja solo en las zonas de nivel más alto y en las ranuras más raras. |
+| **Todos los Pokémon hasta la 9.ª generación** | Las 1070 especies (gen 1-9, incluidas las formas regionales) están repartidas por las tablas de encuentros de Hoenn, ordenadas por fuerza según el nivel de cada zona. Cada especie sale en 1 a 6 ranuras; legendarios, míticos, Ultraentes y paradoja solo en las zonas de nivel más alto y en las ranuras más raras. Para localizar una especie concreta, la pantalla ÁREA de la Pokédex sigue funcionando y dice en qué zonas vive. |
 | **Opción que sustituye el usar las MO** | Modo "MOV. SIN MO": con solo tener la medalla, cualquier Pokémon del equipo puede Cortar, Surf, Fuerza, Destello, Golpe Roca, Vuelo, Buceo y Cascada sin aprender el movimiento. Se activa o desactiva en el menú del mod. |
 | **Quitar las MO de mis Pokémon** | Las MO se pueden olvidar como cualquier otro movimiento (`P_CAN_FORGET_HIDDEN_MOVE`). |
 | **Nivel de dificultad elegible** | Se pregunta al empezar la partida (dentro del camión) y se puede cambiar cuando quieras en **OPTION → SELECT → DIFICULTAD**. |
@@ -87,7 +87,15 @@ make -j$(nproc)
 
 `generate_wild_encounters.py` acepta `--no-legendaries` si prefieres que los
 legendarios no salgan en la hierba, y `--dry-run` para ver el reparto sin
-escribir nada.
+escribir nada. `add_hard_parties.py --verify` comprueba que los equipos
+difíciles han llegado a los datos ya compilados.
+
+Para comprobar que todo sigue funcionando:
+
+```bash
+make check TESTS="MOD"          # las 14 pruebas propias del mod
+make check                      # la batería completa de la expansion
+```
 
 ---
 
