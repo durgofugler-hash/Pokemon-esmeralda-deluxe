@@ -1,5 +1,6 @@
 #include "global.h"
 #include "item_menu.h"
+#include "mod.h"
 #include "battle.h"
 #include "battle_controllers.h"
 #include "battle_pyramid.h"
@@ -1623,7 +1624,7 @@ static void OpenContextMenu(u8 taskId)
     case ITEMMENULOCATION_BATTLE:
     case ITEMMENULOCATION_WALLY:
     case ITEMMENULOCATION_RAIDEND:
-        if (GetItemBattleUsage(gSpecialVar_ItemId))
+        if (GetItemBattleUsage(gSpecialVar_ItemId) && ModIsBattleItemAllowed(gSpecialVar_ItemId)) // MOD
         {
             gBagMenu->contextMenuItemsPtr = sContextMenuItems_BattleUse;
             gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_BattleUse);
@@ -2105,7 +2106,7 @@ static void ItemMenu_UseInBattle(u8 taskId)
 {
     // Safety check
     enum ItemType type = GetItemType(gSpecialVar_ItemId);
-    if (!GetItemBattleUsage(gSpecialVar_ItemId))
+    if (!GetItemBattleUsage(gSpecialVar_ItemId) || !ModIsBattleItemAllowed(gSpecialVar_ItemId)) // MOD
         return;
 
     RemoveContextWindow();

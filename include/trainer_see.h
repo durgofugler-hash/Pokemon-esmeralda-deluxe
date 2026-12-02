@@ -24,6 +24,7 @@ void DoTrainerApproach(void);
 void TryPrepareSecondApproachingTrainer(void);
 void PrepareSecondApproachingTrainer(void);
 bool32 IsNormalTypeTrainer(u32 trainerType);
+bool32 ModIsTalkOnlyTrainer(u32 objectEventId); // MOD
 
 u8 FldEff_ExclamationMarkIcon(void);
 u8 FldEff_QuestionMarkIcon(void);

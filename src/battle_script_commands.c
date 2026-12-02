@@ -7,6 +7,7 @@
 #include "battle_ai_record.h"
 #include "battle_ai_util.h"
 #include "battle_scripts.h"
+#include "mod.h"
 #include "battle_switch_in.h"
 #include "battle_environment.h"
 #include "battle_gimmick.h"
@@ -7071,6 +7072,8 @@ void ApplyExperienceMultipliers(s32 *expAmount, enum PartySlot expGetterMonId, e
 
         *expAmount = value + 1;
     }
+
+    *expAmount = ModScaleExpGain(*expAmount); // MOD: experiencia según dificultad
 }
 
 void BS_ItemRestoreHP(void)

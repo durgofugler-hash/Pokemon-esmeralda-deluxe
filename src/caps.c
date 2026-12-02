@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "event_data.h"
 #include "caps.h"
+#include "mod.h"
 #include "pokemon.h"
 
 
@@ -21,6 +22,12 @@ u32 GetCurrentLevelCap(void)
     };
 
     u32 i;
+
+#if MOD_HARD_LEVEL_CAP
+    // MOD: fuera del modo difícil no hay tope de nivel.
+    if (!ModIsHard())
+        return MAX_LEVEL;
+#endif
 
     if (B_LEVEL_CAP_TYPE == LEVEL_CAP_FLAG_LIST)
     {

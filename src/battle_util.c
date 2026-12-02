@@ -8,6 +8,7 @@
 #include "battle_main.h"
 #include "battle_pyramid.h"
 #include "battle_util.h"
+#include "mod.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_setup.h"
@@ -5725,9 +5726,13 @@ enum Obedience GetAttackerObedienceForAction(void)
         return OBEYS;
     if (HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
         return OBEYS;
-    if (B_OBEDIENCE_MECHANICS < GEN_8 && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
+    // MOD: en difícil, los Pokémon por encima del tope de nivel desobedecen
+    // aunque los hayas criado tú y tengas todas las medallas.
+    bool32 modOverCap = ModIsLevelOverCap(gBattleMons[gBattlerAttacker].level);
+
+    if (!modOverCap && B_OBEDIENCE_MECHANICS < GEN_8 && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
         return OBEYS;
-    if (FlagGet(FLAG_BADGE08_GET)) // Rain Badge, ignore obedience altogether
+    if (!modOverCap && FlagGet(FLAG_BADGE08_GET)) // Rain Badge, ignore obedience altogether
         return OBEYS;
 
     obedienceLevel = 10;
@@ -5748,10 +5753,15 @@ enum Obedience GetAttackerObedienceForAction(void)
         obedienceLevel = 80;
 
     if (B_OBEDIENCE_MECHANICS >= GEN_8
+     && !modOverCap
      && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
         levelReferenced = gBattleMons[gBattlerAttacker].metLevel;
     else
         levelReferenced = gBattleMons[gBattlerAttacker].level;
+
+    // MOD: por encima del tope manda el tope, no las medallas.
+    if (modOverCap)
+        obedienceLevel = ModGetObedienceLevelCap();
 
     if (levelReferenced <= obedienceLevel)
         return OBEYS;
@@ -8647,7 +8657,9 @@ bool32 CanMegaEvolve(enum BattlerId battler)
         return FALSE;
 
     // Check if Trainer has already Mega Evolved.
-    if (HasTrainerUsedGimmick(battler, GIMMICK_MEGA))
+    // MOD: con MOD_FREE_MEGA_UNLIMITED se puede megaevolucionar varias veces.
+    if (!(MOD_FREE_MEGA_EVOLUTION && MOD_FREE_MEGA_UNLIMITED)
+        && HasTrainerUsedGimmick(battler, GIMMICK_MEGA))
         return FALSE;
 
     // Check if battler has another gimmick active.
@@ -8777,11 +8789,21 @@ enum Species GetBattleFormChangeTargetSpecies(enum BattlerId battler, enum FormC
     if (formChanges == NULL)
         return species;
 
+    enum Item battleHeldItem = gBattleMons[battler].item;
+
+#if MOD_FREE_MEGA_EVOLUTION && MOD_FREE_MEGA_NO_STONE
+    // MOD: se finge llevar la Megapiedra que le toca a la especie, así cualquier
+    // Pokémon con Mega puede megaevolucionar llevando el objeto que quiera.
+    if (method == FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM
+        && (MOD_FREE_MEGA_FOR_TRAINERS || GetBattlerSide(battler) == B_SIDE_PLAYER))
+        battleHeldItem = ModGetFreeMegaStone(species, battleHeldItem);
+#endif
+
     struct FormChangeContext ctx =
     {
         .method = method,
         .currentSpecies = gBattleMons[battler].species,
-        .heldItem = gBattleMons[battler].item,
+        .heldItem = battleHeldItem,
         .ability = ability,
         .status = gBattleMons[battler].status1,
         .gmaxFactor = GetMonData(GetBattlerMon(battler), MON_DATA_GIGANTAMAX_FACTOR),

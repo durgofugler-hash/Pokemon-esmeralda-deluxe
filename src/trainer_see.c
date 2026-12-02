@@ -12,6 +12,7 @@
 #include "sprite.h"
 #include "task.h"
 #include "trainer_see.h"
+#include "mod.h"
 #include "trainer_hill.h"
 #include "util.h"
 #include "battle_pyramid.h"
@@ -490,7 +491,9 @@ bool8 CheckForTrainersWantingBattle(void)
     {
         if (!gObjectEvents[i].active)
             continue;
-        if (gObjectEvents[i].trainerType == TRAINER_TYPE_NONE || gObjectEvents[i].trainerType == TRAINER_TYPE_OW_WILD_ENCOUNTER)
+        if (gObjectEvents[i].trainerType == TRAINER_TYPE_OW_WILD_ENCOUNTER)
+            continue;
+        if (gObjectEvents[i].trainerType == TRAINER_TYPE_NONE && !ModIsTalkOnlyTrainer(i)) // MOD
             continue;
         activeObjects[activeObjectsCount++] = i;
     }
@@ -599,6 +602,29 @@ static enum ScriptType GetActiveObjectScriptType(struct ApproachingTrainer *appr
     return SINGLES_BATTLE_SCRIPT;
 }
 
+// MOD: TRUE si es un entrenador al que en el juego original hay que hablarle
+// para luchar (su script empieza directamente por trainerbattle). Solo se
+// comprueba el primer byte del script: no se ejecuta nada.
+bool32 ModIsTalkOnlyTrainer(u32 objectEventId)
+{
+#if MOD_HARD_FORCED_TRAINERS
+    const u8 *script;
+
+    if (!ModIsHard())
+        return FALSE;
+    if (gObjectEvents[objectEventId].trainerType != TRAINER_TYPE_NONE)
+        return FALSE;
+    if (InBattlePyramid() || InTrainerHill() || InTrainerHillChallenge())
+        return FALSE;
+
+    script = GetObjectEventScriptPointerByObjectEventId(objectEventId);
+
+    return script != NULL && *script == SCR_OP_TRAINERBATTLE;
+#else
+    return FALSE;
+#endif
+}
+
 static u8 GetTrainerApproachDistance(struct ObjectEvent *trainerObj)
 {
     s16 x, y;
@@ -606,6 +632,27 @@ static u8 GetTrainerApproachDistance(struct ObjectEvent *trainerObj)
     u8 approachDistance;
 
     PlayerGetDestCoords(&x, &y);
+
+#if MOD_HARD_FORCED_TRAINERS
+    // MOD: en difícil los entrenadores vigilan en las cuatro direcciones y con
+    // un alcance mínimo, así que no se pueden esquivar.
+    if (ModIsHard())
+    {
+        s16 range = trainerObj->trainerType == TRAINER_TYPE_NONE ? 0 : trainerObj->trainerRange_berryTreeId;
+
+        if (range < MOD_HARD_FORCED_TRAINER_RANGE)
+            range = MOD_HARD_FORCED_TRAINER_RANGE;
+
+        for (i = 0; i < ARRAY_COUNT(sDirectionalApproachDistanceFuncs); i++)
+        {
+            approachDistance = sDirectionalApproachDistanceFuncs[i](trainerObj, range, x, y);
+            if (CheckPathBetweenTrainerAndPlayer(trainerObj, approachDistance, i + 1))
+                return approachDistance;
+        }
+
+        return 0;
+    }
+#endif
 
     if (IsNormalTypeTrainer(trainerObj->trainerType)) // can only see in one direction
     {
