@@ -1,26 +1,37 @@
 #include "global.h"
 #include "data.h"
 #include "event_data.h"
+#include "mod.h"
 #include "script.h"
 #include "constants/battle.h"
 
 enum DifficultyLevel GetCurrentDifficultyLevel(void)
 {
+#if MOD_DIFFICULTY_MENU
+    // MOD: la dificultad se guarda con las opciones de la partida, así se puede
+    // elegir desde OPTIONS -> MOD en cualquier momento.
+    return ModGetDifficulty();
+#else
     if (!B_VAR_DIFFICULTY)
         return DIFFICULTY_NORMAL;
 
     return VarGet(B_VAR_DIFFICULTY);
+#endif
 }
 
 void SetCurrentDifficultyLevel(enum DifficultyLevel desiredDifficulty)
 {
-    if (!B_VAR_DIFFICULTY)
-        return;
-
     if (desiredDifficulty > DIFFICULTY_MAX)
         desiredDifficulty = DIFFICULTY_MAX;
 
+#if MOD_DIFFICULTY_MENU
+    ModSetDifficulty(desiredDifficulty);
+#else
+    if (!B_VAR_DIFFICULTY)
+        return;
+
     VarSet(B_VAR_DIFFICULTY, desiredDifficulty);
+#endif
 }
 
 enum DifficultyLevel GetBattlePartnerDifficultyLevel(u16 partnerId)

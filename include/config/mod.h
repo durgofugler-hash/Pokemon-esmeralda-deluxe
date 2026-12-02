@@ -1,0 +1,68 @@
+#ifndef GUARD_CONFIG_MOD_H
+#define GUARD_CONFIG_MOD_H
+
+// ============================================================================
+//  POKéMON ESMERALDA PLUS - Configuración central del mod
+//  Todas las funciones añadidas por el mod se activan/desactivan aquí.
+//  Cambiar un valor a FALSE desactiva la función y deja el comportamiento
+//  original de pokeemerald-expansion.
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+//  1. NIVEL DE DIFICULTAD (Fácil / Normal / Difícil)
+//     Se elige al empezar la partida y se puede cambiar en
+//     OPTIONS -> MOD -> DIFICULTAD.
+// ----------------------------------------------------------------------------
+#define MOD_DIFFICULTY_MENU             TRUE  // Guarda la dificultad en la partida y permite elegirla por menú
+#define MOD_ASK_DIFFICULTY_ON_NEW_GAME  TRUE  // Pregunta la dificultad al empezar (dentro del camión)
+
+// Efectos del modo DIFÍCIL
+#define MOD_HARD_LEVEL_BONUS_PERCENT    15    // % de nivel extra para los Pokémon de los entrenadores
+#define MOD_HARD_LEVEL_BONUS_FLAT       2     // Niveles extra fijos que se suman después del %
+#define MOD_HARD_MATCH_PLAYER_LEVEL     TRUE  // Los entrenadores nunca van por debajo de tu Pokémon de mayor nivel
+#define MOD_HARD_PERFECT_IVS            TRUE  // IVs 31 para los Pokémon de los entrenadores
+#define MOD_HARD_AUTO_EVS               TRUE  // EVs repartidos (252 en su mejor ataque, 252 velocidad, 4 PS)
+#define MOD_HARD_GIVE_HELD_ITEM         TRUE  // Objeto equipado a los Pokémon rivales que no llevan nada
+#define MOD_HARD_HELD_ITEM_MIN_LEVEL    20    // Nivel mínimo para recibir ese objeto
+#define MOD_HARD_SMART_AI               TRUE  // IA competitiva (predicción, cambios inteligentes, omnisciencia)
+#define MOD_HARD_NO_HEAL_ITEMS          TRUE  // Prohíbe pociones/revivir/curas de estado DEL JUGADOR en combate
+#define MOD_HARD_LEVEL_CAP              TRUE  // Tope de nivel por medallas + EXP reducida al pasarse
+#define MOD_HARD_CAP_DISOBEDIENCE       TRUE  // Los Pokémon por encima del tope desobedecen
+#define MOD_HARD_FORCED_TRAINERS        TRUE  // Los entrenadores te ven en todas las direcciones y no se esquivan
+#define MOD_HARD_FORCED_TRAINER_RANGE   4     // Alcance mínimo de visión (en casillas) en modo difícil
+#define MOD_HARD_EXP_PERCENT            100   // % de experiencia recibida en difícil (100 = normal)
+
+// Efectos del modo FÁCIL
+#define MOD_EASY_LEVEL_MALUS_PERCENT    10    // % de nivel que se resta a los Pokémon rivales
+#define MOD_EASY_DUMB_AI                TRUE  // IA básica
+#define MOD_EASY_EXP_PERCENT            150   // % de experiencia recibida en fácil
+
+// ----------------------------------------------------------------------------
+//  2. MOVIMIENTOS DE CAMPO SIN MO (sustituye el uso de las MO)
+//     Con la opción activada basta con tener la medalla correspondiente:
+//     cualquier Pokémon del equipo puede Cortar, Surcar, Fuerza, Destello,
+//     Golpe Roca, Vuelo, Buceo y Cascada sin aprender el movimiento.
+//     Además las MO se pueden olvidar como cualquier otro movimiento.
+// ----------------------------------------------------------------------------
+#define MOD_HMLESS_FIELD_MOVES          TRUE  // Activa el sistema
+#define MOD_HMLESS_DEFAULT_ON           TRUE  // Viene activado de serie en las partidas nuevas
+#define MOD_HMLESS_NEEDS_BADGE          TRUE  // Sigue exigiendo la medalla (FALSE = sin ningún requisito)
+
+// ----------------------------------------------------------------------------
+//  3. MEGAEVOLUCIÓN LIBRE ("que solo haya megas")
+//     Cualquier Pokémon con Megaevolución puede megaevolucionar sin
+//     Piedra Activadora ni Megapiedra, y sin el límite de una por combate.
+// ----------------------------------------------------------------------------
+#define MOD_FREE_MEGA_EVOLUTION         TRUE  // Activa el sistema
+#define MOD_FREE_MEGA_NO_KEYSTONE       TRUE  // No hace falta la Piedra Activadora (Mega Ring)
+#define MOD_FREE_MEGA_NO_STONE          TRUE  // No hace falta la Megapiedra equipada
+#define MOD_FREE_MEGA_UNLIMITED         TRUE  // Se puede megaevolucionar más de una vez por combate
+#define MOD_FREE_MEGA_FOR_TRAINERS      TRUE  // Los entrenadores rivales también megaevolucionan libremente
+
+// ----------------------------------------------------------------------------
+//  4. LAS DOS BICIS A LA VEZ
+// ----------------------------------------------------------------------------
+#define MOD_BOTH_BIKES                  TRUE  // Rydel te da las dos bicis y puedes llevarlas juntas
+#define MOD_BIKE_INSTANT_SWAP           TRUE  // Usar la otra bici mientras montas cambia de bici (no te bajas)
+
+#endif // GUARD_CONFIG_MOD_H

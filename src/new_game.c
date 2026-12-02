@@ -1,6 +1,7 @@
 #include "global.h"
 #include "clock.h"
 #include "new_game.h"
+#include "mod.h"
 #include "random.h"
 #include "clock.h"
 #include "pokemon.h"
@@ -106,6 +107,9 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
+    // MOD: ajustes propios del mod
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    ModSetHmLess(MOD_HMLESS_FIELD_MOVES && MOD_HMLESS_DEFAULT_ON);
 }
 
 static void ClearPokedexFlags(void)
@@ -230,7 +234,9 @@ void NewGameInitData(void)
     ResetTrainerHillResults();
     ResetTrainerTowerResults();
     ResetContestLinkResults();
+#if !MOD_DIFFICULTY_MENU
     SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);
+#endif // MOD: con el menú de dificultad se respeta la elegida por el jugador
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();
