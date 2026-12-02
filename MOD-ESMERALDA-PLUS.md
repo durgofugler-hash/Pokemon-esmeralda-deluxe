@@ -71,10 +71,27 @@ Qué se queda en inglés:
 - Lo añadido entre la versión de la fuente (expansion 1.15) y la de este mod
   (1.18.1): sobre todo movimientos, objetos y habilidades de las últimas
   generaciones.
+- **490 textos que no caben en su ventana**, casi todos descripciones de
+  objetos que la fuente escribió más largas de lo que admite la caja de la
+  mochila (3 líneas de 102 px). Antes que mostrarlos cortados en pantalla, se
+  dejan en inglés. Se pueden recuperar acortándolos: hay patrones muy
+  repetidos (62 son megapiedras con la misma frase).
 - 95 textos que llevan directivas del preprocesador dentro (`#if`) y 3 que
   usan códigos de control que esta versión no tiene.
 - Los nombres propios de los entrenadores (ROXANNE, STEVEN...), que la fuente
   también deja en inglés.
+
+**Que el texto quepa** es tan importante como traducirlo: la traducción de la
+fuente está maquetada para ventanas de otro ancho, y 610 de sus textos se
+salían de las de este proyecto. `tools/mod/check_es_text_fits.py` los mide con
+las mismas tablas de fuente que usa el juego y replica los límites de
+`test/text.c`; `tools/mod/fix_es_text_wrap.py` reparte en líneas los que caben
+(122, sin cambiar ni una palabra) y devuelve al inglés los que no. Hoy el
+medidor no encuentra ni uno que se salga:
+
+```bash
+python3 tools/mod/check_es_text_fits.py     # debe decir "total que no cabe: 0"
+```
 
 **Cómo funciona.** Los textos que se leen desde muchos sitios del código
 (nombres, mensajes de combate) guardan los dos idiomas y se elige al compilar:
@@ -89,6 +106,11 @@ Así que el mismo código compila en los dos idiomas:
 make -j$(nproc)              # español (por defecto)
 make -j$(nproc) MODLANG=EN   # inglés
 ```
+
+Cada idioma compila en su propio directorio (`build/emerald` y
+`build/emerald-EN`), porque las banderas de idioma no se reflejan en las
+fechas de los archivos y, si no, se mezclarían objetos de los dos idiomas en
+la misma ROM.
 
 La batería de pruebas de la expansion se compila **siempre en inglés**
 (`include/config/test.h`), porque comprueba los mensajes de combate palabra
@@ -153,9 +175,16 @@ difíciles han llegado a los datos ya compilados.
 Para comprobar que todo sigue funcionando:
 
 ```bash
-make check TESTS="MOD"          # las 14 pruebas propias del mod
-make check                      # la batería completa de la expansion
+make check TESTS="MOD"              # las 14 pruebas propias del mod
+make check                          # la batería completa (en inglés): 0 fallos
+make check MODLANG=ES TESTS="Move"  # comprueba si el texto español cabe
+python3 tools/mod/check_es_text_fits.py
+python3 tools/mod/add_hard_parties.py --verify
 ```
+
+En el modo español fallan a propósito las pruebas que comparan los mensajes de
+combate palabra por palabra (están escritas en inglés) y dos que esperan que
+ciertos nombres **no** quepan, porque en español son más cortos y sí caben.
 
 ---
 
@@ -185,6 +214,8 @@ Se guardan con la partida, igual que la velocidad de texto.
 | `tools/mod/add_hard_parties.py` | Generador de los equipos de modo difícil |
 | `tools/mod/translate_es.py` | Trasplante de diálogos y textos de interfaz al español |
 | `tools/mod/translate_es_data.py` | Trasplante de nombres, Pokédex y mensajes de combate (con los dos idiomas) |
+| `tools/mod/check_es_text_fits.py` | Mide si el texto español cabe en cada ventana |
+| `tools/mod/fix_es_text_wrap.py` | Reparte en líneas el texto que no cabe (o lo devuelve al inglés) |
 
 Los cambios en archivos de la expansion están marcados con un comentario que
 empieza por `MOD:`, así que `grep -rn "MOD:" src include` los lista todos:
