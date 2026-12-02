@@ -140,6 +140,14 @@ endif
 ifeq ($(RELEASE),1)
   OBJ_DIR := $(OBJ_DIR_NAME_RELEASE)
 endif
+# MOD: cada idioma compila en su propio directorio. Las banderas de idioma no
+# se reflejan en las fechas de los archivos, así que sin esto un "make
+# MODLANG=EN" dejaría objetos en inglés que el siguiente "make" reutilizaría,
+# mezclando los dos idiomas en la misma ROM.
+ifneq ($(MODLANG),ES)
+  OBJ_DIR := $(OBJ_DIR)-$(MODLANG)
+endif
+
 ELF := $(ROM:.gba=.elf)
 MAP := $(ROM:.gba=.map)
 SYM := $(ROM:.gba=.sym)
