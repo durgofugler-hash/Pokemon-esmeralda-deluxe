@@ -62,16 +62,17 @@ endif
 
 include config.mk
 
-# MOD: idioma del juego. Por defecto español; make MODLANG=EN lo compila en inglés.
+# MOD: idioma del juego. Por defecto español; make MODLANG=EN lo compila en
+# inglés. Las banderas se añaden a CPPFLAGS más abajo, donde se define: usar
+# aquí "override CPPFLAGS +=" anularía esa definición y con ella los -iquote.
 MODLANG ?= ES
 ifeq ($(MODLANG),EN)
-  override CPPFLAGS += -DMOD_LANGUAGE=0
-endif
-# Las pruebas se compilan en inglés salvo que se pida lo contrario, que sirve
-# para comprobar que el texto español cabe en las pantallas:
+  MOD_LANG_CPPFLAGS := -DMOD_LANGUAGE=0
+else
+# La batería se compila en inglés salvo que se pida en español, que sirve para
+# comprobar que el texto cabe en las pantallas:
 #   make check MODLANG=ES TESTS="Move names"
-ifeq ($(MODLANG),ES)
-  override CPPFLAGS += -DMOD_TEST_IN_SPANISH=1
+  MOD_LANG_CPPFLAGS := -DMOD_TEST_IN_SPANISH=1
 endif
 
 # Default make rule
@@ -168,7 +169,7 @@ O_LEVEL ?= g
 else
 O_LEVEL ?= 2
 endif
-CPPFLAGS := $(INCLUDE_CPP_ARGS) -Wno-trigraphs -DMODERN=1 -DTESTING=$(TEST) -D$(GAME_VERSION) -std=gnu17
+CPPFLAGS := $(INCLUDE_CPP_ARGS) -Wno-trigraphs -DMODERN=1 -DTESTING=$(TEST) -D$(GAME_VERSION) -std=gnu17 $(MOD_LANG_CPPFLAGS)
 ifeq ($(RELEASE),1)
 	override CPPFLAGS += -DRELEASE
 	ifeq ($(USE_LTO_ON_RELEASE),1)
