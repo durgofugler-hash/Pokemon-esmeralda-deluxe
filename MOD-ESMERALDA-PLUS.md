@@ -24,6 +24,7 @@ Todo lo que añade el mod se enciende y se apaga desde un único archivo:
 | **El primer Pokémon del equipo me sigue** | Seguidor estilo HGSS (`OW_FOLLOWERS_ENABLED`), con su propia Poké Ball. Se puede apagar en el menú del mod. |
 | **Botón que explique el ataque en combate** | **L** sobre un movimiento abre su descripción (`B_MOVE_DESCRIPTION_BUTTON`). |
 | **Botón que seleccione directamente las Poké Ball** | **R** lanza la última Poké Ball usada; **R + cruceta** cambia de bola sin abrir la mochila (`B_LAST_USED_BALL`). |
+| **El juego en español** | Diálogos, menús, mensajes de combate, nombres y descripciones de movimientos, objetos, habilidades y tipos, entradas de Pokédex, nombres de zonas y clases de entrenador. Ver el apartado 6. |
 
 ### Qué hace exactamente cada nivel de dificultad
 
@@ -48,6 +49,67 @@ siguiente combate.
 
 ---
 
+## 1 bis. El juego en español
+
+El texto sale de la [Pokeemerald Base Hispana](https://github.com/ivaantxo/Pokeemerald-Base-Hispana)
+de ivaantxo, un proyecto hermano basado en pokeemerald-expansion que usa la
+traducción oficial española del juego. De ahí se copia **solo texto**: ni una
+línea de su código. Gracias a ese proyecto por el trabajo de traducción.
+
+Qué está en español:
+
+- Los diálogos y la historia completa (7334 bloques de texto).
+- Los menús y mensajes del juego (1876 cadenas).
+- Los mensajes de combate (657).
+- Nombres y descripciones de 935 movimientos, 874 objetos, 311 habilidades y
+  21 tipos.
+- Nombre, categoría y entrada de Pokédex de las especies.
+- Nombres de las zonas del mapa y clases de entrenador (LÍDER, JOVEN...).
+
+Qué se queda en inglés:
+
+- Lo añadido entre la versión de la fuente (expansion 1.15) y la de este mod
+  (1.18.1): sobre todo movimientos, objetos y habilidades de las últimas
+  generaciones.
+- 95 textos que llevan directivas del preprocesador dentro (`#if`) y 3 que
+  usan códigos de control que esta versión no tiene.
+- Los nombres propios de los entrenadores (ROXANNE, STEVEN...), que la fuente
+  también deja en inglés.
+
+**Cómo funciona.** Los textos que se leen desde muchos sitios del código
+(nombres, mensajes de combate) guardan los dos idiomas y se elige al compilar:
+
+```c
+.name = MOD_PICK(COMPOUND_STRING("Pound"), COMPOUND_STRING("Destructor")),
+```
+
+Así que el mismo código compila en los dos idiomas:
+
+```bash
+make -j$(nproc)              # español (por defecto)
+make -j$(nproc) MODLANG=EN   # inglés
+```
+
+La batería de pruebas de la expansion se compila **siempre en inglés**
+(`include/config/test.h`), porque comprueba los mensajes de combate palabra
+por palabra; así sigue sirviendo de red de seguridad aunque el juego esté en
+español.
+
+Para repetir o ampliar el trasplante:
+
+```bash
+git clone --depth 1 https://github.com/ivaantxo/Pokeemerald-Base-Hispana.git /tmp/pbh
+python3 tools/mod/translate_es.py      --source /tmp/pbh   # diálogos y menús
+python3 tools/mod/translate_es_data.py --source /tmp/pbh   # nombres y combate
+make -j$(nproc)
+```
+
+Los dos aceptan `--dry-run`. Emparejan por nombre de símbolo, etiqueta de
+script o constante, nunca por posición, así que funcionan aunque las versiones
+no coincidan: lo que no encuentran lo dejan como está.
+
+---
+
 ## 2. Cómo jugar
 
 El repositorio contiene **código fuente**, no una ROM. Para jugar hay que
@@ -55,10 +117,8 @@ compilarlo (apartado 3) y abrir el `pokeemerald.gba` resultante en un emulador
 de Game Boy Advance (mGBA, por ejemplo). La ROM generada no se sube al
 repositorio a propósito: contiene material con copyright de Nintendo.
 
-Los textos del mod (menús nuevos, preguntas, avisos) están en español; el resto
-del juego sigue en inglés, porque la descompilación es la de la versión inglesa.
-Están todos juntos en `data/scripts/mod.inc`, `src/mod.c` y
-`src/mod_option_menu.c` si los quieres cambiar.
+El juego está en español (ver el apartado 1 bis). Los textos propios del mod
+están en `data/scripts/mod.inc`, `src/mod.c` y `src/mod_option_menu.c`.
 
 ---
 
@@ -123,6 +183,8 @@ Se guardan con la partida, igual que la velocidad de texto.
 | `data/scripts/mod.inc` | Pregunta de dificultad al empezar, textos, scripts de las bicis |
 | `tools/mod/generate_wild_encounters.py` | Generador de las tablas de encuentros |
 | `tools/mod/add_hard_parties.py` | Generador de los equipos de modo difícil |
+| `tools/mod/translate_es.py` | Trasplante de diálogos y textos de interfaz al español |
+| `tools/mod/translate_es_data.py` | Trasplante de nombres, Pokédex y mensajes de combate (con los dos idiomas) |
 
 Los cambios en archivos de la expansion están marcados con un comentario que
 empieza por `MOD:`, así que `grep -rn "MOD:" src include` los lista todos:
