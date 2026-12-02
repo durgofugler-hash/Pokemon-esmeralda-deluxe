@@ -49,6 +49,7 @@
 #include "rtc.h"
 #include "safari_zone.h"
 #include "script.h"
+#include "mod.h"
 #include "script_menu.h"
 #include "script_movement.h"
 #include "script_pokemon_util.h"
@@ -2311,26 +2312,21 @@ bool8 ScrCmd_checkfieldmove(struct ScriptContext *ctx)
 {
     enum FieldMove fieldMove = ScriptReadByte(ctx);
     bool32 doUnlockedCheck = ScriptReadByte(ctx);
-    enum Move move;
 
     Script_RequestEffects(SCREFF_V1);
 
     gSpecialVar_Result = PARTY_SIZE;
-    if (doUnlockedCheck && !IsFieldMoveUnlocked(fieldMove))
+    if (doUnlockedCheck && !IsFieldMoveUnlocked(fieldMove) && !ModHmLessBypassBadge(fieldMove))
         return FALSE;
 
-    move = FieldMove_GetMoveId(fieldMove);
-    for (enum PartySlot i = PARTY_SLOT_0; i < PARTY_SIZE; i++)
+    // MOD: con el modo "sin MO" activado vale cualquier Pokémon del equipo.
+    enum Species species = SPECIES_NONE;
+    u32 slot = ModFindFieldMoveUser(fieldMove, &species);
+
+    if (slot != PARTY_SIZE)
     {
-        enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
-        if (!species)
-            break;
-        if (!GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG) && MonKnowsMove(&gParties[B_TRAINER_PLAYER][i], move) == TRUE)
-        {
-            gSpecialVar_Result = i;
-            gSpecialVar_0x8004 = species;
-            break;
-        }
+        gSpecialVar_Result = slot;
+        gSpecialVar_0x8004 = species;
     }
 
     return FALSE;

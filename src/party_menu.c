@@ -47,6 +47,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
+#include "mod.h"
 #include "player_pc.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
@@ -186,7 +187,7 @@ struct PartyMenuInternal
     u32 spriteIdCancelPokeball:7;
     u32 messageId:14;
     u8 windowId[3];
-    u8 actions[8];
+    u8 actions[12]; // MOD: hueco para los movimientos de campo sin MO
     u8 numActions;
     // In vanilla Emerald, only the first 0xB0 hwords (0x160 bytes) are actually used.
     // However, a full 0x100 hwords (0x200 bytes) are allocated.
@@ -2965,6 +2966,8 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
 {
     u8 i, j;
 
+    u32 listedFieldMoves = 0;
+
     sPartyMenuInternal->numActions = 0;
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
 
@@ -2979,10 +2982,40 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
             if (GetMonData(&mons[slotId], i + MON_DATA_MOVE1) == FieldMove_GetMoveId(j))
             {
                 AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
+                listedFieldMoves |= (1 << j);
                 break;
             }
         }
     }
+
+#if MOD_HMLESS_FIELD_MOVES
+    // MOD: Vuelo y Destello solo se pueden usar desde este menú, así que con el
+    // modo "sin MO" se ofrecen con cualquier Pokémon del equipo. El resto de
+    // movimientos de MO (Corte, Fuerza, Surf...) ya funcionan hablando con el
+    // obstáculo directamente.
+    if (ModHmLessEnabled())
+    {
+        static const u8 sModFieldMovesFromPartyMenu[] = { FIELD_MOVE_FLY, FIELD_MOVE_FLASH };
+
+        for (i = 0; i < ARRAY_COUNT(sModFieldMovesFromPartyMenu); i++)
+        {
+            u32 fieldMove = sModFieldMovesFromPartyMenu[i];
+
+            if (listedFieldMoves & (1 << fieldMove))
+                continue;
+            if (!FieldMove_IsVisible(fieldMove))
+                continue;
+            if (MOD_HMLESS_NEEDS_BADGE && !IsFieldMoveUnlocked(fieldMove))
+                continue;
+            // La ventana de opciones del equipo no admite más de 9 líneas.
+            if (sPartyMenuInternal->numActions >= 6)
+                break;
+
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, fieldMove + MENU_FIELD_MOVES);
+            listedFieldMoves |= (1 << fieldMove);
+        }
+    }
+#endif
 
     if (!InBattlePike())
     {
@@ -4122,7 +4155,7 @@ static void CursorCb_FieldMove(u8 taskId)
         return;
     }
 
-    if (!IsFieldMoveUnlocked(fieldMove))
+    if (!IsFieldMoveUnlocked(fieldMove) && !ModHmLessBypassBadge(fieldMove)) // MOD
     {
         DisplayPartyMenuMessage(FieldMove_GetLockedMessage(fieldMove), TRUE);
         gTasks[taskId].func = Task_ReturnToChooseMonAfterText;

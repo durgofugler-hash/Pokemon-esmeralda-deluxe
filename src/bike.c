@@ -1,5 +1,6 @@
 #include "global.h"
 #include "bike.h"
+#include "mod.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
@@ -1281,6 +1282,18 @@ void GetOnOffBike(u8 transitionFlags)
 {
     if (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
     {
+#if MOD_BOTH_BIKES && MOD_BIKE_INSTANT_SWAP
+        // MOD: si usas la otra bici mientras montas, cambias de bici sin bajarte.
+        u32 bikeMask = PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE;
+        u32 currentBike = gPlayerAvatar.flags & bikeMask;
+        u32 wantedBike = transitionFlags & bikeMask;
+
+        if (wantedBike != 0 && wantedBike != bikeMask && wantedBike != currentBike)
+        {
+            SetPlayerAvatarTransitionFlags(wantedBike);
+            return;
+        }
+#endif
         SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
         Overworld_ClearSavedMusic();
         Overworld_PlaySpecialMapMusic();

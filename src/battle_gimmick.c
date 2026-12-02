@@ -407,6 +407,9 @@ bool32 HasPlayerUnlockedGimmick(enum Gimmick gimmick)
     default:
         return FALSE;
     case GIMMICK_MEGA:
+        // MOD: megaevolución libre, sin Piedra Activadora.
+        if (MOD_FREE_MEGA_EVOLUTION && MOD_FREE_MEGA_NO_KEYSTONE)
+            return TRUE;
         return CheckBagHasItem(ITEM_MEGA_RING, 1);
     case GIMMICK_ULTRA_BURST:
     case GIMMICK_Z_MOVE:

@@ -816,6 +816,13 @@ static const struct MenuAction MultichoiceList_BerryPlot[] =
     {gText_Exit},
 };
 
+// MOD: niveles de dificultad
+static const struct MenuAction sMultichoiceList_ModDifficulty[] = {
+    {COMPOUND_STRING("FÁCIL")},
+    {COMPOUND_STRING("NORMAL")},
+    {COMPOUND_STRING("DIFÍCIL")}
+};
+
 static const struct MenuAction sMultichoiceList_BikeShop[] = {
     {COMPOUND_STRING("BICYCLE{CLEAR_TO 73}{FONT_SMALL}¥1,000,000")},
     {COMPOUND_STRING("NO THANKS")}
@@ -1294,6 +1301,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_HOF_VICTORIES_QUIT]                         = MULTICHOICE(sMultichoiceList_HOF_Victories_Quit),
     [MULTI_EGGS_VICTORIES_QUIT]                        = MULTICHOICE(sMultichoiceList_Eggs_Victories_Quit),
     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
+    [MULTI_MOD_DIFFICULTY]                             = MULTICHOICE(sMultichoiceList_ModDifficulty), // MOD
 };
 
 const u8 *const gStdStrings[] =
