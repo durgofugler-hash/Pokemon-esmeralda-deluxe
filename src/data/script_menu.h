@@ -6,7 +6,7 @@ static const struct MenuAction MultichoiceList_BrineyOnDewford[] =
     {gText_Exit},
 };
 
-const u8 gText_Info2[] = _("INFO");
+const u8 gText_Info2[] = _("Info.");
 
 static const struct MenuAction MultichoiceList_EnterInfo[] =
 {
@@ -33,9 +33,9 @@ static const struct MenuAction MultichoiceList_ContestType[] =
     {gText_Exit},
 };
 
-const u8 gText_Decoration2[] = _("DECORATION");
-const u8 gText_PackUp[] = _("PACK UP");
-const u8 gText_Registry[] = _("REGISTRY");
+const u8 gText_Decoration2[] = _("Decoración");
+const u8 gText_PackUp[] = _("Recoger");
+const u8 gText_Registry[] = _("Registro");
 
 static const struct MenuAction MultichoiceList_BasePCWithRegistry[] =
 {
@@ -294,7 +294,7 @@ static const struct MenuAction MultichoiceList_HowsFishing[] =
     {COMPOUND_STRING("Not so good")},
 };
 
-const u8 gText_LilycoveCity[] = _("LILYCOVE CITY");
+const u8 gText_LilycoveCity[] = _("Ciudad Calagua");
 
 static const struct MenuAction MultichoiceList_SSTidalSlateportWithBF[] =
 {
@@ -332,10 +332,10 @@ static const struct MenuAction MultichoiceList_Floors[] =
     {gText_Exit},
 };
 
-const u8 gText_RedShard[] = _("RED SHARD");
-const u8 gText_YellowShard[] = _("YELLOW SHARD");
-const u8 gText_BlueShard[] = _("BLUE SHARD");
-const u8 gText_GreenShard[] = _("GREEN SHARD");
+const u8 gText_RedShard[] = _("Parte Roja");
+const u8 gText_YellowShard[] = _("Par. Amarilla");
+const u8 gText_BlueShard[] = _("Parte Azul");
+const u8 gText_GreenShard[] = _("Parte Verde");
 
 static const struct MenuAction MultichoiceList_ShardsR[] =
 {
@@ -444,12 +444,12 @@ static const struct MenuAction MultichoiceList_ShardsRYBG[] =
     {gText_Exit},
 };
 
-const u8 gText_Opponent[] = _("OPPONENT");
-const u8 gText_Tourney_Tree[] = _("TOURNEY TREE");
-const u8 gText_ReadyToStart[] = _("READY TO START");
-const u8 gText_Record2[] = _("RECORD");
-const u8 gText_Rest[] = _("REST");
-const u8 gText_Retire[] = _("RETIRE");
+const u8 gText_Opponent[] = _("Ver al rival");
+const u8 gText_Tourney_Tree[] = _("Ver la tabla");
+const u8 gText_ReadyToStart[] = _("Empezar");
+const u8 gText_Record2[] = _("Grabar");
+const u8 gText_Rest[] = _("Descanso");
+const u8 gText_Retire[] = _("Retirada");
 
 static const struct MenuAction MultichoiceList_TourneyWithRecord[] =
 {
@@ -476,9 +476,9 @@ static const struct MenuAction MultichoiceList_Tent[] =
     {COMPOUND_STRING("BLUE TENT")},
 };
 
-const u8 gText_TradeCenter[] = _("TRADE CENTER");
-const u8 gText_Colosseum[] = _("COLOSSEUM");
-const u8 gText_RecordCorner[] = _("RECORD CORNER");
+const u8 gText_TradeCenter[] = _("Centro de cambio");
+const u8 gText_Colosseum[] = _("Coliseo");
+const u8 gText_RecordCorner[] = _("Centro de récords");
 
 static const struct MenuAction MultichoiceList_LinkServicesNoBerry[] =
 {
@@ -504,7 +504,7 @@ static const struct MenuAction MultichoiceList_BattleMode[] =
     {gText_Exit},
 };
 
-const u8 gText_BerryCrush3[] = _("BERRY CRUSH");
+const u8 gText_BerryCrush3[] = _("Machacabayas");
 
 static const struct MenuAction MultichoiceList_LinkServicesNoRecord[] =
 {
@@ -655,10 +655,10 @@ static const struct MenuAction MultichoiceList_FrontierPassInfo[] =
     {gText_Exit},
 };
 
-const u8 gText_BattleRules[] = _("BATTLE RULES");
-const u8 gText_JudgeMind[] = _("JUDGE: MIND");
-const u8 gText_JudgeSkill[] = _("JUDGE: SKILL");
-const u8 gText_JudgeBody[] = _("JUDGE: BODY");
+const u8 gText_BattleRules[] = _("Lo básico");
+const u8 gText_JudgeMind[] = _("Mente");
+const u8 gText_JudgeSkill[] = _("Habilidad");
+const u8 gText_JudgeBody[] = _("Cuerpo");
 
 static const struct MenuAction MultichoiceList_BattleArenaRules[] =
 {
@@ -686,10 +686,10 @@ static const struct MenuAction MultichoiceList_BattleDomeRules[] =
     {gText_Exit},
 };
 
-const u8 gText_BasicRules[] = _("BASIC RULES");
-const u8 gText_SwapPartners[] = _("SWAP: PARTNER");
-const u8 gText_SwapNumber[] = _("SWAP: NUMBER");
-const u8 gText_SwapNotes[] = _("SWAP: NOTES");
+const u8 gText_BasicRules[] = _("Lo básico");
+const u8 gText_SwapPartners[] = _("Quién trueca");
+const u8 gText_SwapNumber[] = _("Qué se trueca");
+const u8 gText_SwapNotes[] = _("El trueque");
 
 static const struct MenuAction MultichoiceList_BattleFactoryRules[] =
 {
@@ -728,7 +728,7 @@ static const struct MenuAction MultichoiceList_BattlePikeRules[] =
     {gText_Exit},
 };
 
-const u8 gText_GoOn[] = _("GO ON");
+const u8 gText_GoOn[] = _("Adelante");
 
 static const struct MenuAction MultichoiceList_GoOnRecordRestRetire[] =
 {

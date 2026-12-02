@@ -1,11 +1,11 @@
 gText_PkmnTransferredSomeonesPC::
-	.string "{STR_VAR_2} was transferred to\n"
-	.string "SOMEONE'S PC.\p"
-	.string "It was placed in \n"
-	.string "BOX “{STR_VAR_1}.”$"
+	.string "{STR_VAR_2} fue enviado al PC\n"
+	.string "de alguien.\p"
+	.string "Se ha guardado en la CAJA\n"
+	.string "“{STR_VAR_1}”.$"
 
 gText_PkmnTransferredLanettesPC::
-	.string "{STR_VAR_2} was transferred to\n"
+	.string "{STR_VAR_2} fue enviado al PC\n"
 #if IS_FRLG
 	.string "BILL'S PC.\p"
 #else
@@ -15,13 +15,13 @@ gText_PkmnTransferredLanettesPC::
 	.string "BOX “{STR_VAR_1}.”$"
 
 gText_PkmnTransferredSomeonesPCBoxFull::
-	.string "BOX “{STR_VAR_3}” on\n"
-	.string "SOMEONE'S PC was full.\p"
-	.string "{STR_VAR_2} was transferred to\n"
-	.string "BOX “{STR_VAR_1}.”$"
+	.string "La CAJA “{STR_VAR_3}” del PC\n"
+	.string "de alguien estaba llena.\p"
+	.string "{STR_VAR_2} fue enviado a la CAJA\n"
+	.string "“{STR_VAR_1}”.$"
 
 gText_PkmnTransferredLanettesPCBoxFull::
-	.string "BOX “{STR_VAR_3}” on\n"
+	.string "La CAJA “{STR_VAR_3}” del PC\n"
 #if IS_FRLG
 	.string "BILL'S PC was full.\p"
 #else
@@ -31,20 +31,19 @@ gText_PkmnTransferredLanettesPCBoxFull::
 	.string "BOX “{STR_VAR_1}.”$"
 
 gText_PkmnSentToPCAfterCatch::
-	.string "{STR_VAR_2} was sent to\n"
-	.string "{B_PC_CREATOR_NAME} PC.\p"
-	.string "It was placed in \n"
-	.string "BOX “{STR_VAR_1}”.$"
+	.string "{STR_VAR_2} fue enviado\n"
+	.string "a {B_PC_CREATOR_NAME} PC.\p"
+	.string "Fue colcoado en \n"
+	.string "Caja “{STR_VAR_1}”.$"
 
 gText_PlayerObtainedTheMon::
 	.string "{PLAYER} obtained\n"
 	.string "the {STR_VAR_1}!$"
 
 gText_NoMoreRoomForPokemon::
-	.string "There's no more room for POKéMON!\p"
-	.string "The POKéMON BOXES are full and\n"
-	.string "can't accept any more!$"
+	.string "¡No queda sitio para más POKéMON!\p"
+	.string "¡Las CAJAS POKéMON están llenas!$"
 
 gText_NicknameThisPokemon::
-	.string "Do you want to give a nickname to\n"
-	.string "this {STR_VAR_1}?$"
+	.string "¿Quieres darle un mote\n"
+	.string "a tu {STR_VAR_1}?$"

@@ -677,8 +677,8 @@ const struct WindowTemplate sPokemonList_WindowTemplate[] =
     DUMMY_WIN_TEMPLATE
 };
 
-static const u8 sText_No0000[] = _("{NO}0000");
-static const u8 sText_No000[] = _("{NO}000");
+static const u8 sText_No0000[] = _("Nº0000");
+static const u8 sText_No000[] = _("Nº000");
 const u8 sCaughtBall_Gfx[] = INCGFX_U8("graphics/pokedex/caught_ball.png", ".4bpp");
 static const u8 sText_TenDashes[] = _("----------");
 

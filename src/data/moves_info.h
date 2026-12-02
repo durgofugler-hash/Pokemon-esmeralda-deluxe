@@ -21,8 +21,8 @@
 #endif
 
 const u8 gNotDoneYetDescription[] = _(
-    "This move can't be used.\n"
-    "Its effect is in development.");
+    "This move can't be used. Its\n"
+    "effect is in development.");
 
 const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 {

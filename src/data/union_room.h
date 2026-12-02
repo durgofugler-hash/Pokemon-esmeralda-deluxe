@@ -38,14 +38,14 @@ static const u8 *const sJPLinkGroupActionTexts[] = {
     sJPText_HoldSpinShop
 };
 
-static const u8 sText_1PlayerNeeded[] = _("1 player\nneeded.");
-static const u8 sText_2PlayersNeeded[] = _("2 players\nneeded.");
-static const u8 sText_3PlayersNeeded[] = _("3 players\nneeded.");
+static const u8 sText_1PlayerNeeded[] = _("Falta 1\njugador.");
+static const u8 sText_2PlayersNeeded[] = _("Faltan 2\njugadores.");
+static const u8 sText_3PlayersNeeded[] = _("Faltan 3\njugadores.");
 static const u8 sText_4PlayersNeeded[] = _("4 players\nneeded.");
-static const u8 sText_2PlayerMode[] = _("2-PLAYER\nMODE");
-static const u8 sText_3PlayerMode[] = _("3-PLAYER\nMODE");
-static const u8 sText_4PlayerMode[] = _("4-PLAYER\nMODE");
-static const u8 sText_5PlayerMode[] = _("5-PLAYER\nMODE");
+static const u8 sText_2PlayerMode[] = _("MODO DE 2\nJUGADORES");
+static const u8 sText_3PlayerMode[] = _("MODO DE 3\nJUGADORES");
+static const u8 sText_4PlayerMode[] = _("MODO DE 4\nJUGADORES");
+static const u8 sText_5PlayerMode[] = _("MODO DE 5\nJUGADORES");
 
 static const u8 *const sPlayersNeededOrModeTexts[][5] = {
     // 2 players required
