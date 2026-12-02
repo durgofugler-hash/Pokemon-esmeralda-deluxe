@@ -1,0 +1,330 @@
+#include "global.h"
+#include "battle.h"
+#include "caps.h"
+#include "data.h"
+#include "difficulty.h"
+#include "event_data.h"
+#include "field_move.h"
+#include "item.h"
+#include "malloc.h"
+#include "mod.h"
+#include "party_menu.h"
+#include "pokemon.h"
+#include "wild_encounter.h"
+#include "test/test.h"
+#include "test/overworld_script.h"
+#include "constants/battle_ai.h"
+#include "constants/items.h"
+#include "constants/moves.h"
+#include "constants/opponents.h"
+#include "constants/pokedex.h"
+
+// ============================================================================
+//  POKéMON ESMERALDA PLUS - Pruebas de las funciones del mod
+//  Se ejecutan con:  make check TESTS="MOD"
+// ============================================================================
+
+// Los scripts de prueba se montan en ensamblador, donde no existen los enum de
+// C: hay que dar el valor a mano (y comprobar que sigue siendo el mismo).
+asm(".set FIELD_MOVE_CUT_ASM, 0\n");
+STATIC_ASSERT(FIELD_MOVE_CUT == 0, ModFieldMoveCutIsZero);
+
+#define LAND_SLOTS  12
+#define WATER_SLOTS 5
+#define ROCK_SLOTS  5
+#define FISH_SLOTS  10
+
+TEST("MOD: una partida sin elegir dificultad juega en NORMAL")
+{
+    u32 saved = gSaveBlock2Ptr->modDifficulty;
+
+    gSaveBlock2Ptr->modDifficulty = 0;
+    EXPECT_EQ(ModGetDifficulty(), DIFFICULTY_NORMAL);
+    EXPECT(!ModIsHard());
+    EXPECT(!ModIsEasy());
+
+    gSaveBlock2Ptr->modDifficulty = saved;
+}
+
+TEST("MOD: se puede guardar y leer cada nivel de dificultad")
+{
+    ModSetDifficulty(DIFFICULTY_EASY);
+    EXPECT_EQ(ModGetDifficulty(), DIFFICULTY_EASY);
+    EXPECT(ModIsEasy());
+
+    ModSetDifficulty(DIFFICULTY_HARD);
+    EXPECT_EQ(ModGetDifficulty(), DIFFICULTY_HARD);
+    EXPECT(ModIsHard());
+
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    EXPECT_EQ(ModGetDifficulty(), DIFFICULTY_NORMAL);
+}
+
+TEST("MOD: el tope de nivel solo existe en el modo difícil")
+{
+    u32 capNormal, capHard;
+    bool32 hadBadge = FlagGet(FLAG_BADGE01_GET);
+
+    FlagClear(FLAG_BADGE01_GET);
+
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    capNormal = GetCurrentLevelCap();
+
+    ModSetDifficulty(DIFFICULTY_HARD);
+    capHard = GetCurrentLevelCap();
+
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    if (hadBadge)
+        FlagSet(FLAG_BADGE01_GET);
+
+    EXPECT_EQ(capNormal, MAX_LEVEL);
+    EXPECT_EQ(capHard, 15);
+}
+
+TEST("MOD: en difícil los Pokémon por encima del tope desobedecen")
+{
+    bool32 overCapHard, underCapHard, overCapNormal;
+    bool32 hadBadge = FlagGet(FLAG_BADGE01_GET);
+
+    FlagClear(FLAG_BADGE01_GET);
+
+    ModSetDifficulty(DIFFICULTY_HARD);
+    overCapHard = ModIsLevelOverCap(20);
+    underCapHard = ModIsLevelOverCap(10);
+
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    overCapNormal = ModIsLevelOverCap(20);
+
+    if (hadBadge)
+        FlagSet(FLAG_BADGE01_GET);
+
+    EXPECT(overCapHard);
+    EXPECT(!underCapHard);
+    EXPECT(!overCapNormal);
+}
+
+TEST("MOD: en difícil el jugador no puede curarse en combate")
+{
+    ModSetDifficulty(DIFFICULTY_HARD);
+
+    EXPECT(!ModIsBattleItemAllowed(ITEM_POTION));
+    EXPECT(!ModIsBattleItemAllowed(ITEM_FULL_RESTORE));
+    EXPECT(!ModIsBattleItemAllowed(ITEM_REVIVE));
+    EXPECT(!ModIsBattleItemAllowed(ITEM_FULL_HEAL));
+    // Las Poké Ball y los objetos de subida de estadísticas siguen permitidos.
+    EXPECT(ModIsBattleItemAllowed(ITEM_POKE_BALL));
+    EXPECT(ModIsBattleItemAllowed(ITEM_X_ATTACK));
+
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    EXPECT(ModIsBattleItemAllowed(ITEM_POTION));
+    EXPECT(ModIsBattleItemAllowed(ITEM_REVIVE));
+}
+
+TEST("MOD: la experiencia cambia con la dificultad")
+{
+    u32 easy, normal;
+
+    ModSetDifficulty(DIFFICULTY_EASY);
+    easy = ModScaleExpGain(100);
+
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    normal = ModScaleExpGain(100);
+
+    EXPECT_EQ(normal, 100);
+    EXPECT_GT(easy, normal);
+}
+
+TEST("MOD: el modo sin MO acepta a cualquier Pokémon, pero exige la medalla")
+{
+    u32 withoutBadge, withBadge, withoutMode;
+    bool32 hadBadge = FlagGet(FLAG_BADGE01_GET);
+    bool32 hadMode = ModHmLessEnabled();
+
+    ZeroPlayerPartyMons();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_ZIGZAGOON, 5, 0, OTID_STRUCT_PRESET(0));
+    ASSUME(!MonKnowsMove(&gParties[B_TRAINER_PLAYER][0], MOVE_CUT));
+
+    ModSetHmLess(TRUE);
+    FlagClear(FLAG_BADGE01_GET);
+    withoutBadge = ModFindFieldMoveUser(FIELD_MOVE_CUT, NULL);
+
+    FlagSet(FLAG_BADGE01_GET);
+    withBadge = ModFindFieldMoveUser(FIELD_MOVE_CUT, NULL);
+
+    ModSetHmLess(FALSE);
+    withoutMode = ModFindFieldMoveUser(FIELD_MOVE_CUT, NULL);
+
+    ModSetHmLess(hadMode);
+    if (!hadBadge)
+        FlagClear(FLAG_BADGE01_GET);
+
+    EXPECT_EQ(withoutBadge, PARTY_SIZE); // sin medalla, nada
+    EXPECT_EQ(withBadge, 0);             // con medalla, vale el primero
+    EXPECT_EQ(withoutMode, PARTY_SIZE);  // sin el modo, hace falta saber Corte
+}
+
+TEST("MOD: checkfieldmove usa el modo sin MO")
+{
+    u32 result;
+    bool32 hadBadge = FlagGet(FLAG_BADGE01_GET);
+    bool32 hadMode = ModHmLessEnabled();
+
+    ZeroPlayerPartyMons();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_ZIGZAGOON, 5, 0, OTID_STRUCT_PRESET(0));
+
+    ModSetHmLess(TRUE);
+    FlagSet(FLAG_BADGE01_GET);
+
+    RUN_OVERWORLD_SCRIPT(
+        checkfieldmove FIELD_MOVE_CUT_ASM, TRUE;
+    );
+    result = gSpecialVar_Result;
+
+    ModSetHmLess(hadMode);
+    if (!hadBadge)
+        FlagClear(FLAG_BADGE01_GET);
+
+    EXPECT_EQ(result, 0); // la ranura 0 del equipo corta el árbol
+}
+
+TEST("MOD: en difícil los equipos rivales se refuerzan")
+{
+    struct Pokemon mon;
+    u32 level, hpIv, speedEv, item;
+    u32 savedFlags = gBattleTypeFlags;
+
+    gBattleTypeFlags = 0;
+    ZeroPlayerPartyMons(); // así la nivelación no depende del equipo del jugador
+
+    CreateMon(&mon, SPECIES_ZIGZAGOON, 20, 0, OTID_STRUCT_PRESET(0));
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_LEVEL), 20);
+
+    ModSetDifficulty(DIFFICULTY_HARD);
+    ModUpgradeTrainerParty(&mon, 1, NULL);
+
+    level = GetMonData(&mon, MON_DATA_LEVEL);
+    hpIv = GetMonData(&mon, MON_DATA_HP_IV);
+    speedEv = GetMonData(&mon, MON_DATA_SPEED_EV);
+    item = GetMonData(&mon, MON_DATA_HELD_ITEM);
+
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    gBattleTypeFlags = savedFlags;
+
+    EXPECT_EQ(level, 25);     // 20 + 15% + 2
+    EXPECT_EQ(hpIv, MAX_PER_STAT_IVS);
+    EXPECT_EQ(speedEv, 252);
+    EXPECT_EQ(item, ITEM_SITRUS_BERRY);
+}
+
+TEST("MOD: en fácil los equipos rivales bajan de nivel")
+{
+    struct Pokemon mon;
+    u32 level;
+    u32 savedFlags = gBattleTypeFlags;
+
+    gBattleTypeFlags = 0;
+    ZeroPlayerPartyMons();
+
+    CreateMon(&mon, SPECIES_ZIGZAGOON, 20, 0, OTID_STRUCT_PRESET(0));
+
+    ModSetDifficulty(DIFFICULTY_EASY);
+    ModUpgradeTrainerParty(&mon, 1, NULL);
+    level = GetMonData(&mon, MON_DATA_LEVEL);
+
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    gBattleTypeFlags = savedFlags;
+
+    EXPECT_EQ(level, 18); // 20 - 10%
+}
+
+TEST("MOD: la IA competitiva solo se añade en difícil")
+{
+    u64 easy, normal, hard;
+
+    ModSetDifficulty(DIFFICULTY_EASY);
+    easy = ModAdjustAiFlags(AI_FLAG_BASIC_TRAINER);
+
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    normal = ModAdjustAiFlags(AI_FLAG_BASIC_TRAINER);
+
+    ModSetDifficulty(DIFFICULTY_HARD);
+    hard = ModAdjustAiFlags(AI_FLAG_BASIC_TRAINER);
+
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+
+    EXPECT_EQ(normal, AI_FLAG_BASIC_TRAINER);
+    EXPECT(hard & AI_FLAG_OMNISCIENT);
+    EXPECT(hard & AI_FLAG_SMART_SWITCHING);
+    EXPECT(hard & AI_FLAG_PREDICT_SWITCH);
+    EXPECT(!(easy & AI_FLAG_TRY_TO_FAINT));
+}
+
+TEST("MOD: Rydel entrega las dos bicis")
+{
+    while (CheckBagHasItem(ITEM_MACH_BIKE, 1))
+        RemoveBagItem(ITEM_MACH_BIKE, 1);
+    while (CheckBagHasItem(ITEM_ACRO_BIKE, 1))
+        RemoveBagItem(ITEM_ACRO_BIKE, 1);
+
+    Script_ModGiveBothBikes();
+
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    EXPECT(CheckBagHasItem(ITEM_MACH_BIKE, 1));
+    EXPECT(CheckBagHasItem(ITEM_ACRO_BIKE, 1));
+    EXPECT(gSaveBlock1Ptr->registeredItem == ITEM_MACH_BIKE
+        || gSaveBlock1Ptr->registeredItem == ITEM_ACRO_BIKE);
+}
+
+#if MOD_FREE_MEGA_EVOLUTION && MOD_FREE_MEGA_NO_STONE
+TEST("MOD: la megaevolución libre encuentra la Megapiedra de la especie")
+{
+    // Un Pokémon con Mega puede megaevolucionar llevando cualquier objeto.
+    EXPECT_EQ(ModGetFreeMegaStone(SPECIES_GYARADOS, ITEM_LIFE_ORB), ITEM_GYARADOSITE);
+    // Si lleva una Megapiedra válida se respeta (Mega X contra Mega Y).
+    EXPECT_EQ(ModGetFreeMegaStone(SPECIES_CHARIZARD, ITEM_CHARIZARDITE_Y), ITEM_CHARIZARDITE_Y);
+    // Una especie sin Mega se queda con su objeto.
+    EXPECT_EQ(ModGetFreeMegaStone(SPECIES_ZIGZAGOON, ITEM_LIFE_ORB), ITEM_LIFE_ORB);
+}
+#endif
+
+TEST("MOD: los encuentros salvajes de Hoenn tienen Pokémon de todas las generaciones")
+{
+    u32 distinct = 0, gen9 = 0;
+    u8 *seen = AllocZeroed((NUM_SPECIES + 7) / 8);
+
+    for (u32 i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
+    {
+        const struct WildEncounterTypes *types = &gWildMonHeaders[i].encounterTypes[0];
+        const struct WildPokemonInfo *tables[4] =
+        {
+            types->landMonsInfo, types->waterMonsInfo, types->rockSmashMonsInfo, types->fishingMonsInfo,
+        };
+        static const u32 counts[4] = { LAND_SLOTS, WATER_SLOTS, ROCK_SLOTS, FISH_SLOTS };
+
+        for (u32 t = 0; t < ARRAY_COUNT(tables); t++)
+        {
+            if (tables[t] == NULL || tables[t]->wildPokemon == NULL)
+                continue;
+
+            for (u32 slot = 0; slot < counts[t]; slot++)
+            {
+                enum Species species = tables[t]->wildPokemon[slot].species;
+
+                if (species == SPECIES_NONE || species >= NUM_SPECIES)
+                    continue;
+                if (seen[species / 8] & (1 << (species % 8)))
+                    continue;
+
+                seen[species / 8] |= 1 << (species % 8);
+                distinct++;
+                if (gSpeciesInfo[species].natDexNum >= NATIONAL_DEX_SPRIGATITO)
+                    gen9++;
+            }
+        }
+    }
+
+    Free(seen);
+
+    EXPECT_GE(distinct, 1000); // las 1070 especies reparten por Hoenn
+    EXPECT_GE(gen9, 50);       // y entre ellas hay Pokémon de novena generación
+}

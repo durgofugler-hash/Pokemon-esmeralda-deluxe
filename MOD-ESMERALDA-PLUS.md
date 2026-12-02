@@ -147,9 +147,9 @@ empieza por `MOD:`, así que `grep -rn "MOD:" src include` los lista todos:
   que criar un Pokémon muy alto sube a todos los entrenadores.
 - Los equipos hechos a mano del modo difícil **no** reciben el escalado
   automático: su nivel es el que pone `tools/mod/add_hard_parties.py`.
-- La batería de pruebas de la expansion (`make check`) se compila con la
-  megaevolución libre desactivada (ver `include/config/test.h`), porque sus
-  pruebas comprueban el comportamiento original.
+- La batería de pruebas de la expansion (`make check`) se ejecuta con la
+  configuración real del mod. Hay pruebas propias del mod en `test/mod.c`:
+  `make check TESTS="MOD"`.
 
 ---
 

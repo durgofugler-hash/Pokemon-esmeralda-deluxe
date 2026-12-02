@@ -7,15 +7,17 @@
 
 enum DifficultyLevel GetCurrentDifficultyLevel(void)
 {
+    // Si hay una variable de evento asignada manda ella (la batería de pruebas
+    // de la expansion la usa). En el juego B_VAR_DIFFICULTY es 0, así que manda
+    // el ajuste del mod, que se guarda con las opciones de la partida y se
+    // elige en OPTION -> SELECT -> DIFICULTAD.
+    if (B_VAR_DIFFICULTY)
+        return VarGet(B_VAR_DIFFICULTY);
+
 #if MOD_DIFFICULTY_MENU
-    // MOD: la dificultad se guarda con las opciones de la partida, así se puede
-    // elegir desde OPTIONS -> MOD en cualquier momento.
     return ModGetDifficulty();
 #else
-    if (!B_VAR_DIFFICULTY)
-        return DIFFICULTY_NORMAL;
-
-    return VarGet(B_VAR_DIFFICULTY);
+    return DIFFICULTY_NORMAL;
 #endif
 }
 
@@ -24,13 +26,14 @@ void SetCurrentDifficultyLevel(enum DifficultyLevel desiredDifficulty)
     if (desiredDifficulty > DIFFICULTY_MAX)
         desiredDifficulty = DIFFICULTY_MAX;
 
+    if (B_VAR_DIFFICULTY)
+    {
+        VarSet(B_VAR_DIFFICULTY, desiredDifficulty);
+        return;
+    }
+
 #if MOD_DIFFICULTY_MENU
     ModSetDifficulty(desiredDifficulty);
-#else
-    if (!B_VAR_DIFFICULTY)
-        return;
-
-    VarSet(B_VAR_DIFFICULTY, desiredDifficulty);
 #endif
 }
 

@@ -12,7 +12,8 @@ entrenador y la IA.
 
 Es idempotente: vuelve a escribir las entradas difíciles cada vez que se ejecuta.
 
-Uso:  python3 tools/mod/add_hard_parties.py
+Uso:  python3 tools/mod/add_hard_parties.py            escribe las entradas
+      python3 tools/mod/add_hard_parties.py --verify   comprueba los datos ya generados
 """
 
 import os
@@ -222,7 +223,42 @@ def build_block(text, trainer_id, items, ai, party):
     return "\n".join(out) + "\n"
 
 
+def verify_generated():
+    """Comprueba que los equipos difíciles han llegado a los datos generados."""
+    generated = os.path.join(ROOT, "src", "data", "trainers.h")
+    if not os.path.exists(generated):
+        print(f"no existe {generated}: compila el proyecto primero (make)")
+        return 1
+
+    text = open(generated, encoding="utf-8").read()
+    problems = []
+
+    for trainer in TEAMS:
+        m = re.search(r"\[DIFFICULTY_HARD\]\[" + trainer + r"\] =\s*\{(.*?)\n    \},", text, re.S)
+        if not m:
+            problems.append(f"{trainer}: sin entrada [DIFFICULTY_HARD]")
+            continue
+        body = m.group(1)
+        if ".party =" not in body:
+            problems.append(f"{trainer}: la entrada difícil no tiene equipo")
+        size = re.search(r"\.partySize = (\d+)", body)
+        if not size or int(size.group(1)) != 6:
+            problems.append(f"{trainer}: el equipo difícil no tiene 6 Pokémon")
+
+    if problems:
+        print("FALLA la comprobación de los equipos difíciles:")
+        for p in problems:
+            print("  -", p)
+        return 1
+
+    print(f"OK: los {len(TEAMS)} equipos de modo difícil están en src/data/trainers.h con 6 Pokémon")
+    return 0
+
+
 def main():
+    if "--verify" in sys.argv:
+        return verify_generated()
+
     errors = validate()
     if errors:
         print("ERRORES en los datos de los equipos:")

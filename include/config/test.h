@@ -7,16 +7,6 @@
 #undef P_MEGA_EVOLUTIONS
 #define P_MEGA_EVOLUTIONS                TRUE
 
-// MOD: los tests de la expansion comprueban el comportamiento original, así que
-// la megaevolución libre del mod se desactiva al compilar la batería de pruebas.
-#undef MOD_FREE_MEGA_EVOLUTION
-#define MOD_FREE_MEGA_EVOLUTION          FALSE
-#undef MOD_FREE_MEGA_NO_KEYSTONE
-#define MOD_FREE_MEGA_NO_KEYSTONE        FALSE
-#undef MOD_FREE_MEGA_NO_STONE
-#define MOD_FREE_MEGA_NO_STONE           FALSE
-#undef MOD_FREE_MEGA_UNLIMITED
-#define MOD_FREE_MEGA_UNLIMITED          FALSE
 #undef P_PRIMAL_REVERSIONS
 #define P_PRIMAL_REVERSIONS              TRUE
 #undef P_ULTRA_BURST_FORMS
