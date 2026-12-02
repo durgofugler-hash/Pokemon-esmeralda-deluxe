@@ -157,7 +157,12 @@ u32 ModFindFieldMoveUser(enum FieldMove fieldMove, enum Species *speciesOut)
         }
     }
 
-    if (ModHmLessEnabled() && ModIsHmFieldMove(fieldMove))
+    // Sin la medalla correspondiente no se usa nada: algunos scripts no la
+    // comprueban por su cuenta (Surf, Cascada, Buceo) y el juego se podría
+    // romper saltándose zonas.
+    if (ModHmLessEnabled()
+     && ModIsHmFieldMove(fieldMove)
+     && (!MOD_HMLESS_NEEDS_BADGE || IsFieldMoveUnlocked(fieldMove)))
     {
         if (speciesOut != NULL)
             *speciesOut = fallbackSpecies;

@@ -9,6 +9,7 @@
 #include "field_effect_helpers.h"
 #include "field_screen_effect.h"
 #include "field_player_avatar.h"
+#include "mod.h"
 #include "fieldmap.h"
 #include "follower_npc.h"
 #include "menu.h"
@@ -1620,6 +1621,11 @@ bool8 PartyHasMonWithSurf(void)
 
     if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
     {
+        // MOD: con el modo "sin MO" vale cualquier Pokémon del equipo, siempre
+        // que se tenga la medalla (lo comprueba ModFindFieldMoveUser).
+        if (ModHmLessEnabled() && ModFindFieldMoveUser(FIELD_MOVE_SURF, NULL) != PARTY_SIZE)
+            return TRUE;
+
         for (i = 0; i < PARTY_SIZE; i++)
         {
             if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_NONE)
