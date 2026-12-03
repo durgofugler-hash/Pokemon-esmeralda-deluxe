@@ -6,7 +6,10 @@
 // Please note that this simple check is not 100% foolproof, but should be able to catch most unintended shifts.
 #define T_SAVEBLOCK1_SIZE 15568
 #define T_SAVEBLOCK2_SIZE 3884
-#define T_SAVEBLOCK3_SIZE 4
+// MOD: el DexNav guarda un nivel de búsqueda por especie (USE_DEXNAV_SEARCH_LEVELS),
+// y eso hace crecer SaveBlock3 de 4 a 1576 bytes. Cabe de sobra en la partida: lo
+// comprueba el STATIC_ASSERT SaveBlock3FreeSpace de src/save.c.
+#define T_SAVEBLOCK3_SIZE 1576
 #define T_POKEMONSTORAGE_SIZE 34144
 
 TEST("SaveBlock1 is backwards compatible")
