@@ -113,7 +113,14 @@ ModText_ExpShare:
 ModText_EarlyPokeBalls:
 	.string "¡Ah, y toma esto para el camino!\p"
 	.string "¡Con estas POKé BALL ya puedes\n"
-	.string "capturar POKéMON!$"
+	.string "capturar POKéMON!\p"
+	.string "Te he activado también el DEXNAV, en\n"
+	.string "el menú: busca una especie de la zona,\l"
+	.string "acércate a hurtadillas y encadena\l"
+	.string "capturas.\p"
+	.string "Cuanto más larga sea la racha, más\n"
+	.string "fácil es que salga un POKéMON\l"
+	.string "variocolor.$"
 
 ModText_BothBikes:
 	.string "¡Ja, ja! ¡Tú me caes bien!\p"

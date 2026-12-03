@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "caps.h"
 #include "data.h"
+#include "dexnav.h"
 #include "difficulty.h"
 #include "event_data.h"
 #include "field_move.h"
@@ -331,6 +332,27 @@ TEST("MOD: se reparte la experiencia desde el principio")
     EXPECT(IsGen6ExpShareEnabled());
 }
 
+TEST("MOD: la racha del DexNav mejora las probabilidades de variocolor")
+{
+    u32 sinRacha, racha50, racha100;
+    u8 anterior = gSaveBlock3Ptr->dexNavChain;
+
+    gSaveBlock3Ptr->dexNavChain = 0;
+    sinRacha = CalculateDexNavShinyRolls();
+    gSaveBlock3Ptr->dexNavChain = 50;
+    racha50 = CalculateDexNavShinyRolls();
+    gSaveBlock3Ptr->dexNavChain = 100;
+    racha100 = CalculateDexNavShinyRolls();
+
+    gSaveBlock3Ptr->dexNavChain = anterior;
+
+    // La función añade además una tirada al azar de 0 o 4, así que se comprueba
+    // la parte que depende de la racha.
+    EXPECT_LE(sinRacha, 4);
+    EXPECT_GE(racha50, 5);
+    EXPECT_GE(racha100, 10);
+}
+
 TEST("MOD: hay Poké Ball al llegar al segundo pueblo")
 {
     u32 antes, despues;
@@ -339,9 +361,12 @@ TEST("MOD: hay Poké Ball al llegar al segundo pueblo")
     while (CheckBagHasItem(ITEM_POKE_BALL, 1))
         RemoveBagItem(ITEM_POKE_BALL, 1);
 
+    FlagClear(DN_FLAG_DEXNAV_GET);
+
     Script_ModGiveEarlyPokeBalls();
     antes = gSpecialVar_Result;
     EXPECT(CheckBagHasItem(ITEM_POKE_BALL, MOD_EARLY_POKE_BALLS_COUNT));
+    EXPECT(FlagGet(DN_FLAG_DEXNAV_GET)); // y con ellas, el DexNav
 
     // La segunda vez no regala más.
     Script_ModGiveEarlyPokeBalls();

@@ -463,6 +463,13 @@ void Script_ModGiveEarlyPokeBalls(void)
     {
         FlagSet(MOD_FLAG_EARLY_BALLS_GIVEN);
         gSpecialVar_Result = TRUE;
+
+#if DEXNAV_ENABLED
+        // Con las Poké Ball se desbloquea el DexNav: buscar una especie de la
+        // zona, acercarse a hurtadillas y encadenar capturas.
+        FlagSet(DN_FLAG_DEXNAV_GET);
+        FlagSet(DN_FLAG_DETECTOR_MODE);
+#endif
     }
 #endif
 }

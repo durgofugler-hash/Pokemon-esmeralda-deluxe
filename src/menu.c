@@ -393,7 +393,14 @@ void DisplayYesNoMenuWithDefault(u8 initialCursorPos)
 u8 AddStartMenuWindow(u8 numActions)
 {
     if (sStartMenuWindowId == WINDOW_NONE)
-        sStartMenuWindowId = AddWindowParameterized(0, 22, 1, 7, (numActions * 2) + 2, 15, 0x139);
+    {
+        // MOD: con el DexNav el menú llega a nueve entradas y la ventana mide
+        // 20 filas, la pantalla entera: empezando en la fila 1 se saldría por
+        // abajo, así que en ese caso empieza en la 0.
+        u8 top = ((numActions * 2) + 3 > 20) ? 0 : 1;
+
+        sStartMenuWindowId = AddWindowParameterized(0, 22, top, 7, (numActions * 2) + 2, 15, 0x139);
+    }
     return sStartMenuWindowId;
 }
 

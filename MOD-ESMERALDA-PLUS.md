@@ -24,12 +24,37 @@ Todo lo que añade el mod se enciende y se apaga desde un único archivo:
 | **El primer Pokémon del equipo me sigue** | Seguidor estilo HGSS (`OW_FOLLOWERS_ENABLED`), con su propia Poké Ball. Se puede apagar en el menú del mod. |
 | **Botón que explique el ataque en combate** | **L** sobre un movimiento abre su descripción (`B_MOVE_DESCRIPTION_BUTTON`). |
 | **Botón que seleccione directamente las Poké Ball** | **R** lanza la última Poké Ball usada; **R + cruceta** cambia de bola sin abrir la mochila (`B_LAST_USED_BALL`). |
+| **DexNav: rachas y caza de variocolor** | El buscador de Rubí Omega/Zafiro Alfa, en el menú de inicio. Busca una especie de la zona, acércate a hurtadillas y encadena capturas: con 50 de racha hay 5 tiradas extra de variocolor y con 100, diez. Se desbloquea con las Poké Ball del segundo pueblo. |
 | **Combates con megaevolución** | Los combates señalados tienen un as con su Megapiedra y megaevoluciona él solo: 31 equipos entre líderes, Alto Mando, Campeón, Steven, Wally y los jefes de los Equipos Aqua y Magma. |
 | **Repartir experiencia** | Todo el equipo gana experiencia, luche o no. Llevas el objeto clave REPARTIR EXP. desde el principio y se usa para encenderlo y apagarlo. |
 | **Capturar desde el segundo pueblo** | El dependiente de la tienda de Pueblo Escaso te da 10 Poké Ball junto con la poción, así que puedes capturar sin esperar al viaje de vuelta al laboratorio. |
 | **Encuentros naturales** | Cada zona tiene sus tipos: bichos y plantas en el bosque, Roca y Tierra en las cuevas, Fuego en el Camino Ardiente, Fantasma en el Monte Pírico, Agua al surfear y pescar... Dentro de cada zona, las especies se reparten por fuerza según el nivel de la zona. |
 | **Legendarios tras la Liga** | Los legendarios, míticos, Ultraentes y Pokémon paradoja están en las ranuras más raras de las zonas de nivel alto, pero **no aparecen hasta que se gana la Liga**. Antes de eso, esa ranura saca el Pokémon común de la zona. |
 | **El juego en español** | Diálogos, menús, mensajes de combate, nombres y descripciones de movimientos, objetos, habilidades y tipos, entradas de Pokédex, nombres de zonas y clases de entrenador. Ver el apartado 6. |
+
+### El DexNav
+
+Se abre desde el menú de inicio en cuanto recoges las Poké Ball de Pueblo
+Escaso. Funciona como en Rubí Omega/Zafiro Alfa:
+
+- Lista las especies de la zona en la que estás, así que también sirve para
+  saber qué sale en cada sitio.
+- Al elegir una, aparece su rastro: hay que acercarse **a hurtadillas** (en
+  bicicleta o corriendo se escapa).
+- Cada captura seguida de la misma especie **encadena**. La racha sube las
+  probabilidades de variocolor: **+5 tiradas con 50 de racha y +10 con 100**.
+  Cambiar de mapa reinicia la racha.
+- Con el **nivel de búsqueda** de cada especie (que sube cada vez que la
+  buscas) aparecen además movimientos huevo, habilidades ocultas y objetos
+  equipados, como en el juego original.
+- El **modo detector** también está activo: cada cierto número de pasos puede
+  aparecer un Pokémon oculto en la hierba.
+
+Aparte, **pescar lo mismo de forma seguida** sube la probabilidad de
+variocolor (`I_FISHING_CHAIN`, estilo X/Y).
+
+Ajustes en `include/config/dexnav.h`: duración de la búsqueda, distancia a la
+que se escapan, racha máxima y las probabilidades por nivel de búsqueda.
 
 ### Qué combates usan megaevolución
 
