@@ -190,14 +190,56 @@ TEST("MOD: checkfieldmove usa el modo sin MO")
     EXPECT_EQ(result, 0); // la ranura 0 del equipo corta el árbol
 }
 
+// El nivel marcado sale de la primera medalla que falte, así que para quitar
+// el techo hay que tenerlas todas, no solo la de Campeón.
+static const u16 sModTestCapFlags[] =
+{
+    FLAG_BADGE01_GET, FLAG_BADGE02_GET, FLAG_BADGE03_GET, FLAG_BADGE04_GET,
+    FLAG_BADGE05_GET, FLAG_BADGE06_GET, FLAG_BADGE07_GET, FLAG_BADGE08_GET,
+    FLAG_IS_CHAMPION,
+};
+
+static void ModTestSaveCapFlags(bool32 *saved)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sModTestCapFlags); i++)
+        saved[i] = FlagGet(sModTestCapFlags[i]);
+}
+
+static void ModTestRestoreCapFlags(const bool32 *saved)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sModTestCapFlags); i++)
+    {
+        if (saved[i])
+            FlagSet(sModTestCapFlags[i]);
+        else
+            FlagClear(sModTestCapFlags[i]);
+    }
+}
+
+static void ModTestSetCapFlags(bool32 set)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sModTestCapFlags); i++)
+    {
+        if (set)
+            FlagSet(sModTestCapFlags[i]);
+        else
+            FlagClear(sModTestCapFlags[i]);
+    }
+}
+
 TEST("MOD: en difícil los equipos rivales se refuerzan")
 {
     struct Pokemon mon;
     u32 level, hpIv, speedEv, item;
     u32 savedFlags = gBattleTypeFlags;
+    bool32 savedCap[ARRAY_COUNT(sModTestCapFlags)];
 
     gBattleTypeFlags = 0;
-    ZeroPlayerPartyMons(); // así la nivelación no depende del equipo del jugador
+    ZeroPlayerPartyMons();
+    // Con todas las medallas ya no hay nivel marcado, así que aquí se ve el
+    // +15% +2 entero. El techo tiene su propia prueba.
+    ModTestSaveCapFlags(savedCap);
+    ModTestSetCapFlags(TRUE);
 
     CreateMon(&mon, SPECIES_ZIGZAGOON, 20, 0, OTID_STRUCT_PRESET(0));
     EXPECT_EQ(GetMonData(&mon, MON_DATA_LEVEL), 20);
@@ -212,6 +254,7 @@ TEST("MOD: en difícil los equipos rivales se refuerzan")
 
     ModSetDifficulty(DIFFICULTY_NORMAL);
     gBattleTypeFlags = savedFlags;
+    ModTestRestoreCapFlags(savedCap);
 
     EXPECT_EQ(level, 25);     // 20 + 15% + 2
     EXPECT_EQ(hpIv, MAX_PER_STAT_IVS);
@@ -447,8 +490,13 @@ TEST("MOD: la Piedra eterna impide que un rival evolucione")
 TEST("MOD: en difícil el nivel subido también cuenta para evolucionar")
 {
     // Un rival de nivel 16 juega en difícil a 16 + 15% + 2 = 20, así que un
-    // Zigzagoon (evoluciona en el 20) sale ya como Linoone.
+    // Zigzagoon (evoluciona en el 20) sale ya como Linoone. Hace falta tener
+    // sitio por debajo del nivel marcado: con la Liga ganada no hay techo.
     struct TrainerMon entry = { .species = SPECIES_ZIGZAGOON, .lvl = 16 };
+    bool32 savedCap[ARRAY_COUNT(sModTestCapFlags)];
+
+    ModTestSaveCapFlags(savedCap);
+    ModTestSetCapFlags(TRUE);
 
     ModSetDifficulty(DIFFICULTY_NORMAL);
     EXPECT_EQ(ModAdjustedTrainerLevel(16), 16);
@@ -459,6 +507,58 @@ TEST("MOD: en difícil el nivel subido también cuenta para evolucionar")
     EXPECT_EQ(entry.species, SPECIES_LINOONE);
 
     ModSetDifficulty(DIFFICULTY_NORMAL);
+    ModTestRestoreCapFlags(savedCap);
+}
+
+TEST("MOD: en difícil los entrenadores no pasan del nivel marcado")
+{
+    bool32 savedCap[ARRAY_COUNT(sModTestCapFlags)];
+
+    ModTestSaveCapFlags(savedCap);
+    ModTestSetCapFlags(FALSE);
+    ModSetDifficulty(DIFFICULTY_HARD);
+
+    // Sin medallas el nivel marcado es 15.
+    EXPECT_EQ(GetCurrentLevelCap(), 15);
+    EXPECT_EQ(ModAdjustedTrainerLevel(8), 11);   // 8 + 15% + 2, por debajo del techo
+    EXPECT_EQ(ModAdjustedTrainerLevel(13), 15);  // 13 -> 16, recortado al techo
+    EXPECT_EQ(ModAdjustedTrainerLevel(30), 15);  // por alto que vaya, no lo pasa
+
+    // Con la primera medalla sube a 19.
+    FlagSet(FLAG_BADGE01_GET);
+    EXPECT_EQ(GetCurrentLevelCap(), 19);
+    EXPECT_EQ(ModAdjustedTrainerLevel(30), 19);
+
+    // En normal no hay techo ninguno.
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    EXPECT_EQ(ModAdjustedTrainerLevel(30), 30);
+
+    ModTestRestoreCapFlags(savedCap);
+}
+
+TEST("MOD: en difícil no se gana experiencia al llegar al nivel marcado")
+{
+    bool32 savedCap[ARRAY_COUNT(sModTestCapFlags)];
+
+    ModTestSaveCapFlags(savedCap);
+    ModTestSetCapFlags(FALSE);
+    ModSetDifficulty(DIFFICULTY_HARD);
+
+    EXPECT_EQ(GetCurrentLevelCap(), 15);
+    EXPECT_EQ(GetSoftLevelCapExpValue(14, 1000), 1000); // por debajo, normal
+    EXPECT_EQ(GetSoftLevelCapExpValue(15, 1000), 0);    // en el tope, ni un punto
+    EXPECT_EQ(GetSoftLevelCapExpValue(20, 1000), 0);
+
+    // Con la medalla, el tope sube y se vuelve a ganar experiencia.
+    FlagSet(FLAG_BADGE01_GET);
+    EXPECT_EQ(GetSoftLevelCapExpValue(15, 1000), 1000);
+
+    // En normal nunca se corta.
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    FlagClear(FLAG_BADGE01_GET);
+    EXPECT_EQ(GetSoftLevelCapExpValue(15, 1000), 1000);
+
+    ModTestRestoreCapFlags(savedCap);
 }
 
 TEST("MOD: el Shedinja de Nincada se deja para el final del combate")

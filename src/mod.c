@@ -176,27 +176,6 @@ u32 ModFindFieldMoveUser(enum FieldMove fieldMove, enum Species *speciesOut)
 // ----------------------------------------------------------------------------
 //  Equipos de los entrenadores
 // ----------------------------------------------------------------------------
-u32 ModGetPlayerMaxLevel(void)
-{
-    u32 maxLevel = 0;
-
-    for (u32 i = 0; i < PARTY_SIZE; i++)
-    {
-        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
-
-        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
-            continue;
-        if (GetMonData(mon, MON_DATA_IS_EGG))
-            continue;
-
-        u32 level = GetMonData(mon, MON_DATA_LEVEL);
-        if (level > maxLevel)
-            maxLevel = level;
-    }
-
-    return maxLevel;
-}
-
 static void ModSetMonLevel(struct Pokemon *mon, u32 newLevel)
 {
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
@@ -282,12 +261,15 @@ u32 ModAdjustedTrainerLevel(u32 level)
     {
         u32 newLevel = level + ((level * MOD_HARD_LEVEL_BONUS_PERCENT) / 100) + MOD_HARD_LEVEL_BONUS_FLAT;
 
-        if (MOD_HARD_MATCH_PLAYER_LEVEL)
+        if (MOD_HARD_LEVEL_CAP && MOD_HARD_CAP_TRAINER_LEVEL)
         {
-            u32 playerLevel = ModGetPlayerMaxLevel();
+            // El nivel marcado de cada medalla es el techo de los dos lados:
+            // ni tu equipo lo pasa ni los entrenadores salen por encima. Los
+            // líderes, que ya iban al tope, se quedan justo ahí.
+            u32 cap = GetCurrentLevelCap();
 
-            if (playerLevel > newLevel)
-                newLevel = playerLevel;
+            if (newLevel > cap)
+                newLevel = cap;
         }
 
         return newLevel > MAX_LEVEL ? MAX_LEVEL : newLevel;

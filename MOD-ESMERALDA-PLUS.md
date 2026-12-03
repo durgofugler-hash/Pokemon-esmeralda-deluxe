@@ -14,7 +14,7 @@ Todo lo que añade el mod se enciende y se apaga desde un único archivo:
 
 | Lo que pediste | Cómo está hecho |
 |---|---|
-| **Más dificultad** | Tres niveles (FÁCIL / NORMAL / DIFÍCIL). En difícil: rivales con más nivel, IVs perfectos, EVs repartidos y objeto equipado; IA competitiva; equipos hechos a mano para los 8 líderes, el Alto Mando, el Campeón y Steven; tope de nivel por medallas con desobediencia; prohibido curarse en combate; los entrenadores no se pueden esquivar. |
+| **Más dificultad** | Tres niveles (FÁCIL / NORMAL / DIFÍCIL). En difícil: rivales con más nivel, IVs perfectos, EVs repartidos y objeto equipado; IA competitiva; equipos hechos a mano para los 8 líderes, el Alto Mando, el Campeón y Steven; **nivel marcado por medallas** que ni tú ni los entrenadores podéis pasar; prohibido curarse en combate; los entrenadores no se pueden esquivar. |
 | **Todos los Pokémon hasta la 9.ª generación** | Las 1070 especies (gen 1-9, incluidas las formas regionales) están repartidas por las tablas de encuentros de Hoenn, ordenadas por fuerza según el nivel de cada zona. Cada especie sale en 1 a 6 ranuras; legendarios, míticos, Ultraentes y paradoja solo en las zonas de nivel más alto y en las ranuras más raras. Para localizar una especie concreta, la pantalla ÁREA de la Pokédex sigue funcionando y dice en qué zonas vive. |
 | **Opción que sustituye el usar las MO** | Modo "MOV. SIN MO": con solo tener la medalla, cualquier Pokémon del equipo puede Cortar, Surf, Fuerza, Destello, Golpe Roca, Vuelo, Buceo y Cascada sin aprender el movimiento. Se activa o desactiva en el menú del mod. |
 | **Quitar las MO de mis Pokémon** | Las MO se pueden olvidar como cualquier otro movimiento (`P_CAN_FORGET_HIDDEN_MOVE`). |
@@ -199,11 +199,12 @@ algún sitio.
 **NORMAL** — la aventura original, sin cambios en los rivales.
 
 **DIFÍCIL**
-- Todos los entrenadores: +15 % de nivel +2, y nunca por debajo de tu Pokémon de mayor nivel (no te puedes sobrenivelar para evitar el reto).
+- Todos los entrenadores: +15 % de nivel +2, **sin pasar nunca del nivel marcado** de esa medalla. Su nivel está fijado de antemano: no depende de cómo lleves tú el equipo.
 - IVs a 31, EVs repartidos (252 en su mejor ataque, 252 en Velocidad, 4 en PS) y Baya Zidra a quien no lleve objeto (desde nivel 20).
 - IA competitiva: predicción de cambios y de movimientos, cambios inteligentes, omnisciencia, control de PP.
 - Líderes, Alto Mando, Campeón y Steven: equipos de **seis** Pokémon hechos a mano, con movimientos, objetos, naturalezas y EVs elegidos (y megaevolución disponible).
-- Tope de nivel por medallas (15/19/24/29/31/33/42/46/58): por encima del tope se gana mucha menos experiencia y **los Pokémon desobedecen**.
+- **Nivel marcado por medallas** (15/19/24/29/31/33/42/46/58): al llegar a ese nivel, tu equipo **deja de ganar experiencia** hasta que consigas la siguiente medalla. El mismo número es el techo de los entrenadores, así que cada líder se pelea al tope y tú llegas a él.
+- Un Pokémon capturado por encima del nivel marcado (o traído de otra partida) **desobedece**.
 - El jugador **no puede usar pociones, revivires ni curas de estado** dentro del combate (los objetos de subida de estadísticas sí).
 - Los entrenadores vigilan en las cuatro direcciones con un alcance mínimo de 4 casillas, y los que en el juego original había que ir a hablarles ahora también te retan al verte.
 
@@ -408,8 +409,12 @@ empieza por `MOD:`, así que `grep -rn "MOD:" src include` los lista todos:
   sin MO vale cualquiera.
 - Los legendarios que salen en la hierba **no son únicos**: se pueden capturar
   varias veces. Si no te gusta, regenera los encuentros con `--no-legendaries`.
-- En difícil, la nivelación de los rivales usa tu Pokémon de mayor nivel, así
-  que criar un Pokémon muy alto sube a todos los entrenadores.
+- En difícil, al llegar al nivel marcado **no se gana ni un punto de
+  experiencia**: ni combatiendo, ni con el reparto, ni con caramelos. Si todo
+  el equipo está en el tope, los combates dejan de dar nivel hasta la
+  siguiente medalla. Es a propósito; los números están en
+  `GetCurrentLevelCap()`, en `src/caps.c`.
+- La guardería tampoco sube por encima del nivel marcado.
 - Los equipos hechos a mano del modo difícil **no** reciben el escalado
   automático: su nivel es el que pone `tools/mod/add_hard_parties.py`.
 - La batería de pruebas de la expansion (`make check`) se compila con las

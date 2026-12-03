@@ -19,14 +19,14 @@
 // Efectos del modo DIFÍCIL
 #define MOD_HARD_LEVEL_BONUS_PERCENT    15    // % de nivel extra para los Pokémon de los entrenadores
 #define MOD_HARD_LEVEL_BONUS_FLAT       2     // Niveles extra fijos que se suman después del %
-#define MOD_HARD_MATCH_PLAYER_LEVEL     TRUE  // Los entrenadores nunca van por debajo de tu Pokémon de mayor nivel
+#define MOD_HARD_CAP_TRAINER_LEVEL      TRUE  // Los entrenadores tampoco pasan del nivel marcado de esa medalla
 #define MOD_HARD_PERFECT_IVS            TRUE  // IVs 31 para los Pokémon de los entrenadores
 #define MOD_HARD_AUTO_EVS               TRUE  // EVs repartidos (252 en su mejor ataque, 252 velocidad, 4 PS)
 #define MOD_HARD_GIVE_HELD_ITEM         TRUE  // Objeto equipado a los Pokémon rivales que no llevan nada
 #define MOD_HARD_HELD_ITEM_MIN_LEVEL    20    // Nivel mínimo para recibir ese objeto
 #define MOD_HARD_SMART_AI               TRUE  // IA competitiva (predicción, cambios inteligentes, omnisciencia)
 #define MOD_HARD_NO_HEAL_ITEMS          TRUE  // Prohíbe pociones/revivir/curas de estado DEL JUGADOR en combate
-#define MOD_HARD_LEVEL_CAP              TRUE  // Tope de nivel por medallas + EXP reducida al pasarse
+#define MOD_HARD_LEVEL_CAP              TRUE  // Nivel marcado por medallas: tu equipo no lo pasa hasta la siguiente
 #define MOD_HARD_CAP_DISOBEDIENCE       TRUE  // Los Pokémon por encima del tope desobedecen
 #define MOD_HARD_FORCED_TRAINERS        TRUE  // Los entrenadores te ven en todas las direcciones y no se esquivan
 #define MOD_HARD_FORCED_TRAINER_RANGE   4     // Alcance mínimo de visión (en casillas) en modo difícil

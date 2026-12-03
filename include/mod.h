@@ -28,7 +28,6 @@ u32 ModFindFieldMoveUser(enum FieldMove fieldMove, enum Species *speciesOut);
 // --- Entrenadores / dificultad en combate ---
 struct Trainer;
 
-u32 ModGetPlayerMaxLevel(void);
 void ModUpgradeTrainerParty(struct Pokemon *party, u32 count, const struct Trainer *trainer);
 u64 ModAdjustAiFlags(u64 flags);
 bool32 ModIsBattleItemAllowed(enum Item itemId);
