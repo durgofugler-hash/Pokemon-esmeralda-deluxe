@@ -31,6 +31,14 @@
 #undef MOD_FREE_MEGA_UNLIMITED
 #define MOD_FREE_MEGA_UNLIMITED          FALSE
 
+// MOD: la batería de la expansion comprueba qué especie exacta sale de cada
+// grupo de entrenador de prueba (Aron, Bulbasaur, Wynaut...). Con los rivales
+// ya evolucionados saldrían Lairon, Ivysaur o Wobbuffet y 5 de esas pruebas
+// fallarían por diseño, así que el enganche se compila apagado; la añadida
+// tiene sus propias pruebas en test/mod.c, que llaman a ModEvolveTrainerMon.
+#undef MOD_TRAINER_AUTO_EVOLVE
+#define MOD_TRAINER_AUTO_EVOLVE          FALSE
+
 #undef P_PRIMAL_REVERSIONS
 #define P_PRIMAL_REVERSIONS              TRUE
 #undef P_ULTRA_BURST_FORMS

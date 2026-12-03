@@ -2268,7 +2268,9 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
         // del aprendizaje de la forma evolucionada.
         struct TrainerMon partyEntry = trainer->party[monIndex];
 
+#if MOD_TRAINER_AUTO_EVOLVE
         ModEvolveTrainerMon(&partyEntry);
+#endif
         GenerateMonFromTrainerMon(&party[i], &partyEntry, trainerGen);
     }
     Free(trainerGen);

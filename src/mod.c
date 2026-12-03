@@ -307,7 +307,6 @@ u32 ModAdjustedTrainerLevel(u32 level)
 // nivel. Se trabaja sobre una copia, no sobre los datos de la ROM.
 void ModEvolveTrainerMon(struct TrainerMon *entry)
 {
-#if MOD_TRAINER_AUTO_EVOLVE
     u32 level;
 
     if (entry->species == SPECIES_NONE)
@@ -319,7 +318,6 @@ void ModEvolveTrainerMon(struct TrainerMon *entry)
 
     level = ModAdjustedTrainerLevel(entry->lvl);
     entry->species = ModFullyEvolvedForLevel(entry->species, level);
-#endif
 }
 
 // ¿Puede este Pokémon evolucionar aquí y ahora, en mitad del combate?
