@@ -36,10 +36,17 @@ u32 ModGetObedienceLevelCap(void);
 bool32 ModIsLevelOverCap(u32 level);
 u32 ModScaleExpGain(u32 expValue);
 
+// --- Encuentros salvajes ---
+struct WildPokemon;
+bool32 ModIsPostGameSpecies(enum Species species);
+u32 ModGatePostGameWildMon(const struct WildPokemon *table, u32 index, u32 slots);
+
 // --- Megaevolución libre ---
 enum Item ModGetFreeMegaStone(enum Species species, enum Item heldItem);
 
 // --- Scripts ---
 void Script_ModGiveBothBikes(void);
+void Script_ModGiveExpShare(void);
+void Script_ModGiveEarlyPokeBalls(void);
 
 #endif // GUARD_MOD_H

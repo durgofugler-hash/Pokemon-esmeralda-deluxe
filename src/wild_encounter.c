@@ -23,6 +23,7 @@
 #include "script.h"
 #include "tv.h"
 #include "wild_encounter.h"
+#include "mod.h"
 #include "battle_debug.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -558,6 +559,12 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
         break;
     }
 
+    // MOD: los legendarios de las tablas esperan a que se gane la Liga.
+    wildMonIndex = ModGatePostGameWildMon(wildMonInfo->wildPokemon, wildMonIndex,
+                                          area == WILD_AREA_LAND ? NUM_LAND_MONS_ENCOUNTER_SLOTS
+                                        : area == WILD_AREA_WATER ? NUM_WATER_MONS_ENCOUNTER_SLOTS
+                                        : NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS);
+
     level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, area);
     if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
         return FALSE;
@@ -571,7 +578,11 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
 static u16 GenerateFishingWildMon(const struct WildPokemonInfo *wildMonInfo, u8 rod)
 {
     u8 wildMonIndex = ChooseWildMonIndex_Fishing(rod);
-    enum Species wildMonSpecies = wildMonInfo->wildPokemon[wildMonIndex].species;
+    enum Species wildMonSpecies;
+
+    // MOD: los legendarios de las tablas esperan a que se gane la Liga.
+    wildMonIndex = ModGatePostGameWildMon(wildMonInfo->wildPokemon, wildMonIndex, NUM_FISHING_MONS_ENCOUNTER_SLOTS);
+    wildMonSpecies = wildMonInfo->wildPokemon[wildMonIndex].species;
     u8 level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, WILD_AREA_FISHING);
 
     UpdateChainFishingStreak();

@@ -36,7 +36,19 @@ ModScript_SetHard:
 
 ModScript_DifficultyChosen:
 	msgbox ModText_ModTips, MSGBOX_DEFAULT
+	callnative Script_ModGiveExpShare, requests_effects=1
+	goto_if_eq VAR_RESULT, FALSE, ModScript_DifficultyDone
+	msgbox ModText_ExpShare, MSGBOX_DEFAULT
+ModScript_DifficultyDone:
 	closemessage
+	return
+
+@ --- Poké Ball al llegar al segundo pueblo ---------------------------------
+ModScript_GiveEarlyPokeBalls::
+	callnative Script_ModGiveEarlyPokeBalls, requests_effects=1
+	goto_if_eq VAR_RESULT, FALSE, ModScript_EarlyPokeBallsDone
+	msgbox ModText_EarlyPokeBalls, MSGBOX_DEFAULT
+ModScript_EarlyPokeBallsDone:
 	return
 
 @ --- Las dos bicis -------------------------------------------------------
@@ -90,6 +102,18 @@ ModText_ModTips:
 	.string "En combate: L explica el ataque\n"
 	.string "y R lanza la última POKé BALL\l"
 	.string "(R + cruceta para cambiarla).$"
+
+ModText_ExpShare:
+	.string "En la mochila llevas REPARTIR EXP.\p"
+	.string "Mientras lo tengas encendido, todo tu\n"
+	.string "equipo gana experiencia, luche o no.\p"
+	.string "Para apagarlo o encenderlo, úsalo\n"
+	.string "desde los objetos clave.$"
+
+ModText_EarlyPokeBalls:
+	.string "¡Ah, y toma esto para el camino!\p"
+	.string "¡Con estas POKé BALL ya puedes\n"
+	.string "capturar POKéMON!$"
 
 ModText_BothBikes:
 	.string "¡Ja, ja! ¡Tú me caes bien!\p"

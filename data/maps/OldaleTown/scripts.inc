@@ -74,6 +74,7 @@ OldaleTown_EventScript_ExplainPokemonMart::
 	giveitem ITEM_POTION
 	goto_if_eq VAR_RESULT, FALSE, OldaleTown_EventScript_BagIsFull
 	msgbox OldaleTown_Text_PotionExplanation, MSGBOX_DEFAULT
+	call ModScript_GiveEarlyPokeBalls @ MOD: Poké Ball al llegar al segundo pueblo
 	setflag FLAG_RECEIVED_POTION_OLDALE
 	fadedefaultbgm
 	release

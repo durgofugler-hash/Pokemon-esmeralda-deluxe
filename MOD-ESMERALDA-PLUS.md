@@ -24,7 +24,29 @@ Todo lo que añade el mod se enciende y se apaga desde un único archivo:
 | **El primer Pokémon del equipo me sigue** | Seguidor estilo HGSS (`OW_FOLLOWERS_ENABLED`), con su propia Poké Ball. Se puede apagar en el menú del mod. |
 | **Botón que explique el ataque en combate** | **L** sobre un movimiento abre su descripción (`B_MOVE_DESCRIPTION_BUTTON`). |
 | **Botón que seleccione directamente las Poké Ball** | **R** lanza la última Poké Ball usada; **R + cruceta** cambia de bola sin abrir la mochila (`B_LAST_USED_BALL`). |
+| **Repartir experiencia** | Todo el equipo gana experiencia, luche o no. Llevas el objeto clave REPARTIR EXP. desde el principio y se usa para encenderlo y apagarlo. |
+| **Capturar desde el segundo pueblo** | El dependiente de la tienda de Pueblo Escaso te da 10 Poké Ball junto con la poción, así que puedes capturar sin esperar al viaje de vuelta al laboratorio. |
+| **Encuentros naturales** | Cada zona tiene sus tipos: bichos y plantas en el bosque, Roca y Tierra en las cuevas, Fuego en el Camino Ardiente, Fantasma en el Monte Pírico, Agua al surfear y pescar... Dentro de cada zona, las especies se reparten por fuerza según el nivel de la zona. |
+| **Legendarios tras la Liga** | Los legendarios, míticos, Ultraentes y Pokémon paradoja están en las ranuras más raras de las zonas de nivel alto, pero **no aparecen hasta que se gana la Liga**. Antes de eso, esa ranura saca el Pokémon común de la zona. |
 | **El juego en español** | Diálogos, menús, mensajes de combate, nombres y descripciones de movimientos, objetos, habilidades y tipos, entradas de Pokédex, nombres de zonas y clases de entrenador. Ver el apartado 6. |
+
+### Cómo están repartidos los Pokémon
+
+`tools/mod/generate_wild_encounters.py` reparte las 1070 especies con dos
+criterios a la vez:
+
+- **Natural**: cada clase de zona admite unos tipos (bosque, cueva, volcán,
+  monte Fantasma, torre del cielo, central eléctrica, barco, desierto, agua...).
+  Los Pokémon de tipo Agua solo salen surfeando y pescando.
+- **Por nivel**: dentro de cada zona, las especies se ordenan por suma de
+  estadísticas base y se reparten según el nivel medio de la zona, de modo que
+  las rutas iniciales tienen Pokémon débiles y las zonas finales los fuertes.
+  Las ranuras más raras de cada tabla se quedan con lo más fuerte.
+
+Las ranuras raras de las zonas de nivel alto guardan los 124 legendarios,
+míticos, Ultraentes y paradoja, que el juego no deja aparecer hasta ganar la
+Liga. Ninguna especie se repite dentro de la misma tabla y las 1070 salen en
+algún sitio.
 
 ### Qué hace exactamente cada nivel de dificultad
 

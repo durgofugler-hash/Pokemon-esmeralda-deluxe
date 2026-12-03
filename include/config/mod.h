@@ -66,7 +66,25 @@
 #define MOD_BIKE_INSTANT_SWAP           TRUE  // Usar la otra bici mientras montas cambia de bici (no te bajas)
 
 // ----------------------------------------------------------------------------
-//  5. IDIOMA
+//  5. REPARTO DE EXPERIENCIA, CAPTURA TEMPRANA Y LEGENDARIOS TRAS LA LIGA
+// ----------------------------------------------------------------------------
+// Todo el equipo gana experiencia, participe o no en el combate. Se controla
+// con el objeto clave "Repartir Exp." (se usa para encenderlo y apagarlo) y
+// viene encendido desde el principio.
+#define MOD_EXP_SHARE_ALL_PARTY         TRUE
+
+// Poké Ball al llegar al segundo pueblo, para poder capturar sin esperar al
+// viaje de vuelta al laboratorio.
+#define MOD_EARLY_POKE_BALLS            TRUE
+#define MOD_EARLY_POKE_BALLS_COUNT      10
+#define MOD_FLAG_EARLY_BALLS_GIVEN      FLAG_UNUSED_0x91D // recuerda que ya se entregaron
+
+// Los Pokémon legendarios, míticos, Ultraentes y paradoja que están en las
+// tablas de encuentros no aparecen hasta haberse pasado la Liga.
+#define MOD_POSTGAME_LEGENDARY_ENCOUNTERS TRUE
+
+// ----------------------------------------------------------------------------
+//  6. IDIOMA
 //     El juego se compila en español. Los textos que vienen con los dos
 //     idiomas se escriben así:
 //

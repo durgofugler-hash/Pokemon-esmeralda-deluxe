@@ -10,6 +10,7 @@
 #include "mod.h"
 #include "party_menu.h"
 #include "pokemon.h"
+#include "battle_util.h"
 #include "wild_encounter.h"
 #include "test/test.h"
 #include "test/overworld_script.h"
@@ -286,6 +287,68 @@ TEST("MOD: la megaevolución libre encuentra la Megapiedra de la especie")
     EXPECT_EQ(ModGetFreeMegaStone(SPECIES_ZIGZAGOON, ITEM_LIFE_ORB), ITEM_LIFE_ORB);
 }
 #endif
+
+TEST("MOD: los legendarios no salen en salvaje hasta ganar la Liga")
+{
+    static const struct WildPokemon sTable[] =
+    {
+        { 5, 5, SPECIES_ZIGZAGOON },
+        { 5, 5, SPECIES_POOCHYENA },
+        { 5, 5, SPECIES_MEWTWO },
+    };
+    u32 antes, despues, normal;
+    bool32 eraCampeon = FlagGet(FLAG_IS_CHAMPION);
+
+    ASSUME(ModIsPostGameSpecies(SPECIES_MEWTWO));
+    ASSUME(!ModIsPostGameSpecies(SPECIES_ZIGZAGOON));
+
+    FlagClear(FLAG_IS_CHAMPION);
+    antes = ModGatePostGameWildMon(sTable, 2, ARRAY_COUNT(sTable));
+    normal = ModGatePostGameWildMon(sTable, 1, ARRAY_COUNT(sTable));
+
+    FlagSet(FLAG_IS_CHAMPION);
+    despues = ModGatePostGameWildMon(sTable, 2, ARRAY_COUNT(sTable));
+
+    if (!eraCampeon)
+        FlagClear(FLAG_IS_CHAMPION);
+
+    EXPECT_EQ(antes, 0);    // sin la Liga sale el Pokémon normal
+    EXPECT_EQ(normal, 1);   // y lo que no es legendario no se toca
+    EXPECT_EQ(despues, 2);  // con la Liga ganada, sale el legendario
+}
+
+TEST("MOD: se reparte la experiencia desde el principio")
+{
+    while (CheckBagHasItem(ITEM_EXP_SHARE, 1))
+        RemoveBagItem(ITEM_EXP_SHARE, 1);
+    FlagClear(I_EXP_SHARE_FLAG);
+
+    Script_ModGiveExpShare();
+
+    EXPECT(CheckBagHasItem(ITEM_EXP_SHARE, 1));
+    EXPECT(FlagGet(I_EXP_SHARE_FLAG));
+    EXPECT(IsGen6ExpShareEnabled());
+}
+
+TEST("MOD: hay Poké Ball al llegar al segundo pueblo")
+{
+    u32 antes, despues;
+
+    FlagClear(MOD_FLAG_EARLY_BALLS_GIVEN);
+    while (CheckBagHasItem(ITEM_POKE_BALL, 1))
+        RemoveBagItem(ITEM_POKE_BALL, 1);
+
+    Script_ModGiveEarlyPokeBalls();
+    antes = gSpecialVar_Result;
+    EXPECT(CheckBagHasItem(ITEM_POKE_BALL, MOD_EARLY_POKE_BALLS_COUNT));
+
+    // La segunda vez no regala más.
+    Script_ModGiveEarlyPokeBalls();
+    despues = gSpecialVar_Result;
+
+    EXPECT_EQ(antes, TRUE);
+    EXPECT_EQ(despues, FALSE);
+}
 
 TEST("MOD: los encuentros salvajes de Hoenn tienen Pokémon de todas las generaciones")
 {

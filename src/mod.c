@@ -9,6 +9,7 @@
 #include "item.h"
 #include "party_menu.h"
 #include "pokemon.h"
+#include "wild_encounter.h"
 #include "script.h"
 #include "constants/battle.h"
 #include "constants/battle_ai.h"
@@ -364,6 +365,37 @@ u32 ModScaleExpGain(u32 expValue)
 }
 
 // ----------------------------------------------------------------------------
+//  Encuentros salvajes: los legendarios esperan a la Liga
+// ----------------------------------------------------------------------------
+bool32 ModIsPostGameSpecies(enum Species species)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[species];
+
+    return info->isSubLegendary || info->isRestrictedLegendary || info->isMythical
+        || info->isUltraBeast || info->isParadox;
+}
+
+// Si la ranura que ha salido tiene un legendario y aún no se ha ganado la Liga,
+// aparece el Pokémon de la ranura más común que no lo sea.
+u32 ModGatePostGameWildMon(const struct WildPokemon *table, u32 index, u32 slots)
+{
+#if MOD_POSTGAME_LEGENDARY_ENCOUNTERS
+    if (FlagGet(FLAG_IS_CHAMPION))
+        return index;
+    if (!ModIsPostGameSpecies(table[index].species))
+        return index;
+
+    for (u32 i = 0; i < slots; i++)
+    {
+        if (!ModIsPostGameSpecies(table[i].species))
+            return i;
+    }
+#endif
+
+    return index;
+}
+
+// ----------------------------------------------------------------------------
 //  Megaevolución libre
 // ----------------------------------------------------------------------------
 // Devuelve la Megapiedra que le corresponde a la especie, de modo que el
@@ -398,6 +430,43 @@ enum Item ModGetFreeMegaStone(enum Species species, enum Item heldItem)
 // ----------------------------------------------------------------------------
 //  Comandos de script
 // ----------------------------------------------------------------------------
+// Entrega el objeto que reparte la experiencia y lo deja encendido. El jugador
+// puede apagarlo y volver a encenderlo usándolo desde la mochila.
+void Script_ModGiveExpShare(void)
+{
+    Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
+
+#if MOD_EXP_SHARE_ALL_PARTY
+    if (!CheckBagHasItem(ITEM_EXP_SHARE, 1))
+        AddBagItem(ITEM_EXP_SHARE, 1);
+
+    FlagSet(I_EXP_SHARE_FLAG);
+    gSpecialVar_Result = TRUE;
+#else
+    gSpecialVar_Result = FALSE;
+#endif
+}
+
+// Poké Ball al llegar al segundo pueblo, para poder capturar sin esperar al
+// viaje de vuelta al laboratorio. Solo la primera vez.
+void Script_ModGiveEarlyPokeBalls(void)
+{
+    Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
+
+    gSpecialVar_Result = FALSE;
+
+#if MOD_EARLY_POKE_BALLS
+    if (FlagGet(MOD_FLAG_EARLY_BALLS_GIVEN))
+        return;
+
+    if (AddBagItem(ITEM_POKE_BALL, MOD_EARLY_POKE_BALLS_COUNT))
+    {
+        FlagSet(MOD_FLAG_EARLY_BALLS_GIVEN);
+        gSpecialVar_Result = TRUE;
+    }
+#endif
+}
+
 // Entrega las dos bicicletas de golpe (Rydel, en Pueblo Malvalona).
 // gSpecialVar_Result queda en FALSE si no caben en la mochila.
 void Script_ModGiveBothBikes(void)
