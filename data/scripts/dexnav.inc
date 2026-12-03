@@ -34,7 +34,7 @@ sText_NotFoundNearby:
 
 sText_TryMovingSlower:
 	.string "¡El Pokémon escapó!\n"
-	.string "Intenta moverte más despacio.$"
+	.string "Acércate despacio sin soltar A.$"
 
 sText_PokemonGotAway:
 	.string "¡El Pokémon escapó!$"
@@ -44,4 +44,4 @@ sText_LostSignal:
 	.string "¡Se perdió la señal!$"
 
 sText_TooDark:
-	.string "Es demasido oscuro para\nbuscar un Pokémon!$"
+	.string "¡Es demasiado oscuro para\nbuscar un Pokémon!$"

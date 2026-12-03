@@ -43,7 +43,9 @@ Si usas VBA, que sea **VBA-M**.
 | Pantalla de OPCIONES | SELECT | Abre el menú del mod |
 | Combate | L | Explica el movimiento seleccionado |
 | Combate | R | Abre directamente la lista de Poké Balls |
-| Mapa | R (con la Poké Radar del DexNav) | Busca Pokémon ocultos y encadena encuentros |
+| Menú de inicio | — | DEXNAV: elige la especie de la zona que quieres buscar |
+| Mapa | R | Repite la última búsqueda del DexNav |
+| Mapa, buscando con el DexNav | **Mantener A al andar** | Caminas despacio, a hurtadillas. Obligatorio a 2 casillas o menos del Pokémon |
 | Menú de Pokémon | — | «Olvidar» funciona también con las MO |
 
 ## Guardado rápido y acelerador

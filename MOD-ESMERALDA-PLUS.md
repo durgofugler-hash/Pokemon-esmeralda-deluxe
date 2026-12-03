@@ -39,8 +39,16 @@ Escaso. Funciona como en Rubí Omega/Zafiro Alfa:
 
 - Lista las especies de la zona en la que estás, así que también sirve para
   saber qué sale en cada sitio.
-- Al elegir una, aparece su rastro: hay que acercarse **a hurtadillas** (en
-  bicicleta o corriendo se escapa).
+- Al elegir una, aparece su rastro y hay que acercarse **a hurtadillas**:
+  camina **sin soltar A**, que es lo que hace que el personaje ande despacio
+  mientras la búsqueda está activa (en la Esmeralda la B ya es correr, así que
+  el paso sigiloso de Rubí Omega/Zafiro Alfa va en A).
+  - A **4 casillas o menos** no se puede correr ni ir en bici: el Pokémon huye.
+  - A **2 casillas o menos** hay que ir despacio **obligatoriamente**; si das un
+    paso normal, se escapa.
+  - Surfeando es igual: mantén A para avanzar despacio.
+  - Se pueden dar vueltas: lo único que cuenta es la distancia y los 15 segundos
+    de margen (`DEXNAV_TIMEOUT`).
 - Cada captura seguida de la misma especie **encadena**. La racha sube las
   probabilidades de variocolor: **+5 tiradas con 50 de racha y +10 con 100**.
   Cambiar de mapa reinicia la racha.
