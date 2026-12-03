@@ -323,6 +323,20 @@ Sale `pokeemerald.gba` en la raíz. También funciona con devkitARM
 (`export DEVKITARM=/opt/devkitpro/devkitARM`), que es lo que recomienda la
 expansion.
 
+La compilación rellena la ROM hasta los 32 MB que admite el GBA, pero el juego
+solo usa unos 26. Ese relleno no molesta en PC y sí en los emuladores retro
+(los núcleos tipo gpSP cargan la ROM entera en memoria), así que conviene
+recortarlo antes de copiarla a una consolita:
+
+```bash
+python3 tools/mod/trim_rom.py pokeemerald.gba PokemonEsmeraldaDeluxe-ES.gba
+```
+
+El script comprueba el checksum de la cabecera y que sigan dentro las cadenas
+`FLASH1M_V103` y `SIIRTC_V001`, que son las que los emuladores rastrean para
+activar el guardado de 128 KB y el reloj. Los detalles de cada emulador están
+en [EMULADOR.md](EMULADOR.md).
+
 Para volver a generar los datos que produce el mod:
 
 ```bash
