@@ -12,6 +12,7 @@
 #include "pokemon.h"
 #include "battle_util.h"
 #include "wild_encounter.h"
+#include "test/battle.h"
 #include "test/test.h"
 #include "test/overworld_script.h"
 #include "constants/battle_ai.h"
@@ -348,6 +349,19 @@ TEST("MOD: hay Poké Ball al llegar al segundo pueblo")
 
     EXPECT_EQ(antes, TRUE);
     EXPECT_EQ(despues, FALSE);
+}
+
+AI_SINGLE_BATTLE_TEST("MOD: el as de un combate importante megaevoluciona solo")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_GYARADOS) { Item(ITEM_GYARADOSITE); }
+    } WHEN {
+        TURN { EXPECT_MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, opponent);
+        MESSAGE("The opposing Gyarados has Mega Evolved into Mega Gyarados!");
+    }
 }
 
 TEST("MOD: los encuentros salvajes de Hoenn tienen Pokémon de todas las generaciones")

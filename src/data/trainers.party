@@ -608,7 +608,7 @@ Crobat
 Level: 41
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
-Sharpedo
+Sharpedo @ Sharpedonite
 Level: 43
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
@@ -4629,7 +4629,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Strength
 - Facade
 
-Absol @ Sitrus Berry
+Absol @ Absolite
 Level: 49
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Aerial Ace
@@ -4656,7 +4656,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Curse
 - Protect
 
-Banette
+Banette @ Banettite
 Level: 49
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Shadow Ball
@@ -4707,7 +4707,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Hail
 - Ice Ball
 
-Glalie
+Glalie @ Glalitite
 Level: 50
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Light Screen
@@ -4782,7 +4782,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Dragon Breath
 - Earthquake
 
-Salamence @ Sitrus Berry
+Salamence @ Salamencite
 Level: 55
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flamethrower
@@ -4892,7 +4892,7 @@ IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Thunder Wave
 - Sonic Boom
 
-Manectric @ Sitrus Berry
+Manectric @ Manectite
 Level: 24
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Quick Attack
@@ -4926,7 +4926,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Light Screen
 - Sunny Day
 
-Camerupt
+Camerupt @ Cameruptite
 Level: 26
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Overheat
@@ -5026,7 +5026,7 @@ IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Steel Wing
 - Aerial Ace
 
-Altaria @ Oran Berry
+Altaria @ Altarianite
 Level: 33
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
@@ -6285,7 +6285,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Amnesia
 - Hyper Beam
 
-Gyarados
+Gyarados @ Gyaradosite
 Level: 56
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Dance
@@ -9496,7 +9496,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Tri Attack
 - Screech
 
-Gardevoir
+Gardevoir @ Gardevoirite
 Level: 45
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Double Team
@@ -11021,7 +11021,7 @@ Crobat
 Level: 38
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
-Camerupt
+Camerupt @ Cameruptite
 Level: 39
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
@@ -11043,7 +11043,7 @@ Zubat
 Level: 24
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
-Camerupt
+Camerupt @ Cameruptite
 Level: 25
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
@@ -12090,7 +12090,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Tri Attack
 - Screech
 
-Gardevoir
+Gardevoir @ Gardevoirite
 Level: 48
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Double Team
@@ -12140,7 +12140,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Tri Attack
 - Screech
 
-Gardevoir
+Gardevoir @ Gardevoirite
 Level: 51
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Double Team
@@ -12190,7 +12190,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Tri Attack
 - Screech
 
-Gardevoir
+Gardevoir @ Gardevoirite
 Level: 54
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Double Team
@@ -12240,7 +12240,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Tri Attack
 - Screech
 
-Gardevoir
+Gardevoir @ Gardevoirite
 Level: 57
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Double Team
@@ -13547,7 +13547,7 @@ Crobat
 Level: 43
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
-Camerupt
+Camerupt @ Cameruptite
 Level: 44
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
@@ -15909,7 +15909,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Aerial Ace
 - Slash
 
-Metagross @ Sitrus Berry
+Metagross @ Metagrossite
 Level: 78
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
@@ -16983,7 +16983,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_BULK_UP
 - MOVE_KNOCK_OFF
 
-SPECIES_MEDITITE @ ITEM_EVIOLITE
+SPECIES_MEDICHAM @ Medichamite
 Level: 18
 Ability: ABILITY_PURE_POWER
 Nature: NATURE_JOLLY
@@ -17104,7 +17104,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_THUNDER_WAVE
 - MOVE_SUPERSONIC
 
-SPECIES_MANECTRIC @ ITEM_SITRUS_BERRY
+SPECIES_MANECTRIC @ Manectite
 Level: 25
 Ability: ABILITY_LIGHTNING_ROD
 Nature: NATURE_TIMID
@@ -17170,7 +17170,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AGILITY
 - MOVE_BOUNCE
 
-SPECIES_HOUNDOOM @ ITEM_LIFE_ORB
+SPECIES_HOUNDOOM @ Houndoominite
 Level: 29
 Ability: ABILITY_FLASH_FIRE
 Nature: NATURE_TIMID
@@ -17203,7 +17203,7 @@ Difficulty: Hard
 Items: Full Restore / Full Restore
 AI: Smart Trainer / Prediction
 
-SPECIES_KANGASKHAN @ ITEM_SITRUS_BERRY
+SPECIES_KANGASKHAN @ Kangaskhanite
 Level: 30
 Ability: ABILITY_SCRAPPY
 Nature: NATURE_ADAMANT
@@ -17335,7 +17335,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SPIKES
 - MOVE_ROOST
 
-SPECIES_ALTARIA @ ITEM_SITRUS_BERRY
+SPECIES_ALTARIA @ Altarianite
 Level: 36
 Ability: ABILITY_NATURAL_CURE
 Nature: NATURE_MODEST
@@ -17379,7 +17379,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_CONFUSE_RAY
 - MOVE_LIGHT_SCREEN
 
-SPECIES_GARDEVOIR @ ITEM_LIFE_ORB
+SPECIES_GARDEVOIR @ Gardevoirite
 Level: 43
 Ability: ABILITY_TRACE
 Nature: NATURE_MODEST
@@ -17478,7 +17478,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_ICE_BEAM
 - MOVE_RECOVER
 
-SPECIES_GYARADOS @ ITEM_SITRUS_BERRY
+SPECIES_GYARADOS @ Gyaradosite
 Level: 48
 Ability: ABILITY_INTIMIDATE
 Nature: NATURE_ADAMANT
@@ -17567,7 +17567,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_NIGHT_SLASH
 - MOVE_ROOST
 
-SPECIES_ABSOL @ ITEM_EXPERT_BELT
+SPECIES_ABSOL @ Absolite
 Level: 54
 Ability: ABILITY_SUPER_LUCK
 Nature: NATURE_JOLLY
@@ -17634,7 +17634,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_NASTY_PLOT
 - MOVE_CONFUSE_RAY
 
-SPECIES_GENGAR @ ITEM_FOCUS_SASH
+SPECIES_GENGAR @ Gengarite
 Level: 54
 Ability: ABILITY_CURSED_BODY
 Nature: NATURE_TIMID
@@ -17668,7 +17668,7 @@ Difficulty: Hard
 Items: Full Restore / Full Restore / Full Restore / Full Restore
 AI: Smart Trainer / Prediction / Risky
 
-SPECIES_GLALIE @ ITEM_FOCUS_SASH
+SPECIES_GLALIE @ Glalitite
 Level: 53
 Ability: ABILITY_ICE_BODY
 Nature: NATURE_ADAMANT
@@ -17746,7 +17746,7 @@ Difficulty: Hard
 Items: Full Restore / Full Restore / Full Restore / Full Restore
 AI: Smart Trainer / Prediction / Risky
 
-SPECIES_ALTARIA @ ITEM_SITRUS_BERRY
+SPECIES_ALTARIA @ ITEM_ALTARIANITE
 Level: 54
 Ability: ABILITY_NATURAL_CURE
 Nature: NATURE_ADAMANT
@@ -17801,7 +17801,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAGON_DANCE
 - MOVE_FIRE_PUNCH
 
-SPECIES_SALAMENCE @ ITEM_LIFE_ORB
+SPECIES_SALAMENCE @ Salamencite
 Level: 57
 Ability: ABILITY_INTIMIDATE
 Nature: NATURE_JOLLY
@@ -17857,7 +17857,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_ICE_FANG
 - MOVE_PROTECT
 
-SPECIES_GYARADOS @ ITEM_SITRUS_BERRY
+SPECIES_GYARADOS @ Gyaradosite
 Level: 58
 Ability: ABILITY_INTIMIDATE
 Nature: NATURE_ADAMANT
@@ -17956,7 +17956,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 - MOVE_AUTOTOMIZE
 
-SPECIES_METAGROSS @ ITEM_LIFE_ORB
+SPECIES_METAGROSS @ Metagrossite
 Level: 63
 Ability: ABILITY_CLEAR_BODY
 Nature: NATURE_ADAMANT

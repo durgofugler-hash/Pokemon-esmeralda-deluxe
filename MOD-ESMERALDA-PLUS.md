@@ -24,11 +24,45 @@ Todo lo que añade el mod se enciende y se apaga desde un único archivo:
 | **El primer Pokémon del equipo me sigue** | Seguidor estilo HGSS (`OW_FOLLOWERS_ENABLED`), con su propia Poké Ball. Se puede apagar en el menú del mod. |
 | **Botón que explique el ataque en combate** | **L** sobre un movimiento abre su descripción (`B_MOVE_DESCRIPTION_BUTTON`). |
 | **Botón que seleccione directamente las Poké Ball** | **R** lanza la última Poké Ball usada; **R + cruceta** cambia de bola sin abrir la mochila (`B_LAST_USED_BALL`). |
+| **Combates con megaevolución** | Los combates señalados tienen un as con su Megapiedra y megaevoluciona él solo: 31 equipos entre líderes, Alto Mando, Campeón, Steven, Wally y los jefes de los Equipos Aqua y Magma. |
 | **Repartir experiencia** | Todo el equipo gana experiencia, luche o no. Llevas el objeto clave REPARTIR EXP. desde el principio y se usa para encenderlo y apagarlo. |
 | **Capturar desde el segundo pueblo** | El dependiente de la tienda de Pueblo Escaso te da 10 Poké Ball junto con la poción, así que puedes capturar sin esperar al viaje de vuelta al laboratorio. |
 | **Encuentros naturales** | Cada zona tiene sus tipos: bichos y plantas en el bosque, Roca y Tierra en las cuevas, Fuego en el Camino Ardiente, Fantasma en el Monte Pírico, Agua al surfear y pescar... Dentro de cada zona, las especies se reparten por fuerza según el nivel de la zona. |
 | **Legendarios tras la Liga** | Los legendarios, míticos, Ultraentes y Pokémon paradoja están en las ranuras más raras de las zonas de nivel alto, pero **no aparecen hasta que se gana la Liga**. Antes de eso, esa ranura saca el Pokémon común de la zona. |
 | **El juego en español** | Diálogos, menús, mensajes de combate, nombres y descripciones de movimientos, objetos, habilidades y tipos, entradas de Pokédex, nombres de zonas y clases de entrenador. Ver el apartado 6. |
+
+### Qué combates usan megaevolución
+
+Cada uno de estos entrenadores lleva un as con su Megapiedra equipada, así que
+megaevoluciona por su cuenta en mitad del combate:
+
+| Combate | As |
+|---|---|
+| Marcial (difícil) | Medicham |
+| Erico | Manectric |
+| Candela | Camerupt (difícil: Houndoom) |
+| Normán (difícil) | Kangaskhan |
+| Alana | Altaria |
+| Vito y Leti (difícil) | Gardevoir |
+| Galán (difícil) | Gyarados |
+| Sixto | Absol |
+| Fátima | Banette (difícil: Gengar) |
+| Nívea | Glalie |
+| Dracón | Salamence |
+| Plubio | Gyarados |
+| Máximo | Metagross |
+| Wally (Calle Victoria) | Gardevoir |
+| Aquiles (Aqua) | Sharpedo |
+| Magno (Magma) | Camerupt |
+
+El primer gimnasio se queda sin mega a propósito, para no convertir el primer
+combate del juego en una pelea contra un Pokémon de forma final. Y como el mod
+permite megaevolucionar sin piedra, cualquier otro entrenador con un Pokémon
+que tenga Mega también puede hacerlo; darle la piedra al as solo hace que esos
+combates sean seguros y comprobables.
+
+`tools/mod/add_mega_bosses.py` reparte las piedras. **Se ejecuta después** de
+`add_hard_parties.py`, porque ese regenera los equipos de modo difícil.
 
 ### Cómo están repartidos los Pokémon
 
@@ -234,6 +268,7 @@ Se guardan con la partida, igual que la velocidad de texto.
 | `data/scripts/mod.inc` | Pregunta de dificultad al empezar, textos, scripts de las bicis |
 | `tools/mod/generate_wild_encounters.py` | Generador de las tablas de encuentros |
 | `tools/mod/add_hard_parties.py` | Generador de los equipos de modo difícil |
+| `tools/mod/add_mega_bosses.py` | Reparte las Megapiedras a los ases de los combates importantes |
 | `tools/mod/translate_es.py` | Trasplante de diálogos y textos de interfaz al español |
 | `tools/mod/translate_es_data.py` | Trasplante de nombres, Pokédex y mensajes de combate (con los dos idiomas) |
 | `tools/mod/check_es_text_fits.py` | Mide si el texto español cabe en cada ventana |
