@@ -29,6 +29,7 @@ Todo lo que añade el mod se enciende y se apaga desde un único archivo:
 | **Repartir experiencia** | Todo el equipo gana experiencia, luche o no. Llevas el objeto clave REPARTIR EXP. desde el principio y se usa para encenderlo y apagarlo. |
 | **Capturar desde el segundo pueblo** | El dependiente de la tienda de Pueblo Escaso te da 10 Poké Ball junto con la poción, así que puedes capturar sin esperar al viaje de vuelta al laboratorio. |
 | **Encuentros naturales** | Cada zona tiene sus tipos: bichos y plantas en el bosque, Roca y Tierra en las cuevas, Fuego en el Camino Ardiente, Fantasma en el Monte Pírico, Agua al surfear y pescar... Dentro de cada zona, las especies se reparten por fuerza según el nivel de la zona. |
+| **Nada fuera de su nivel** | Ninguna especie sale por debajo del nivel al que evoluciona ni por encima del tope de estadísticas base de ese nivel. Las evoluciones finales que no caben en ninguna ruta se consiguen evolucionando. |
 | **Legendarios tras la Liga** | Los legendarios, míticos, Ultraentes y Pokémon paradoja están en las ranuras más raras de las zonas de nivel alto, pero **no aparecen hasta que se gana la Liga**. Antes de eso, esa ranura saca el Pokémon común de la zona. |
 | **El juego en español** | Diálogos, menús, mensajes de combate, nombres y descripciones de movimientos, objetos, habilidades y tipos, entradas de Pokédex, nombres de zonas y clases de entrenador. Ver el apartado 6. |
 
@@ -63,6 +64,40 @@ variocolor (`I_FISHING_CHAIN`, estilo X/Y).
 
 Ajustes en `include/config/dexnav.h`: duración de la búsqueda, distancia a la
 que se escapan, racha máxima y las probabilidades por nivel de búsqueda.
+
+### Cómo se reparten los Pokémon salvajes
+
+Las tablas las genera `tools/mod/generate_wild_encounters.py` con tres reglas:
+
+1. **Por zona.** Cada clase de sitio admite unos tipos: Bicho y Planta en el
+   bosque, Roca, Tierra y Acero en las cuevas, Fuego en el volcán, Fantasma en
+   el Monte Pírico, Agua solo al surfear y pescar.
+2. **Por fuerza.** Dentro de la zona, las especies se ordenan por suma de
+   estadísticas base y se reparten según el nivel de cada ranura.
+3. **Tope por ranura.** Y por encima de todo, una especie solo entra en una
+   ranura si:
+   - ya existe a ese nivel: nadie aparece antes del nivel al que evoluciona
+     (Beedrill no antes del 10, Metagross no antes del 45, Aegislash no antes
+     del 47), y
+   - no pasa del tope de estadísticas base de ese nivel: 300 en el nivel 1,
+     400 en el 10, 470 en el 20, 530 en el 30, 600 en el 40 y sin tope a
+     partir del 45. Los puntos salen de lo que pone la Esmeralda original en
+     cada sitio (Zigzagoon de 240 en el nivel 2, Plusle de 405 en el 12,
+     Golbat de 455 en el 26).
+
+Con eso, de las 1070 especies hay unas 1000 que salen en estado salvaje en
+algún sitio; las **64 restantes son evoluciones finales** (Dragonite, Tyranitar,
+Garchomp, Slaking, Aegislash, Machamp...) que no caben en ninguna ruta sin
+romper la curva, así que se consiguen evolucionando a su preevolución, que sí
+sale. El script comprueba al final que no queda ninguna especie imposible de
+conseguir y se niega a escribir las tablas si alguna se sale de su nivel.
+
+Los legendarios, míticos, Ultraentes y paradoja no pasan por el tope porque ya
+están bloqueados hasta ganar la Liga.
+
+La prueba `MOD: ningún Pokémon salvaje se sale del nivel de su zona`
+(`make check TESTS="MOD"`) vuelve a comprobar las dos reglas sobre las tablas
+ya compiladas.
 
 ### Qué combates usan megaevolución
 

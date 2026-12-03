@@ -427,6 +427,128 @@ TEST("MOD: los encuentros salvajes de Hoenn tienen Pokémon de todas las generac
 
     Free(seen);
 
-    EXPECT_GE(distinct, 1000); // las 1070 especies reparten por Hoenn
+    // Las que no caben en ninguna ranura sin romper la curva de nivel (unas 60,
+    // casi todas evoluciones finales) se consiguen evolucionando.
+    EXPECT_GE(distinct, 950);
     EXPECT_GE(gen9, 50);       // y entre ellas hay Pokémon de novena generación
+}
+
+// Tope de estadísticas base por nivel. Es la misma tabla que usa
+// tools/mod/generate_wild_encounters.py, sacada de lo que la Esmeralda
+// original pone en cada sitio: Zigzagoon (240) en el nivel 2, Plusle (405)
+// en el 12, Golbat (455) en el 26, Pinsir (500) en el 27...
+static u32 ModTestBstCap(u32 level)
+{
+    static const u16 points[][2] =
+    {
+        {1, 300}, {5, 330}, {10, 400}, {15, 440}, {20, 470},
+        {25, 500}, {30, 530}, {35, 560}, {40, 600}, {45, 1000},
+    };
+
+    if (level <= points[0][0])
+        return points[0][1];
+
+    for (u32 i = 0; i + 1 < ARRAY_COUNT(points); i++)
+    {
+        u32 l0 = points[i][0], c0 = points[i][1];
+        u32 l1 = points[i + 1][0], c1 = points[i + 1][1];
+
+        if (level <= l1)
+            return c0 + ((c1 - c0) * (level - l0)) / (l1 - l0);
+    }
+
+    return points[ARRAY_COUNT(points) - 1][1];
+}
+
+static u32 ModTestBaseStatTotal(enum Species species)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[species];
+
+    return info->baseHP + info->baseAttack + info->baseDefense
+         + info->baseSpeed + info->baseSpAttack + info->baseSpDefense;
+}
+
+TEST("MOD: ningún Pokémon salvaje se sale del nivel de su zona")
+{
+    u32 tooStrong = 0, tooEarly = 0;
+    // Nivel al que cada especie sale de su preevolución directa, 0 si no
+    // evoluciona por nivel. Así un Beedrill no puede salir antes del 10.
+    u8 *evoLevel = AllocZeroed(NUM_SPECIES);
+
+    for (u32 species = 1; species < NUM_SPECIES; species++)
+    {
+        const struct Evolution *evolutions;
+
+        if (!IsSpeciesEnabled(species))
+            continue;
+
+        evolutions = GetSpeciesEvolutions(species);
+        if (evolutions == NULL)
+            continue;
+
+        for (u32 j = 0; evolutions[j].method != EVOLUTIONS_END; j++)
+        {
+            enum Species target = evolutions[j].targetSpecies;
+
+            if (evolutions[j].method != EVO_LEVEL || evolutions[j].param == 0)
+                continue;
+            if (target == SPECIES_NONE || target >= NUM_SPECIES || !IsSpeciesEnabled(target))
+                continue;
+            // Si hay varias formas de llegar a ella, manda la más fácil.
+            if (evoLevel[target] == 0 || evolutions[j].param < evoLevel[target])
+                evoLevel[target] = evolutions[j].param;
+        }
+    }
+
+    for (u32 i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
+    {
+        const struct WildEncounterTypes *types = &gWildMonHeaders[i].encounterTypes[0];
+        const struct WildPokemonInfo *tables[4] =
+        {
+            types->landMonsInfo, types->waterMonsInfo, types->rockSmashMonsInfo, types->fishingMonsInfo,
+        };
+        static const u32 counts[4] = { LAND_SLOTS, WATER_SLOTS, ROCK_SLOTS, FISH_SLOTS };
+
+        for (u32 t = 0; t < ARRAY_COUNT(tables); t++)
+        {
+            if (tables[t] == NULL || tables[t]->wildPokemon == NULL)
+                continue;
+
+            for (u32 slot = 0; slot < counts[t]; slot++)
+            {
+                const struct WildPokemon *mon = &tables[t]->wildPokemon[slot];
+                enum Species species = mon->species;
+                u32 cap, bst;
+
+                if (species == SPECIES_NONE || species >= NUM_SPECIES)
+                    continue;
+                // Los legendarios y compañía no aparecen hasta ganar la Liga,
+                // así que su nivel de ranura da igual.
+                if (ModIsPostGameSpecies(species))
+                    continue;
+
+                cap = ModTestBstCap(mon->minLevel);
+                bst = ModTestBaseStatTotal(species);
+                if (bst > cap)
+                {
+                    if (tooStrong < 5)
+                        Test_MgbaPrintf("especie %d a nivel %d: %d de base, tope %d",
+                                        species, mon->minLevel, bst, cap);
+                    tooStrong++;
+                }
+                if (evoLevel[species] != 0 && mon->minLevel < evoLevel[species])
+                {
+                    if (tooEarly < 5)
+                        Test_MgbaPrintf("especie %d a nivel %d: evoluciona en el %d",
+                                        species, mon->minLevel, evoLevel[species]);
+                    tooEarly++;
+                }
+            }
+        }
+    }
+
+    Free(evoLevel);
+
+    EXPECT_EQ(tooStrong, 0);
+    EXPECT_EQ(tooEarly, 0);
 }
