@@ -389,6 +389,151 @@ AI_SINGLE_BATTLE_TEST("MOD: el as de un combate importante megaevoluciona solo")
     }
 }
 
+TEST("MOD: una especie solo evoluciona cuando tiene el nivel")
+{
+    // Poochyena evoluciona en el 18.
+    EXPECT_EQ(ModNextLevelEvolution(SPECIES_POOCHYENA, 17), SPECIES_NONE);
+    EXPECT_EQ(ModNextLevelEvolution(SPECIES_POOCHYENA, 18), SPECIES_MIGHTYENA);
+    EXPECT_EQ(ModNextLevelEvolution(SPECIES_POOCHYENA, 45), SPECIES_MIGHTYENA);
+    // Mightyena ya no evoluciona más.
+    EXPECT_EQ(ModNextLevelEvolution(SPECIES_MIGHTYENA, 100), SPECIES_NONE);
+}
+
+TEST("MOD: la cadena entera se recorre de una vez")
+{
+    // Larvitar -> Pupitar (30) -> Tyranitar (55).
+    EXPECT_EQ(ModFullyEvolvedForLevel(SPECIES_LARVITAR, 29), SPECIES_LARVITAR);
+    EXPECT_EQ(ModFullyEvolvedForLevel(SPECIES_LARVITAR, 40), SPECIES_PUPITAR);
+    EXPECT_EQ(ModFullyEvolvedForLevel(SPECIES_LARVITAR, 60), SPECIES_TYRANITAR);
+}
+
+TEST("MOD: las evoluciones con condiciones se dejan en paz")
+{
+    // Combee solo evoluciona si es hembra: no se toca.
+    EXPECT_EQ(ModNextLevelEvolution(SPECIES_COMBEE, 50), SPECIES_NONE);
+    // Machoke evoluciona por intercambio, no por nivel.
+    EXPECT_EQ(ModNextLevelEvolution(SPECIES_MACHOKE, 100), SPECIES_NONE);
+}
+
+TEST("MOD: los Pokémon rivales salen con la forma que les toca")
+{
+    struct TrainerMon entry = { .species = SPECIES_POOCHYENA, .lvl = 32 };
+
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    ModEvolveTrainerMon(&entry);
+    EXPECT_EQ(entry.species, SPECIES_MIGHTYENA);
+
+    // Con el nivel justo por debajo se queda como está.
+    entry.species = SPECIES_POOCHYENA;
+    entry.lvl = 17;
+    ModEvolveTrainerMon(&entry);
+    EXPECT_EQ(entry.species, SPECIES_POOCHYENA);
+}
+
+TEST("MOD: la Piedra eterna impide que un rival evolucione")
+{
+    struct TrainerMon entry =
+    {
+        .species = SPECIES_LARVITAR,
+        .lvl = 60,
+        .heldItem = ITEM_EVERSTONE,
+    };
+
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    ModEvolveTrainerMon(&entry);
+    EXPECT_EQ(entry.species, SPECIES_LARVITAR);
+}
+
+TEST("MOD: en difícil el nivel subido también cuenta para evolucionar")
+{
+    // Un rival de nivel 16 juega en difícil a 16 + 15% + 2 = 20, así que un
+    // Zigzagoon (evoluciona en el 20) sale ya como Linoone.
+    struct TrainerMon entry = { .species = SPECIES_ZIGZAGOON, .lvl = 16 };
+
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+    EXPECT_EQ(ModAdjustedTrainerLevel(16), 16);
+
+    ModSetDifficulty(DIFFICULTY_HARD);
+    EXPECT_EQ(ModAdjustedTrainerLevel(16), 20);
+    ModEvolveTrainerMon(&entry);
+    EXPECT_EQ(entry.species, SPECIES_LINOONE);
+
+    ModSetDifficulty(DIFFICULTY_NORMAL);
+}
+
+TEST("MOD: el Shedinja de Nincada se deja para el final del combate")
+{
+    struct Pokemon *mon = AllocZeroed(sizeof(struct Pokemon));
+    enum Species target = SPECIES_NONE;
+
+    // Nincada tiene dos evoluciones a nivel 20, una de ellas con condiciones
+    // (el Shedinja), así que en combate no se toca.
+    CreateMon(mon, SPECIES_NINCADA, 25, 0, OTID_STRUCT_PRESET(0));
+    EXPECT(!ModCanEvolveInBattle(mon, &target));
+
+    // Poochyena sí: una sola evolución, por nivel y sin condiciones.
+    CreateMon(mon, SPECIES_POOCHYENA, 25, 0, OTID_STRUCT_PRESET(0));
+    EXPECT(ModCanEvolveInBattle(mon, &target));
+    EXPECT_EQ(target, SPECIES_MIGHTYENA);
+
+    // Con Piedra Eterna, tampoco.
+    u16 everstone = ITEM_EVERSTONE;
+    SetMonData(mon, MON_DATA_HELD_ITEM, &everstone);
+    EXPECT(!ModCanEvolveInBattle(mon, &target));
+
+    Free(mon);
+}
+
+WILD_BATTLE_TEST("MOD: tu Pokémon evoluciona en pleno combate al subir de nivel")
+{
+    GIVEN {
+        PLAYER(SPECIES_POOCHYENA) { Level(17); }
+        OPPONENT(SPECIES_CHANSEY) { Level(40); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_TACKLE); }
+    } SCENE {
+        MESSAGE("The wild Chansey fainted!");
+        EXPERIENCE_BAR(player);
+        MESSAGE("What? Poochyena is evolving!");
+        MESSAGE("Congratulations! Your Poochyena evolved into Mightyena!");
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_MIGHTYENA);
+    }
+}
+
+WILD_BATTLE_TEST("MOD: la Piedra eterna impide evolucionar en combate")
+{
+    GIVEN {
+        PLAYER(SPECIES_POOCHYENA) { Level(17); Item(ITEM_EVERSTONE); }
+        OPPONENT(SPECIES_CHANSEY) { Level(40); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_TACKLE); }
+    } SCENE {
+        EXPERIENCE_BAR(player);
+        NOT MESSAGE("What? Poochyena is evolving!");
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_POOCHYENA);
+    }
+}
+
+WILD_BATTLE_TEST("MOD: el que sube de nivel desde el banquillo espera al final del combate")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Level(40); }
+        PLAYER(SPECIES_POOCHYENA) { Level(17); }
+        OPPONENT(SPECIES_CHANSEY) { Level(40); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_TACKLE); }
+    } SCENE {
+        EXPERIENCE_BAR(player);
+        NOT MESSAGE("What? Poochyena is evolving!");
+    } THEN {
+        // Sigue siendo Poochyena: el combate no lo evoluciona, lo hace la
+        // pantalla de evolución de siempre al terminar.
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPECIES), SPECIES_POOCHYENA);
+    }
+}
+
 TEST("MOD: los encuentros salvajes de Hoenn tienen Pokémon de todas las generaciones")
 {
     u32 distinct = 0, gen9 = 0;

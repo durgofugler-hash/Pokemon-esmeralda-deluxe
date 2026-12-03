@@ -47,6 +47,7 @@ Si usas VBA, que sea **VBA-M**.
 | Mapa | R | Repite la última búsqueda del DexNav |
 | Mapa, buscando con el DexNav | **Mantener A al andar** | Caminas despacio, a hurtadillas. Obligatorio a 2 casillas o menos del Pokémon |
 | Menú de Pokémon | — | «Olvidar» funciona también con las MO |
+| Combate | — | Tus Pokémon evolucionan ahí mismo al subir de nivel; con la Piedra eterna equipada, no |
 
 ## Guardado rápido y acelerador
 

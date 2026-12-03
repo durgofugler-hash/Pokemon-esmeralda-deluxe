@@ -84,7 +84,22 @@
 #define MOD_POSTGAME_LEGENDARY_ENCOUNTERS TRUE
 
 // ----------------------------------------------------------------------------
-//  6. IDIOMA
+//  6. EVOLUCIONES
+// ----------------------------------------------------------------------------
+// Los Pokémon de los entrenadores salen con la forma que les corresponde por
+// nivel: un Poochyena de nivel 32 es un Mightyena. Solo se aplican las
+// evoluciones por nivel (ni piedras, ni intercambios, ni amistad) y se respeta
+// a quien lleve la Piedra eterna, que existe precisamente para no evolucionar.
+#define MOD_TRAINER_AUTO_EVOLVE         TRUE
+
+// Tus Pokémon evolucionan en pleno combate, en cuanto suben al nivel que toca,
+// sin esperar a que termine. Solo evoluciona el que está en el campo; los que
+// suben de nivel desde el banquillo evolucionan al acabar el combate, como
+// siempre. La Piedra eterna sigue valiendo para impedirlo.
+#define MOD_BATTLE_EVOLUTION            TRUE
+
+// ----------------------------------------------------------------------------
+//  7. IDIOMA
 //     El juego se compila en español. Los textos que vienen con los dos
 //     idiomas se escriben así:
 //

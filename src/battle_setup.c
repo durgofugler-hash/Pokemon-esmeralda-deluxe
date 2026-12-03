@@ -2263,7 +2263,13 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     for (i = 0; i < monsCount; i++)
     {
         u32 monIndex = monIndices[i];
-        GenerateMonFromTrainerMon(&party[i], &trainer->party[monIndex], trainerGen);
+        // MOD: copia editable para dejarlo con la forma que le toca por nivel.
+        // Hay que hacerlo antes de crearlo, para que los movimientos salgan
+        // del aprendizaje de la forma evolucionada.
+        struct TrainerMon partyEntry = trainer->party[monIndex];
+
+        ModEvolveTrainerMon(&partyEntry);
+        GenerateMonFromTrainerMon(&party[i], &partyEntry, trainerGen);
     }
     Free(trainerGen);
 

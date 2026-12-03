@@ -8249,6 +8249,58 @@ void BS_SetLastUsedAbility(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+// MOD: evolución en pleno combate.
+//
+// Se llama desde BattleScript_LevelUp, justo después de la caja de subida de
+// nivel. Si el que acaba de subir está en el campo y le toca evolucionar, se
+// le cambia la especie aquí y se salta al guion que lo cuenta y lo redibuja.
+// Los que suben de nivel desde el banquillo no se tocan: evolucionan al
+// terminar el combate, como siempre.
+void BS_ModTryBattleEvolution(void)
+{
+    NATIVE_ARGS();
+
+    gBattlescriptCurrInstr = cmd->nextInstr;
+
+#if MOD_BATTLE_EVOLUTION
+    enum PartySlot partyId = gBattleStruct->expGetterMonId;
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][partyId];
+    enum BattlerId battler = GetBattlerFromPlayerPartyId(partyId);
+    enum Species target = SPECIES_NONE;
+    enum Species current;
+    enum Ability oldAbility;
+
+    if (battler == MAX_BATTLERS_COUNT)
+        return;
+    if (gBattleMons[battler].hp == 0)
+        return;
+    // Transformado, megaevolucionado, dinamaxizado...: ya tiene otra forma.
+    if (gBattleMons[battler].volatiles.transformed)
+        return;
+    if (GetActiveGimmick(battler) != GIMMICK_NONE)
+        return;
+    if (!ModCanEvolveInBattle(mon, &target))
+        return;
+
+    current = GetMonData(mon, MON_DATA_SPECIES);
+    oldAbility = gBattleMons[battler].ability;
+
+    PREPARE_SPECIES_BUFFER(gBattleTextBuff1, current);
+    PREPARE_SPECIES_BUFFER(gBattleTextBuff2, target);
+
+    SetMonData(mon, MON_DATA_SPECIES, &target);
+    gBattleMons[battler].species = target;
+    RecalcBattlerStats(battler, mon, FALSE);
+    UpdateTruantToggleForAbilityChange(battler, oldAbility);
+
+    // Ya ha evolucionado: que no se vuelva a intentar al acabar el combate.
+    gLeveledUpInBattle &= ~(1u << partyId);
+
+    gBattleScripting.battler = battler;
+    BattleScriptCall(BattleScript_ModEvolution);
+#endif
+}
+
 void BS_HandleFormChange(void)
 {
     NATIVE_ARGS(u8 battler, u8 caseId, bool8 bufferSpeciesName);

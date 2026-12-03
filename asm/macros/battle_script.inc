@@ -1408,6 +1408,11 @@
 	callnative BS_SetLastUsedAbility
 	.endm
 
+	@ MOD: evoluciona en pleno combate al que acaba de subir de nivel
+	.macro modtrybattleevolution
+	callnative BS_ModTryBattleEvolution
+	.endm
+
 	.macro handleformchange battler:req, caseId:req, bufferSpeciesName=TRUE
 	callnative BS_HandleFormChange
 	.byte \battler

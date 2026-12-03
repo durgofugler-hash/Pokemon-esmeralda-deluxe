@@ -29,6 +29,8 @@ Todo lo que añade el mod se enciende y se apaga desde un único archivo:
 | **Repartir experiencia** | Todo el equipo gana experiencia, luche o no. Llevas el objeto clave REPARTIR EXP. desde el principio y se usa para encenderlo y apagarlo. |
 | **Capturar desde el segundo pueblo** | El dependiente de la tienda de Pueblo Escaso te da 10 Poké Ball junto con la poción, así que puedes capturar sin esperar al viaje de vuelta al laboratorio. |
 | **Encuentros naturales** | Cada zona tiene sus tipos: bichos y plantas en el bosque, Roca y Tierra en las cuevas, Fuego en el Camino Ardiente, Fantasma en el Monte Pírico, Agua al surfear y pescar... Dentro de cada zona, las especies se reparten por fuerza según el nivel de la zona. |
+| **Rivales ya evolucionados** | Si el Pokémon de un entrenador tiene nivel de sobra para su evolución, sale ya evolucionado, y con los movimientos de su forma evolucionada. |
+| **Evolucionar en pleno combate** | Tus Pokémon evolucionan en mitad del combate, nada más subir al nivel que toca, sin esperar a que termine. |
 | **Nada fuera de su nivel** | Ninguna especie sale por debajo del nivel al que evoluciona ni por encima del tope de estadísticas base de ese nivel. Las evoluciones finales que no caben en ninguna ruta se consiguen evolucionando. |
 | **Legendarios tras la Liga** | Los legendarios, míticos, Ultraentes y Pokémon paradoja están en las ranuras más raras de las zonas de nivel alto, pero **no aparecen hasta que se gana la Liga**. Antes de eso, esa ranura saca el Pokémon común de la zona. |
 | **El juego en español** | Diálogos, menús, mensajes de combate, nombres y descripciones de movimientos, objetos, habilidades y tipos, entradas de Pokédex, nombres de zonas y clases de entrenador. Ver el apartado 6. |
@@ -64,6 +66,43 @@ variocolor (`I_FISHING_CHAIN`, estilo X/Y).
 
 Ajustes en `include/config/dexnav.h`: duración de la búsqueda, distancia a la
 que se escapan, racha máxima y las probabilidades por nivel de búsqueda.
+
+### Evoluciones
+
+**Los rivales salen evolucionados.** Antes de crear el equipo de un entrenador
+se mira, Pokémon por Pokémon, si el nivel da para su evolución, y si da, sale
+ya evolucionado: un Poochyena de nivel 32 es un Mightyena. Como el cambio se
+hace antes de generarlo, los movimientos salen del aprendizaje de la forma
+evolucionada, no de la antigua.
+
+- Solo cuentan las **evoluciones por nivel**. Ni piedras, ni intercambios, ni
+  amistad, ni las que llevan condiciones de género, hora o estadísticas
+  (Combee, Tyrogue, Eevee...): esas se quedan como están.
+- La cadena se recorre entera: un Larvitar de nivel 60 sale de Tyranitar.
+- En **difícil cuenta el nivel ya subido**, que es el que va a tener de verdad.
+  Un Zigzagoon de nivel 16 juega a nivel 20 y sale como Linoone.
+- Quien lleva **Piedra eterna** no evoluciona: ese objeto está precisamente
+  para eso, y los equipos del modo difícil lo usan a propósito en 14 Pokémon
+  (Larvitar con Piedra eterna, Lileep...).
+
+**Tus Pokémon evolucionan en pleno combate.** En cuanto uno sube al nivel de su
+evolución, evoluciona ahí mismo: sale el mensaje, la animación y sigue
+luchando con su nueva forma, estadísticas y habilidad. Detalles:
+
+- Solo evoluciona **el que está en el campo**. Los que suben de nivel desde el
+  banquillo (que con el reparto de experiencia son todos) evolucionan al
+  terminar el combate, como siempre.
+- Las evoluciones con condiciones se dejan para el final del combate, que es
+  donde el juego sabe resolverlas. El caso claro es **Nincada**: su Shedinja
+  necesita hueco en el equipo y una Poké Ball, así que esa evolución sigue
+  haciéndose fuera del combate.
+- La **Piedra eterna** sigue funcionando: si no quieres que evolucione, pónsela.
+- No evoluciona si está transformado, megaevolucionado o dinamaxizado.
+- Los movimientos que aprende al subir de nivel son ya los de la forma nueva,
+  porque la evolución se resuelve antes de preguntar por el movimiento.
+
+Se puede apagar cada cosa por separado en `include/config/mod.h`
+(`MOD_TRAINER_AUTO_EVOLVE` y `MOD_BATTLE_EVOLUTION`).
 
 ### Cómo se reparten los Pokémon salvajes
 

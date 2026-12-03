@@ -36,6 +36,15 @@ u32 ModGetObedienceLevelCap(void);
 bool32 ModIsLevelOverCap(u32 level);
 u32 ModScaleExpGain(u32 expValue);
 
+// --- Evoluciones ---
+struct TrainerMon;
+
+enum Species ModNextLevelEvolution(enum Species species, u32 level);
+enum Species ModFullyEvolvedForLevel(enum Species species, u32 level);
+u32 ModAdjustedTrainerLevel(u32 level);
+void ModEvolveTrainerMon(struct TrainerMon *entry);
+bool32 ModCanEvolveInBattle(struct Pokemon *mon, enum Species *targetOut);
+
 // --- Encuentros salvajes ---
 struct WildPokemon;
 bool32 ModIsPostGameSpecies(enum Species species);

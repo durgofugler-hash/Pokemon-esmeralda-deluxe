@@ -212,6 +212,155 @@ static void ModSetMonLevel(struct Pokemon *mon, u32 newLevel)
     SetMonData(mon, MON_DATA_HP, &maxHp);
 }
 
+// ----------------------------------------------------------------------------
+//  Evoluciones
+// ----------------------------------------------------------------------------
+// Siguiente evolución POR NIVEL de una especie, si el nivel ya da para ella.
+//
+// Solo valen las entradas EVO_LEVEL con nivel propio y sin condiciones. Las
+// que llevan CONDITIONS() se dejan fuera a propósito: son las de género, hora,
+// objeto equipado o estadísticas (Combee, Tyrogue, Nincada con su Shedinja...)
+// y aplicarlas a ciegas daría evoluciones que el juego no permitiría.
+enum Species ModNextLevelEvolution(enum Species species, u32 level)
+{
+    const struct Evolution *evolutions;
+    enum Species best = SPECIES_NONE;
+    u32 bestLevel = 0;
+
+    if (species == SPECIES_NONE || species >= NUM_SPECIES || !IsSpeciesEnabled(species))
+        return SPECIES_NONE;
+
+    evolutions = GetSpeciesEvolutions(species);
+    if (evolutions == NULL)
+        return SPECIES_NONE;
+
+    for (u32 i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
+    {
+        enum Species target = evolutions[i].targetSpecies;
+
+        if (evolutions[i].method != EVO_LEVEL || evolutions[i].param == 0)
+            continue;
+        if (evolutions[i].params != NULL)   // lleva condiciones: no nos metemos
+            continue;
+        if (target == SPECIES_NONE || target >= NUM_SPECIES || !IsSpeciesEnabled(target))
+            continue;
+        if (level < evolutions[i].param)
+            continue;
+        // Si hubiera varias, se queda con la de nivel más alto.
+        if (best == SPECIES_NONE || evolutions[i].param > bestLevel)
+        {
+            best = target;
+            bestLevel = evolutions[i].param;
+        }
+    }
+
+    return best;
+}
+
+// La forma final a la que llega una especie con ese nivel, encadenando
+// evoluciones por nivel (Larvitar de nivel 60 -> Tyranitar).
+enum Species ModFullyEvolvedForLevel(enum Species species, u32 level)
+{
+    for (u32 pasos = 0; pasos < 5; pasos++)
+    {
+        enum Species next = ModNextLevelEvolution(species, level);
+
+        if (next == SPECIES_NONE)
+            break;
+        species = next;
+    }
+
+    return species;
+}
+
+// Nivel al que va a salir de verdad un Pokémon rival, ya contando el ajuste
+// del modo fácil o difícil. Hace falta antes de crearlo para saber qué forma
+// le toca.
+u32 ModAdjustedTrainerLevel(u32 level)
+{
+    if (ModIsHard())
+    {
+        u32 newLevel = level + ((level * MOD_HARD_LEVEL_BONUS_PERCENT) / 100) + MOD_HARD_LEVEL_BONUS_FLAT;
+
+        if (MOD_HARD_MATCH_PLAYER_LEVEL)
+        {
+            u32 playerLevel = ModGetPlayerMaxLevel();
+
+            if (playerLevel > newLevel)
+                newLevel = playerLevel;
+        }
+
+        return newLevel > MAX_LEVEL ? MAX_LEVEL : newLevel;
+    }
+
+    if (ModIsEasy())
+    {
+        u32 newLevel = level - ((level * MOD_EASY_LEVEL_MALUS_PERCENT) / 100);
+
+        return newLevel < 2 ? 2 : newLevel;
+    }
+
+    return level;
+}
+
+// Deja la entrada del entrenador con la forma evolucionada que le toca por
+// nivel. Se trabaja sobre una copia, no sobre los datos de la ROM.
+void ModEvolveTrainerMon(struct TrainerMon *entry)
+{
+#if MOD_TRAINER_AUTO_EVOLVE
+    u32 level;
+
+    if (entry->species == SPECIES_NONE)
+        return;
+    // La Piedra eterna existe para que un Pokémon se quede sin evolucionar: si
+    // alguien lo lleva puesto, es a propósito.
+    if (GetItemHoldEffect(entry->heldItem) == HOLD_EFFECT_PREVENT_EVOLVE)
+        return;
+
+    level = ModAdjustedTrainerLevel(entry->lvl);
+    entry->species = ModFullyEvolvedForLevel(entry->species, level);
+#endif
+}
+
+// ¿Puede este Pokémon evolucionar aquí y ahora, en mitad del combate?
+//
+// Se pide que la evolución sea de las limpias (una sola, por nivel y sin
+// condiciones). Si la especie tiene alguna evolución con condiciones de por
+// medio se deja para el final del combate, que es donde el juego sabe
+// resolverlas (el Shedinja de Nincada, por ejemplo).
+bool32 ModCanEvolveInBattle(struct Pokemon *mon, enum Species *targetOut)
+{
+#if MOD_BATTLE_EVOLUTION
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 level = GetMonData(mon, MON_DATA_LEVEL);
+    const struct Evolution *evolutions;
+    enum Species target;
+
+    if (GetMonData(mon, MON_DATA_IS_EGG))
+        return FALSE;
+    if (GetItemHoldEffect(GetMonData(mon, MON_DATA_HELD_ITEM)) == HOLD_EFFECT_PREVENT_EVOLVE)
+        return FALSE;
+
+    target = ModNextLevelEvolution(species, level);
+    if (target == SPECIES_NONE)
+        return FALSE;
+
+    evolutions = GetSpeciesEvolutions(species);
+    for (u32 i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
+    {
+        if (evolutions[i].params != NULL)
+            return FALSE;
+    }
+
+    if (targetOut != NULL)
+        *targetOut = target;
+
+    return TRUE;
+#else
+    return FALSE;
+#endif
+}
+
 static void ModUpgradeTrainerMon(struct Pokemon *mon)
 {
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
@@ -221,20 +370,10 @@ static void ModUpgradeTrainerMon(struct Pokemon *mon)
     if (species == SPECIES_NONE)
         return;
 
+    newLevel = ModAdjustedTrainerLevel(level);
+
     if (ModIsHard())
     {
-        newLevel = level + ((level * MOD_HARD_LEVEL_BONUS_PERCENT) / 100) + MOD_HARD_LEVEL_BONUS_FLAT;
-
-        if (MOD_HARD_MATCH_PLAYER_LEVEL)
-        {
-            u32 playerLevel = ModGetPlayerMaxLevel();
-            if (playerLevel > newLevel)
-                newLevel = playerLevel;
-        }
-
-        if (newLevel > MAX_LEVEL)
-            newLevel = MAX_LEVEL;
-
         if (MOD_HARD_PERFECT_IVS)
         {
             u8 iv = MAX_PER_STAT_IVS;
@@ -266,12 +405,6 @@ static void ModUpgradeTrainerMon(struct Pokemon *mon)
             u16 item = ITEM_SITRUS_BERRY;
             SetMonData(mon, MON_DATA_HELD_ITEM, &item);
         }
-    }
-    else if (ModIsEasy())
-    {
-        newLevel = level - ((level * MOD_EASY_LEVEL_MALUS_PERCENT) / 100);
-        if (newLevel < 2)
-            newLevel = 2;
     }
 
     ModSetMonLevel(mon, newLevel);

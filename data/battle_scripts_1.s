@@ -1806,6 +1806,7 @@ BattleScript_LevelUp::
 	printstring STRINGID_PKMNGREWTOLV
 	setbyte sLVLBOX_STATE, 0
 	drawlvlupbox
+	modtrybattleevolution
 	handlelearnnewmove BattleScript_LearnedNewMove, BattleScript_LearnMoveReturn, TRUE
 	goto BattleScript_AskToLearnMove
 BattleScript_TryLearnMoveLoop::
@@ -1838,6 +1839,22 @@ BattleScript_LearnedNewMove::
 	updatechoicemoveonlvlup
 	goto BattleScript_TryLearnMoveLoop
 BattleScript_LearnMoveReturn::
+	return
+
+@ MOD: evolución en pleno combate. El cambio de especie ya lo ha hecho
+@ BS_ModTryBattleEvolution; aquí solo se cuenta y se redibuja.
+BattleScript_ModEvolution::
+	flushtextbox
+	printstring STRINGID_MODISEVOLVING
+	waitmessage B_WAIT_TIME_LONG
+	handleformchange BS_SCRIPTING, 0, FALSE
+	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+	waitanimation
+	handleformchange BS_SCRIPTING, 1, FALSE
+	fanfare MUS_EVOLVED
+	printstring STRINGID_MODEVOLVEDINTO
+	waitmessage B_WAIT_TIME_LONG
+	switchinabilities BS_SCRIPTING
 	return
 
 BattleScript_WeatherAbilityActivates::
