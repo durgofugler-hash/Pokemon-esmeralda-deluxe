@@ -45,6 +45,11 @@ enum
     WIN_OPTIONS
 };
 
+// Columnas de las opciones. En español "FÁCIL/NORMAL/DIFÍCIL" ocupa 108 px, así que
+// la primera columna empieza antes que en el menú original (104) para que no se solapen.
+#define XPOS_CHOICE_LEFT  76
+#define XPOS_CHOICE_RIGHT 198
+
 #define YPOS_DIFFICULTY (MENUITEM_MOD_DIFFICULTY * 16)
 #define YPOS_HMLESS     (MENUITEM_MOD_HMLESS * 16)
 #define YPOS_FOLLOWER   (MENUITEM_MOD_FOLLOWER * 16)
@@ -395,7 +400,7 @@ static u8 Difficulty_ProcessInput(u8 selection)
 static void Difficulty_DrawChoices(u8 selection)
 {
     u8 styles[3];
-    s32 widthEasy, widthNormal, widthHard, xNormal;
+    s32 widthEasy, widthNormal, widthHard, xNormal, hueco;
 
     styles[0] = 0;
     styles[1] = 0;
@@ -403,17 +408,20 @@ static void Difficulty_DrawChoices(u8 selection)
     if (selection < ARRAY_COUNT(styles))
         styles[selection] = 1;
 
-    DrawModOptionMenuChoice(sText_Easy, 104, YPOS_DIFFICULTY, styles[DIFFICULTY_EASY]);
+    DrawModOptionMenuChoice(sText_Easy, XPOS_CHOICE_LEFT, YPOS_DIFFICULTY, styles[DIFFICULTY_EASY]);
 
     widthEasy = GetStringWidth(FONT_NORMAL, sText_Easy, 0);
     widthNormal = GetStringWidth(FONT_NORMAL, sText_Normal, 0);
     widthHard = GetStringWidth(FONT_NORMAL, sText_Hard, 0);
 
-    widthNormal -= 94;
-    xNormal = (widthEasy - widthNormal - widthHard) / 2 + 104;
+    // Hueco que sobra entre las tres opciones, repartido a partes iguales.
+    hueco = (XPOS_CHOICE_RIGHT - XPOS_CHOICE_LEFT - widthEasy - widthNormal - widthHard) / 2;
+    if (hueco < 0)
+        hueco = 0;
+    xNormal = XPOS_CHOICE_LEFT + widthEasy + hueco;
     DrawModOptionMenuChoice(sText_Normal, xNormal, YPOS_DIFFICULTY, styles[DIFFICULTY_NORMAL]);
 
-    DrawModOptionMenuChoice(sText_Hard, GetStringRightAlignXOffset(FONT_NORMAL, sText_Hard, 198), YPOS_DIFFICULTY, styles[DIFFICULTY_HARD]);
+    DrawModOptionMenuChoice(sText_Hard, GetStringRightAlignXOffset(FONT_NORMAL, sText_Hard, XPOS_CHOICE_RIGHT), YPOS_DIFFICULTY, styles[DIFFICULTY_HARD]);
 }
 
 static u8 OnOff_ProcessInput(u8 selection)
@@ -436,8 +444,8 @@ static void DrawYesNoChoices(u8 selection, u8 ypos)
     styles[selection != 0] = 1;
 
     // La columna de la izquierda es SÍ, la de la derecha NO.
-    DrawModOptionMenuChoice(sText_Yes, 104, ypos, styles[1]);
-    DrawModOptionMenuChoice(sText_No, GetStringRightAlignXOffset(FONT_NORMAL, sText_No, 198), ypos, styles[0]);
+    DrawModOptionMenuChoice(sText_Yes, XPOS_CHOICE_LEFT, ypos, styles[1]);
+    DrawModOptionMenuChoice(sText_No, GetStringRightAlignXOffset(FONT_NORMAL, sText_No, XPOS_CHOICE_RIGHT), ypos, styles[0]);
 }
 
 static void HmLess_DrawChoices(u8 selection)
